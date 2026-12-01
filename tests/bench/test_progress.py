@@ -62,3 +62,17 @@ def test_kaggle_cli_messages_and_mangled_text_are_cleaned():
     assert not _is_cli_message("GPU 0  [1/5] ▶ pbt · cifar10 · stationary · seed 42")
     assert _clean("â\x96¶ pbt Â· cifar10") == "▶ pbt · cifar10"
     assert _clean("already fine · ▶") == "already fine · ▶"
+
+
+def test_downloaded_gpu_logs_fill_in_events_the_stream_missed(tmp_path):
+    import json
+    from autotunenet.bench.runtimes.kaggle import downloaded_events
+    done = {"event": "done", "i": 1, "n": 1, "method": "pbt", "task": "mnist", "scenario": "stationary",
+            "seed": 42, "accuracy": 0.99, "seconds": 760, "time": 1.0}
+    (tmp_path / "gpu1.log").write_text("[1/1] ✓ ...\n@@autotunenet " + json.dumps(done) + "\nnoise\n")
+    events = downloaded_events(tmp_path)
+    assert events == [{**done, "gpu": 1}]
+    nb = NotebookProgress("nb", cells=1, state="downloaded")
+    for e in events:
+        nb.apply(e)
+    assert nb.finished == 1 and "99.00%" in nb.last
