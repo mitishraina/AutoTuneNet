@@ -37,6 +37,15 @@ from autotunenet.bench.core.registry import METHODS
 from autotunenet.bench.core.result import RunOutcome
 
 _STATE_FILE = "state.pt"
+_RAY_INTERRUPTED = False
+
+
+def _time_budget():
+    """Ray's own time limit, a minute inside the run limit, so Ray stops its members cleanly."""
+    from autotunenet.bench.run import TIMEOUT_ENV
+    minutes = float(os.environ.get(TIMEOUT_ENV) or 0)
+    seconds = minutes * 60
+    return seconds - min(60, seconds / 2) if seconds > 0 else None
 _DIVERGED = 1e9      # ranking value for a non-finite validation loss
 
 
@@ -134,12 +143,21 @@ class PBT(Method):
         self.resample_probability = resample_probability
 
     def run(self, ctx: RunContext, ledger) -> RunOutcome:
+        global _RAY_INTERRUPTED
         try:
             import ray
             from ray import tune
             from ray.tune.schedulers import PopulationBasedTraining
         except ImportError as e:
             raise ImportError("PBT needs Ray Tune: run `uv sync --group bench`") from e
+
+        if _RAY_INTERRUPTED:
+            raise RuntimeError("an earlier PBT run in this process was interrupted; "
+                               "run the command again to retry this run")
+        # Fetch the task's data here, once, before Ray starts the members: otherwise every
+        # member downloads it into the same folder at the same time, which can hang.
+        if ctx.task.prepare_data is not None:
+            ctx.task.prepare_data()
 
         low, high = ctx.task.lr_range
         scenario = ctx.new_scenario()
@@ -171,16 +189,29 @@ class PBT(Method):
                                     {"cpu": 1, "gpu": gpu}),
                 param_space={"lr": initial_lr, "member": tune.grid_search(list(range(self.population)))},
                 tune_config=tune.TuneConfig(scheduler=scheduler, metric="rank_loss", mode="min",
-                                            num_samples=1, max_concurrent_trials=self.population),
+                                            num_samples=1, max_concurrent_trials=self.population,
+                                            time_budget_s=_time_budget()),
                 run_config=tune.RunConfig(storage_path=storage, name="pbt", verbose=0),
             )
-            results = tuner.fit()
+            try:
+                results = tuner.fit()
+            except BaseException:
+                # Interrupted from outside Ray (Ctrl-C, or the run limit's last-resort alarm).
+                # Ray cannot be restarted in the same process, and its members may still be
+                # running, so later PBT runs in this process fail fast and are retried next time.
+                _RAY_INTERRUPTED = True
+                raise
             if results.errors:
                 # A failed member would otherwise be reported from its last checkpoint,
                 # with fewer epochs than the run claims. Fail the cell instead.
                 raise RuntimeError(f"{len(results.errors)} PBT member(s) failed; first error: "
                                    f"{results.errors[0]!r}")
-            best = results.get_best_result(metric="rank_loss", mode="min", scope="last")
+            try:
+                best = results.get_best_result(metric="rank_loss", mode="min", scope="last")
+            except RuntimeError:
+                budget = _time_budget()
+                raise RuntimeError("PBT was stopped by the run time limit before finishing"
+                                   if budget else "no PBT member reported a result") from None
             state = _load(best.checkpoint)
             events = [line.split()[0] for line in open(log_path)] if os.path.exists(log_path) else []
         finally:

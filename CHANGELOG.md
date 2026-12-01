@@ -15,9 +15,12 @@ This project follows Semantic Versioning (https://semver.org)
 - `pip install "autotunenet[bench]"` extra for PBT, Kaggle and figures.
 - Documentation site (MkDocs Material) with an API reference generated from docstrings, published to GitHub Pages; runnable examples in `examples/`.
 - `CONTRIBUTING.md`.
+- `--run-timeout MINUTES`: a run that exceeds it fails and the next one starts (60 minutes by default on Kaggle). PBT uses Ray's own time budget inside it, so Ray stops cleanly.
 - Live progress for Kaggle runs: which run each GPU is on, finished and failed runs with accuracy and time, and a local `live.log` per notebook. Local runs print one readable line per run (▶ started, ✓ finished, ✗ failed).
 
 ### Fixed
+
+- PBT fetches the task's data before starting its Ray members; they used to download it at the same time, which could hang a run for hours on Kaggle.
 
 - Config parameter spaces: `[low, high]` in YAML/dict configs is now a continuous range. It used to be silently treated as two categorical values. Scientific notation such as `1e-4`, which PyYAML reads as a string, is coerced to float.
 - `PyTorchHyperParameterAdapter.from_config` no longer crashes. It had a misspelled `smoothing_window` argument and read a non-existent `config.adapter` section. It now delegates to `build_pytorch_autotunenet`.

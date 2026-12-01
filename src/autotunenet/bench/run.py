@@ -6,6 +6,8 @@ Cells that already have a result are skipped, so an interrupted run resumes
 where it stopped. Used by `autotunenet run` and by the hosted runtimes.
 """
 import json
+import os
+import signal
 import time
 import traceback
 from pathlib import Path
@@ -60,6 +62,30 @@ def run_cell(exp: Experiment, cell: Cell, device) -> RunResult:
     )
 
 
+TIMEOUT_ENV = "AUTOTUNENET_RUN_TIMEOUT"     # minutes; set by --run-timeout
+
+
+class RunTimeout(Exception):
+    """A run exceeded the time limit."""
+
+
+def _run_with_limit(exp: Experiment, cell: Cell, device) -> RunResult:
+    minutes = float(os.environ.get(TIMEOUT_ENV) or 0)
+    if minutes <= 0 or not hasattr(signal, "SIGALRM"):
+        return run_cell(exp, cell, device)
+
+    def expired(signum, frame):
+        raise RunTimeout(f"exceeded the {minutes:g}-minute run time limit")
+
+    previous = signal.signal(signal.SIGALRM, expired)
+    signal.setitimer(signal.ITIMER_REAL, minutes * 60)
+    try:
+        return run_cell(exp, cell, device)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
 def path_of(results_dir: Path, exp: Experiment, cell: Cell) -> Path:
     return result_path(results_dir, exp.name, cell.method, cell.task, cell.scenario, cell.seed)
 
@@ -86,7 +112,7 @@ def execute(exp: Experiment, cells: Sequence[Cell], device_name: str, results_di
         progress.emit("start", i=i, n=len(todo), **cell.to_dict())
         start = time.perf_counter()
         try:
-            result = run_cell(exp, cell, device)
+            result = _run_with_limit(exp, cell, device)
         except Exception as e:
             traceback.print_exc()
             error = f"{type(e).__name__}: {e}".splitlines()[0][:200]

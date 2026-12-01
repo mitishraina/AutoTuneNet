@@ -98,7 +98,8 @@ for gpu, cells in enumerate(JOB["gpu_cells"]):
     cells_file = os.path.join(WORK, f"cells_gpu{gpu}.json")
     json.dump(cells, open(cells_file, "w"))
     cmd = ["autotunenet", "run", "--experiment", experiment, "--cells", cells_file,
-           "--results-dir", RESULTS, "--device", "cuda", "--no-report"] + plugins
+           "--results-dir", RESULTS, "--device", "cuda", "--no-report",
+           "--run-timeout", str(JOB.get("run_timeout", 60))] + plugins
     log_path = os.path.join(LOGS, f"gpu{gpu}.log")
     print(f"GPU {gpu}: {len(cells)} cells", flush=True)
     proc = subprocess.Popen(cmd, cwd=WORK, text=True, bufsize=1, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
