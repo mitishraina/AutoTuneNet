@@ -19,27 +19,46 @@ on:
       - "uv.lock"
       - ".github/workflows/ci.yml"
 
+# A new push to a pull request cancels its runs still in progress; runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
   test:
-    name: Tests (Python ${{ matrix.python-version }})
+    name: ${{ matrix.suite.name }} (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.10", "3.11"]
+        # The suites take a similar time, so they run side by side instead of one after another.
+        suite:
+          - {name: "Library", paths: "tests --ignore=tests/bench"}
+          - {name: "Bench: PBT", paths: "tests/bench/test_pbt.py"}
+          - {name: "Bench: end to end", paths: "tests/bench/test_end_to_end.py"}
+          - {name: "Bench: other", paths: "tests/bench --ignore=tests/bench/test_pbt.py --ignore=tests/bench/test_end_to_end.py"}
 
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (shallow)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-      - name: Set up uv
+      - name: Set up uv and Python (cached)
         uses: astral-sh/setup-uv@v6
         with:
+          python-version: ${{ matrix.python-version }}
           enable-cache: true
+          cache-dependency-glob: "uv.lock"
 
       - name: Install dependencies
-        run: uv sync --locked --python ${{ matrix.python-version }}
+        run: uv sync --locked
 
       - name: Run tests
-        run: uv run --python ${{ matrix.python-version }} pytest -v
+        run: uv run pytest -q --durations=5 ${{ matrix.suite.paths }}
