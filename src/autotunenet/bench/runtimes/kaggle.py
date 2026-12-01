@@ -94,12 +94,17 @@ class LogFollower(threading.Thread):
         self.stopped = threading.Event()
         self.proc = None
 
+    REFRESH_SECONDS = 300      # Kaggle's stream can go silent without closing; reconnect this often
+
     def run(self):
         self.log_file.parent.mkdir(parents=True, exist_ok=True)
         while not self.stopped.is_set():
             with open(self.log_file, "w") as log:
                 self.proc = subprocess.Popen(_kaggle_cmd("kernels", "logs", "-f", self.kernel_id), text=True,
                                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=1)
+                refresh = threading.Timer(self.REFRESH_SECONDS, self.proc.terminate)
+                refresh.daemon = True
+                refresh.start()
                 for line in self.proc.stdout:
                     line = _clean(line)
                     if _is_cli_message(line):
@@ -110,12 +115,25 @@ class LogFollower(threading.Thread):
                     if event:
                         self.events.put(("event", self.slug, event))
                 self.proc.wait()
-            self.stopped.wait(20)                         # stream ended; reconnect while still running
+                refresh.cancel()
+            self.stopped.wait(5)                          # stream ended or refreshed; reconnect while running
 
     def stop(self):
         self.stopped.set()
         if self.proc and self.proc.poll() is None:
             self.proc.terminate()
+
+
+def downloaded_events(log_dir: Path) -> List[dict]:
+    """Events from a finished notebook's downloaded logs (logs/gpu<N>.log)."""
+    found = []
+    for path in sorted(log_dir.glob("gpu*.log")):
+        gpu = int(re.sub(r"\D", "", path.stem) or 0)
+        for line in path.read_text(errors="replace").splitlines():
+            event = progress.parse(line)
+            if event:
+                found.append({**event, "gpu": gpu})
+    return found
 
 
 def snapshot(kernel_id: str, seconds: float = 20) -> List[dict]:
@@ -414,6 +432,7 @@ class Kaggle(Runtime):
         events: "queue.Queue" = queue.Queue()
         followers: dict = {}
         board.downloaded = sum(nb["cells"] for nb in state["notebooks"] if nb["pulled"])
+        backfilled = set()
         next_poll = 0.0
         try:
             while True:
@@ -434,6 +453,12 @@ class Kaggle(Runtime):
                             followers[nb["slug"]].start()
                         if not running and nb["slug"] in followers:
                             followers.pop(nb["slug"]).stop()
+                        if nb["pulled"] and nb["slug"] not in backfilled:
+                            # The downloaded per-GPU logs hold every event, including any the
+                            # live stream missed, so the final summary is always complete.
+                            backfilled.add(nb["slug"])
+                            for event in downloaded_events(board.log_dir / nb["slug"]):
+                                events.put(("event", nb["slug"], event))
                     if not self.in_progress(exp, results_dir):
                         break
                     next_poll = time.time() + 60
