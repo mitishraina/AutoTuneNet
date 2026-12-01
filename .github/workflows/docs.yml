@@ -38,9 +38,11 @@ permissions:
   pages: write
   id-token: write
 
+# A new push to a pull request cancels its build still in progress. Deploys to Pages
+# are serialised separately and never cancelled (see the deploy job).
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: docs-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -49,13 +51,16 @@ jobs:
     env:
       NO_MKDOCS_2_WARNING: "1"
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (shallow)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-      - name: Set up uv
+      - name: Set up uv (cached)
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+          cache-dependency-glob: "uv.lock"
 
       - name: Install dependencies
         run: uv sync --locked --only-group docs --no-install-project
@@ -74,6 +79,9 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
