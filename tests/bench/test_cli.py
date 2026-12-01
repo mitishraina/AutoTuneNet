@@ -58,3 +58,33 @@ def test_a_plugin_task_runs_everywhere_including_ray_workers(tmp_path, capsys):
     capsys.readouterr()
     assert cli.main(["status", *args]) == 0
     assert "mine: 2/2 cells done" in capsys.readouterr().out
+
+
+SLOW_PLUGIN = '''
+import time
+from autotunenet.bench.core.method import Method
+from autotunenet.bench.core.registry import METHODS
+
+@METHODS.register("sleepy")
+class Sleepy(Method):
+    def run(self, ctx, ledger):
+        time.sleep(30)
+'''
+
+
+def test_run_timeout_fails_a_slow_run_and_moves_on(tmp_path, capsys, monkeypatch):
+    from autotunenet.bench.core.registry import METHODS
+    from autotunenet.bench.run import TIMEOUT_ENV
+    monkeypatch.setattr(METHODS, "_items", dict(METHODS._items))   # the plugin's method stays in this test
+    monkeypatch.delenv(TIMEOUT_ENV, raising=False)
+    plugin, exp = tmp_path / "slow.py", tmp_path / "slow.yaml"
+    plugin.write_text(SLOW_PLUGIN)
+    exp.write_text("name: slow\nepochs: 2\nseeds: [1]\ntasks: [toy]\nscenarios:\n  stationary: {}\n"
+                   "methods:\n  sleepy: {}\n  fixed_lr: {}\n")
+    code = cli.main(["run", "--experiment", str(exp), "--plugins", str(plugin), "--results-dir",
+                     str(tmp_path / "out"), "--device", "cpu", "--no-report", "--run-timeout", "0.02"])
+    out = capsys.readouterr().out
+    assert TIMEOUT_ENV not in __import__("os").environ                 # does not leak into later runs
+    assert code == 1
+    assert "✗ sleepy · toy · stationary · seed 1" in out and "run time limit" in out
+    assert "✓ fixed_lr · toy · stationary · seed 1" in out          # the next run still ran

@@ -157,6 +157,9 @@ def build_parser() -> argparse.ArgumentParser:
                 p.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda", "mps"],
                                help="device on this machine (default: best available)")
                 p.add_argument("--no-report", action="store_true", help="skip building the report at the end")
+                p.add_argument("--run-timeout", type=float, metavar="MINUTES",
+                               help="fail a run that takes longer than this and go on to the next "
+                                    "(on Kaggle: 60 by default)")
                 p.add_argument("--cells", type=Path, help=argparse.SUPPRESS)
         elif name == "report":
             _add_common(p, experiment=False, runtime=False)
@@ -275,6 +278,21 @@ def cmd_report(args):
 
 
 def cmd_run(args):
+    import os
+    from autotunenet.bench.run import TIMEOUT_ENV
+    previous = os.environ.get(TIMEOUT_ENV)
+    if args.run_timeout:
+        os.environ[TIMEOUT_ENV] = str(args.run_timeout)
+    try:
+        return _run(args)
+    finally:                                   # the limit applies to this command only
+        if previous is None:
+            os.environ.pop(TIMEOUT_ENV, None)
+        else:
+            os.environ[TIMEOUT_ENV] = previous
+
+
+def _run(args):
     exp, exp_path, results_dir = _context(args)
     cells = _cells(args, exp)
     left = _runtime(args).run(exp, exp_path, cells, results_dir, args.plugins, args.parallel, args.device)
