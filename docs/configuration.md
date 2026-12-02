@@ -82,7 +82,7 @@ from autotunenet.factory import build_pytorch_autotunenet
 adapter = build_pytorch_autotunenet(optimizer, raw_config={...}, seed=42)
 ```
 
-Runnable: [`examples/from_config.py`](https://github.com/mitishraina/AutoTuneNet/blob/main/examples/from_config.py) with [`examples/autotune.yaml`](https://github.com/mitishraina/AutoTuneNet/blob/main/examples/autotune.yaml). Keys you leave out take the defaults in the table above; nothing else is merged in. [`src/autotunenet/config/defaults.yaml`](https://github.com/mitishraina/AutoTuneNet/blob/main/src/autotunenet/config/defaults.yaml) is a sample config shipped with the package, not a set of defaults (it sets `warmup_metric_threshold: 0.5`, which the code does not).
+Runnable: [`examples/from_config.py`](https://github.com/mitishraina/AutoTuneNet/blob/main/examples/from_config.py) with [`examples/autotune.yaml`](https://github.com/mitishraina/AutoTuneNet/blob/main/examples/autotune.yaml). Keys you leave out take the defaults in the table above; nothing else is merged in. [`src/autotunenet/config/defaults.yaml`](https://github.com/mitishraina/AutoTuneNet/blob/main/src/autotunenet/config/defaults.yaml) writes out these defaults as a config file to copy; only its `parameter_space` is an example.
 
 ## Without a config
 

@@ -1,21 +1,26 @@
+# AutoTuneNet's defaults, written out as a config file.
+# Every value below is what the code uses when the key is left out, so this file
+# behaves exactly like a config with only `parameter_space`. Copy it as a starting
+# point; see https://mitishraina.github.io/AutoTuneNet/configuration/ for each key.
+
+# Required: what to tune. The ranges here are an example, not a default.
 parameter_space:
   lr: {low: 0.001, high: 0.1, log: true}
   weight_decay: {low: 0.0001, high: 0.01, log: true}
 
 tuning:
-  tune_n_steps: 1
-  warmup_epochs: 2
-  # Start tuning once the validation loss is at or below this value
-  # (the metric passed to the adapter is -val_loss).
-  warmup_metric_threshold: 0.5
-  max_delta: 0.5
+  tune_n_steps: 1                # tune on every hook call
+  warmup_epochs: 0               # hook calls ignored before tuning starts
+  warmup_metric_threshold: null  # e.g. 0.5: wait until the validation loss is <= 0.5
+  max_delta: null                # e.g. 0.5: limit each step to +/-50%; null = unclipped
 
 metrics:
-  smoothing_window: 5
+  smoothing_window: 3
 
 stability:
   max_regression: 0.2
   patience: 2
   cooldown: 3
+
 search:
   n_startup_trials: 10
