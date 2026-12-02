@@ -4,10 +4,10 @@ import pytest
 import torch
 from optuna.trial import TrialState
 
-from autotunenet.parameters import ParameterSpace
-from autotunenet.bayesian_optimizer import BayesianOptimizer
 from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
+from autotunenet.bayesian_optimizer import BayesianOptimizer
 from autotunenet.optimizer import to_score
+from autotunenet.parameters import ParameterSpace
 
 optuna.logging.set_verbosity(optuna.logging.ERROR)
 

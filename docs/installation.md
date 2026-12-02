@@ -1,6 +1,6 @@
 # Installation
 
-AutoTuneNet requires Python 3.10 or newer.
+AutoTuneNet requires Python 3.10 or newer; it is tested on 3.10 to 3.13.
 
 ## From PyPI
 

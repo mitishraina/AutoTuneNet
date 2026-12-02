@@ -9,7 +9,7 @@ Adding one is a new module plus a decorator; the runner never changes:
     class MyMethod(SingleRunMethod):
         ...
 """
-from typing import Dict, Generic, List, TypeVar
+from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
@@ -24,7 +24,7 @@ class Registry(Generic[T]):
 
     def __init__(self, kind: str):
         self.kind = kind
-        self._items: Dict[str, T] = {}
+        self._items: dict[str, T] = {}
 
     def register(self, name: str):
         """
@@ -63,7 +63,7 @@ class Registry(Generic[T]):
                 f"Unknown {self.kind} '{name}'. Available: {', '.join(self.names()) or 'none'}"
             ) from None
 
-    def names(self) -> List[str]:
+    def names(self) -> list[str]:
         """Registered names, sorted."""
         return sorted(self._items)
 

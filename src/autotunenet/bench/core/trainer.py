@@ -1,7 +1,6 @@
 """The one training loop every benchmark method uses."""
 import copy
 import random
-from typing import Optional, Tuple
 
 import numpy as np
 import torch
@@ -23,8 +22,8 @@ class Trainer:
     shuffling order.
     """
 
-    def __init__(self, task, seed: int, device: torch.device, batch_size: Optional[int] = None,
-                 init_seed: Optional[int] = None):
+    def __init__(self, task, seed: int, device: torch.device, batch_size: int | None = None,
+                 init_seed: int | None = None):
         """
         seed:      decides the train/validation split (and, by default, the rest)
         init_seed: decides the initial weights and the shuffling order; defaults
@@ -61,7 +60,7 @@ class Trainer:
         return total_loss / total
 
     @torch.no_grad()
-    def evaluate(self, loader=None) -> Tuple[float, float]:
+    def evaluate(self, loader=None) -> tuple[float, float]:
         """(per-sample mean loss, accuracy) on the validation split by default."""
         loader = loader if loader is not None else self.val_loader
         self.model.eval()
@@ -74,7 +73,7 @@ class Trainer:
             total += target.size(0)
         return total_loss / total, correct / total
 
-    def test(self) -> Tuple[float, float]:
+    def test(self) -> tuple[float, float]:
         """Held-out test split: for reporting only, never for tuning or selection."""
         if self._test_loader is None:
             self._test_loader = self.task.build_test_loader(self.batch_size)

@@ -8,7 +8,8 @@ from pathlib import Path
 
 from autotunenet.bench.aggregate import load_results, summarise
 from autotunenet.bench.core.experiment import Experiment
-from autotunenet.bench.reporting import figures, matrix as matrix_render
+from autotunenet.bench.reporting import figures
+from autotunenet.bench.reporting import matrix as matrix_render
 from autotunenet.bench.reporting.labels import SCENARIO_LABELS, TASK_LABELS, label
 from autotunenet.bench.reporting.table import build_matrix
 

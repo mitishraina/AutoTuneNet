@@ -14,9 +14,7 @@ def error_message_detail(error, error_details=sys) -> str:
     while exc_tb.tb_next is not None:
         exc_tb = exc_tb.tb_next
     file_name = exc_tb.tb_frame.f_code.co_filename
-    return "Error occurred in script:[{0}] line number:[{1}] error.message:[{2}]".format(
-        file_name, exc_tb.tb_lineno, str(error)
-    )
+    return f"Error occurred in script:[{file_name}] line number:[{exc_tb.tb_lineno}] error.message:[{str(error)}]"
 
 
 class CustomException(Exception):

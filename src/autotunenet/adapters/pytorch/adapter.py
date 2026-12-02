@@ -1,12 +1,13 @@
 """Connects AutoTuneNet to a PyTorch optimizer: reads metrics, writes hyperparameters into its param groups."""
-from typing import Dict
+
 import torch
 
 from autotunenet.bayesian_optimizer import BayesianOptimizer
+from autotunenet.config.loader import load_config
+from autotunenet.logging.tracker import Tracker
 from autotunenet.optimizer import to_score
 from autotunenet.safeguards.rollback import Rollback
-from autotunenet.logging.tracker import Tracker
-from autotunenet.config.loader import load_config
+
 
 class PyTorchHyperParameterAdapter:
     """
@@ -41,7 +42,7 @@ class PyTorchHyperParameterAdapter:
         ...     adapter.on_epoch_end(metric=-evaluate(model))
     """
 
-    def __init__(self, 
+    def __init__(self,
                  torch_optimizer: torch.optim.Optimizer,
                  autotune_optimizer: BayesianOptimizer,
                  tune_n_steps: int = 1,
@@ -71,10 +72,10 @@ class PyTorchHyperParameterAdapter:
                 "tune_n_steps must be a positive integer "
                 "(e.g. 1 = every step/epoch, 5 = every 5 steps/epochs)"
             )
-            
+
         if isinstance(warmup_epochs, bool) or not isinstance(warmup_epochs, int) or warmup_epochs < 0:
             raise ValueError("warmup_epochs must be a non-negative integer")
-        
+
         if warmup_metric_threshold is not None and warmup_metric_threshold <= 0:
             raise ValueError(
                 "warmup_metric_threshold must be > 0: tuning starts once the loss "
@@ -83,15 +84,15 @@ class PyTorchHyperParameterAdapter:
 
         if max_delta is not None and (max_delta <=0 or max_delta >= 1):
             raise ValueError("max_delta must be in the range (0,1)")
-        
+
         self.torch_optimizer = torch_optimizer
         self.autotune_optimizer = autotune_optimizer
         self.tune_n_steps = tune_n_steps
         self.max_delta = max_delta
-        
+
         self.rollback = Rollback()
         self.tracker = Tracker()
-        
+
         self._validate_tuned_keys()
 
         self._epoch = 0
@@ -99,21 +100,21 @@ class PyTorchHyperParameterAdapter:
         # Each param group keeps its ratio to the first (reference) group, so
         # layer-wise settings such as a lower backbone LR survive tuning.
         self._group_ratios = self._compute_group_ratios()
-        self._last_good_params: Dict[str, float] = self._read_current_params()
+        self._last_good_params: dict[str, float] = self._read_current_params()
         # Fallback rollback target when nothing has been accepted yet
         # (e.g. the first tuned epoch diverges).
-        self._initial_params: Dict[str, float] = dict(self._last_good_params)
-        
+        self._initial_params: dict[str, float] = dict(self._last_good_params)
+
         self.warmup_epochs = warmup_epochs
         self.warmup_metric_threshold = warmup_metric_threshold
         self._tuning_enabled = warmup_epochs == 0 and warmup_metric_threshold is None
-        
+
         self._pending_observation = False
-        
+
         self.last_instability = False
         self.last_rollback = False
 
- 
+
     # ------------------------------------------------------------------ hooks
     # All hooks share one observe-then-suggest flow (_tuning_call). The metric
     # passed to a hook must have been measured with the hyperparameters that
@@ -149,7 +150,7 @@ class PyTorchHyperParameterAdapter:
     def step_tuning_metric(self, metric: float):
         """Deprecated alias of step(); kept for backward compatibility."""
         self._tuning_call(metric)
-    
+
     def _warmup_satisfied(self, metric: float) -> bool:
         # Call-count warmup applies only if warmup_epochs > 0
         if self.warmup_epochs > 0 and self._step <= self.warmup_epochs:
@@ -181,7 +182,7 @@ class PyTorchHyperParameterAdapter:
 
         if self._step % self.tune_n_steps != 0:
             return
-        
+
         # Step 1: Observe the result of the pending configuration
         if self._pending_observation:
             current_params = self._read_current_params()
@@ -189,7 +190,7 @@ class PyTorchHyperParameterAdapter:
                 params=current_params,
                 score=metric,
             )
-            
+
             if not is_stable:
                 self.last_instability = True
                 self.last_rollback = True
@@ -203,7 +204,7 @@ class PyTorchHyperParameterAdapter:
                     )
                 self._pending_observation = False
                 return
-        
+
         # Step 2: Propose the configuration for the next interval
         params = self.autotune_optimizer.suggest()
         self._apply_params(params)
@@ -278,12 +279,12 @@ class PyTorchHyperParameterAdapter:
             return -step, step
         return float("-inf"), float("inf")
 
-    def _read_current_params(self) -> Dict[str, float]:
+    def _read_current_params(self) -> dict[str, float]:
         """Current values of the tuned hyperparameters, read from the reference group."""
         reference = self.torch_optimizer.param_groups[0]
         return {k: reference[k] for k in self._tuned_keys() if k in reference}
-    
-    def _apply_params(self, params: Dict[str, float], bounded: bool = True):
+
+    def _apply_params(self, params: dict[str, float], bounded: bool = True):
         """
         Write hyperparameters into the optimizer's param groups.
 
@@ -313,8 +314,8 @@ class PyTorchHyperParameterAdapter:
                     continue
                 ratio = self._group_ratios[index].get(key, 1.0) if index < len(self._group_ratios) else 1.0
                 group[key] = value * ratio if self._is_number(value) and ratio != 1.0 else value
-    
-                    
+
+
     @classmethod
     def from_config(cls, torch_optimizer: torch.optim.Optimizer, config_path: str,
                     seed: int | None = None) -> "PyTorchHyperParameterAdapter":
@@ -346,11 +347,11 @@ class PyTorchHyperParameterAdapter:
             raw_config=config.raw_config,
             seed=seed,
         )
-    
+
 # usage example
 # adapter = PyTorchHyperParameterAdapter.from_config(
-#     torch_optimizer=optimizer, 
-#     config_path="config.yaml", 
+#     torch_optimizer=optimizer,
+#     config_path="config.yaml",
 #     seed=42
 # )
 # This will allow:

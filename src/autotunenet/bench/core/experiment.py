@@ -1,12 +1,11 @@
 """Experiment files: which methods, tasks, scenarios and seeds to run."""
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
 
 import yaml
 
 from autotunenet.bench.core.registry import METHODS, SCENARIOS, TASKS
-
 
 BUILT_IN = Path(__file__).resolve().parent.parent / "experiments"
 
@@ -57,10 +56,10 @@ class Experiment:
     """
     name: str
     epochs: int
-    seeds: List[int]
-    tasks: List[str]
-    scenarios: Dict[str, dict]
-    methods: Dict[str, dict]
+    seeds: list[int]
+    tasks: list[str]
+    scenarios: dict[str, dict]
+    methods: dict[str, dict]
 
     @classmethod
     def load(cls, path) -> "Experiment":
@@ -97,8 +96,8 @@ class Experiment:
     def build_method(self, name: str):
         return METHODS.get(name)(**self.methods[name])
 
-    def cells(self, methods: Optional[Sequence[str]] = None, tasks: Optional[Sequence[str]] = None,
-              scenarios: Optional[Sequence[str]] = None) -> List[Cell]:
+    def cells(self, methods: Sequence[str] | None = None, tasks: Sequence[str] | None = None,
+              scenarios: Sequence[str] | None = None) -> list[Cell]:
         out = []
         for task in self.tasks:
             for scenario, params in self.scenarios.items():
@@ -130,6 +129,6 @@ def parse_shard(spec: str):
     return index, count
 
 
-def take_shard(cells: List[Cell], index: int, count: int) -> List[Cell]:
+def take_shard(cells: list[Cell], index: int, count: int) -> list[Cell]:
     """Round-robin split, so each shard gets a similar mix of tasks and methods."""
     return cells[index - 1::count]

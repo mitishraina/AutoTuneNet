@@ -1,5 +1,5 @@
 """Configuration schema: parameter-space syntax and validation of every section."""
-from typing import Dict, Any, Tuple, List, Union
+from typing import Any
 
 
 def _to_number(value: Any, name: str) -> float:
@@ -17,8 +17,8 @@ def _to_number(value: Any, name: str) -> float:
 
 
 def normalize_parameter_space(
-    raw_space: Dict[str, Any],
-) -> Dict[str, Union[Tuple[float, float], Dict[str, Any], List[Any]]]:
+    raw_space: dict[str, Any],
+) -> dict[str, tuple[float, float] | dict[str, Any] | list[Any]]:
     """
     Convert a config-style parameter space into the form ParameterSpace expects.
 
@@ -45,7 +45,7 @@ def normalize_parameter_space(
     if not isinstance(raw_space, dict):
         raise ValueError("parameter_space must be a dictionary")
 
-    normalized: Dict[str, Union[Tuple[float, float], Dict[str, Any], List[Any]]] = {}
+    normalized: dict[str, tuple[float, float] | dict[str, Any] | list[Any]] = {}
 
     for name, spec in raw_space.items():
         log = False
@@ -110,7 +110,7 @@ class AutoTuneConfig:
         stability: `max_regression`, `patience`, `cooldown`.
     """
 
-    def __init__(self, raw_config: Dict[str, Any]):
+    def __init__(self, raw_config: dict[str, Any]):
         """
         Args:
             raw_config: The configuration dictionary.
@@ -136,12 +136,12 @@ class AutoTuneConfig:
         if tune_n_steps is not None:
             if not _is_int(tune_n_steps) or tune_n_steps <= 0:
                 raise ValueError("tune_n_steps must be a positive integer")
-            
+
         warmup_epochs = self.tuning.get("warmup_epochs")
         if warmup_epochs is not None:
             if not _is_int(warmup_epochs) or warmup_epochs < 0:
                 raise ValueError("warmup_epochs must be a non-negative integer")
-            
+
         warmup_metric_threshold = self.tuning.get("warmup_metric_threshold")
         if warmup_metric_threshold is not None:
             if isinstance(warmup_metric_threshold, bool) or not isinstance(warmup_metric_threshold, (int, float)):
@@ -151,7 +151,7 @@ class AutoTuneConfig:
                     "warmup_metric_threshold must be > 0: tuning starts once the validation "
                     "loss is at or below it (the adapter receives -val_loss as the metric)"
                 )
-            
+
         max_delta = self.tuning.get("max_delta")
         if max_delta is not None:
             if not isinstance(max_delta, (int, float)):

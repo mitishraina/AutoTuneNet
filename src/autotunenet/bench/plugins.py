@@ -3,8 +3,8 @@ import importlib
 import importlib.util
 import os
 import sys
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 ENV = "AUTOTUNENET_PLUGINS"    # loaded plugins, for worker processes (e.g. Ray) to load again
 

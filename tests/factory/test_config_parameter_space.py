@@ -2,10 +2,10 @@ import pytest
 import torch
 import yaml
 
+from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
 from autotunenet.config.loader import load_config_from_dict
 from autotunenet.config.schema import normalize_parameter_space
 from autotunenet.factory import build_pytorch_autotunenet
-from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
 
 
 def _torch_optimizer(lr=0.01):

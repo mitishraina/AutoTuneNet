@@ -1,5 +1,7 @@
-from typing import Dict, Any
+from typing import Any
+
 from .logger import get_logger
+
 
 class Tracker:
     def __init__(self):
@@ -9,7 +11,7 @@ class Tracker:
     def log_step(
         self,
         step: int,
-        params: Dict[str, Any],
+        params: dict[str, Any],
         score: float,
         best_score: float | None
     ) -> None:
@@ -28,7 +30,7 @@ class Tracker:
         if not self._rollback_active:
             self.logger.warning("Instability detected. Initiating rollback to last known good configuration.")
             self._rollback_active = True
-            
+
     def log_rollback_end(self):
         if self._rollback_active:
             self.logger.info("Rollback completed. Resuming optimization.")

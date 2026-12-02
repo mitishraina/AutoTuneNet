@@ -7,6 +7,8 @@ on:
     paths:
       - "src/**"
       - "tests/**"
+      - "examples/**"
+      - "benchmarks/*.py"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/ci.yml"
@@ -15,6 +17,8 @@ on:
     paths:
       - "src/**"
       - "tests/**"
+      - "examples/**"
+      - "benchmarks/*.py"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/ci.yml"
@@ -28,6 +32,18 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: astral-sh/setup-uv@v6
+      - name: ruff check
+        run: uvx ruff@0.17.5 check --output-format=github .
+
   test:
     name: ${{ matrix.suite.name }} (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
@@ -36,13 +52,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11"]
+        # Bench suites on the oldest and newest supported Python; the library on every version.
+        python-version: ["3.10", "3.13"]
         # The suites take a similar time, so they run side by side instead of one after another.
         suite:
           - {name: "Library", paths: "tests --ignore=tests/bench"}
           - {name: "Bench: PBT", paths: "tests/bench/test_pbt.py"}
           - {name: "Bench: end to end", paths: "tests/bench/test_end_to_end.py"}
           - {name: "Bench: other", paths: "tests/bench --ignore=tests/bench/test_pbt.py --ignore=tests/bench/test_end_to_end.py"}
+        include:
+          - {python-version: "3.11", suite: {name: "Library", paths: "tests --ignore=tests/bench"}}
+          - {python-version: "3.12", suite: {name: "Library", paths: "tests --ignore=tests/bench"}}
 
     steps:
       - name: Checkout repository (shallow)

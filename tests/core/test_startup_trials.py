@@ -2,10 +2,10 @@ import optuna
 import pytest
 import torch
 
-from autotunenet.parameters import ParameterSpace
 from autotunenet.bayesian_optimizer import BayesianOptimizer
-from autotunenet.factory import build_pytorch_autotunenet
 from autotunenet.config.loader import load_config_from_dict
+from autotunenet.factory import build_pytorch_autotunenet
+from autotunenet.parameters import ParameterSpace
 
 optuna.logging.set_verbosity(optuna.logging.ERROR)
 

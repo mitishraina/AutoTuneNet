@@ -1,9 +1,9 @@
 import optuna
 import torch
 
-from autotunenet.parameters import ParameterSpace
-from autotunenet.bayesian_optimizer import BayesianOptimizer
 from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
+from autotunenet.bayesian_optimizer import BayesianOptimizer
+from autotunenet.parameters import ParameterSpace
 
 optuna.logging.set_verbosity(optuna.logging.ERROR)
 

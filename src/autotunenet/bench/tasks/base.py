@@ -1,6 +1,6 @@
 """TaskSpec: what a benchmark task (a dataset and a model) must provide."""
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Optional, Tuple
 
 import torch.nn as nn
 from torch.utils.data import DataLoader
@@ -40,11 +40,11 @@ class TaskSpec:
         ... ))
     """
     name: str
-    build_loaders: Callable[[int, int], Tuple[DataLoader, DataLoader]]
+    build_loaders: Callable[[int, int], tuple[DataLoader, DataLoader]]
     build_test_loader: Callable[[int], DataLoader]
     build_model: Callable[[], nn.Module]
     batch_size: int
     lr: float                        # default (initial) learning rate
-    lr_range: Tuple[float, float]    # search range shared by every tuning method (log scale)
-    data_paths: Tuple[str, ...] = ()                # files/folders under the data directory it reads
-    prepare_data: Optional[Callable[[], None]] = None  # download them locally if missing
+    lr_range: tuple[float, float]    # search range shared by every tuning method (log scale)
+    data_paths: tuple[str, ...] = ()                # files/folders under the data directory it reads
+    prepare_data: Callable[[], None] | None = None  # download them locally if missing

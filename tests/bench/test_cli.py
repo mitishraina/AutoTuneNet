@@ -27,7 +27,7 @@ def test_top_level_help_lists_every_command_on_one_line(capsys):
     with pytest.raises(SystemExit):
         cli.main(["--help"])
     out = capsys.readouterr().out
-    for name, (summary, _, _) in cli.COMMANDS.items():
+    for name, (_summary, _, _) in cli.COMMANDS.items():
         assert name in out
     assert "autotunenet <command> --help" in out
 

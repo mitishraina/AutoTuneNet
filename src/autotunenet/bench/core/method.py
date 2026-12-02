@@ -11,7 +11,7 @@ reuse ctx.new_trainer() / ctx.new_scenario().
 import inspect
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Dict, List
+from typing import Any
 
 import torch
 
@@ -37,11 +37,11 @@ class RunContext:
     """
     task: Any                       # TaskSpec
     scenario_name: str
-    scenario_params: Dict[str, Any]
+    scenario_params: dict[str, Any]
     seed: int
     device: torch.device
     epochs: int
-    options: Dict[str, Any] = field(default_factory=dict)
+    options: dict[str, Any] = field(default_factory=dict)
 
     def new_scenario(self):
         """
@@ -103,13 +103,13 @@ class Controller(ABC):
         """
         ...
 
-    def extra(self) -> Dict[str, Any]:
+    def extra(self) -> dict[str, Any]:
         """Method-specific details to store with the result."""
         return {}
 
 
 def train_epochs(ctx: RunContext, ledger: ComputeLedger, trainer: Trainer, optimizer,
-                 scenario, controller: Controller) -> List[Dict[str, Any]]:
+                 scenario, controller: Controller) -> list[dict[str, Any]]:
     """
     Train `trainer.model` for ctx.epochs, calling the scenario before and the
     controller after every epoch. Returns the per-epoch history. The test

@@ -1,17 +1,18 @@
 """Built-in benchmark tasks. Register a new one with TASKS.add(name, TaskSpec(...))."""
-from autotunenet.bench.core.registry import TASKS
-from autotunenet.bench.tasks.base import TaskSpec
 from torchvision import datasets
 
+from autotunenet.bench.core.registry import TASKS
+from autotunenet.bench.tasks.base import TaskSpec
 from autotunenet.bench.tasks.data import (
-    load_dataset,
     get_cifar_loaders,
     get_cifar_test_loader,
     get_mnist_loaders,
     get_mnist_test_loader,
+    load_dataset,
 )
 from autotunenet.bench.tasks.models import CIFARCNN, MNISTCNN, ToyMLP
 from autotunenet.bench.tasks.toy import get_toy_loaders, get_toy_test_loader
+
 
 def _fetch(dataset_cls):
     def fetch():
