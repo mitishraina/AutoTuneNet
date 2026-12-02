@@ -253,6 +253,7 @@ def cmd_pull(args):
 
 def cmd_status(args):
     from collections import Counter
+
     from autotunenet.bench.run import pending_cells
     exp, _, results_dir = _context(args)
     cells = _cells(args, exp)
@@ -279,6 +280,7 @@ def cmd_report(args):
 
 def cmd_run(args):
     import os
+
     from autotunenet.bench.run import TIMEOUT_ENV
     previous = os.environ.get(TIMEOUT_ENV)
     if args.run_timeout:

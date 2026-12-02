@@ -1,16 +1,20 @@
 """The online optimizer: Optuna TPE (ask/tell) with metric smoothing, a stability guard and rollback."""
 import math
-from typing import Dict, Any
+from typing import Any
+
 import optuna
 from optuna.distributions import CategoricalDistribution, FloatDistribution
 from optuna.trial import TrialState
+
+from autotunenet.logging.error_handler import log_errors
+from autotunenet.logging.tracker import Tracker
+from autotunenet.safeguards.rollback import Rollback
+from autotunenet.safeguards.stability import StabilityMonitor
+
+from .metrics import DEFAULT_SMOOTHING_WINDOW, MetricSmoother
 from .optimizer import Optimizer, to_score
 from .parameters import ParameterSpace
-from .metrics import MetricSmoother, DEFAULT_SMOOTHING_WINDOW
-from autotunenet.safeguards.stability import StabilityMonitor
-from autotunenet.safeguards.rollback import Rollback
-from autotunenet.logging.tracker import Tracker
-from autotunenet.logging.error_handler import log_errors
+
 
 class BayesianOptimizer(Optimizer):
     """
@@ -70,23 +74,23 @@ class BayesianOptimizer(Optimizer):
 
         if not isinstance(n_startup_trials, int) or isinstance(n_startup_trials, bool) or n_startup_trials < 0:
             raise ValueError("n_startup_trials must be a non-negative integer")
-        
+
         self.study = optuna.create_study(
             direction="maximize",
             sampler=optuna.samplers.TPESampler(seed=seed, n_startup_trials=n_startup_trials)
         )
-        
+
         self._active_trial = None
-        
+
         self.smoother = MetricSmoother(window_size=smoothing_window)
         self.guard = StabilityMonitor()
         self.rollback = Rollback()
         self.tracker = Tracker()
         self.last_instability = False
         self.last_rollback = False
-        self._rollback_params = None 
-    
-    def suggest(self) -> Dict[str, Any]:
+        self._rollback_params = None
+
+    def suggest(self) -> dict[str, Any]:
         """
         Ask TPE for the next configuration.
 
@@ -97,24 +101,24 @@ class BayesianOptimizer(Optimizer):
         """
         self._active_trial = self.study.ask()
         params = {}
-        
+
         for name, values in self.param_space.space.items():
             if isinstance(values, tuple):
                 low, high = values
                 params[name] = self._active_trial.suggest_float(
                     name, low, high, log=self.param_space.is_log(name)
                 )
-                
+
             elif isinstance(values, list):
                 params[name] = self._active_trial.suggest_categorical(
                     name, values
                 )
-                
+
         return params
-    
-    
+
+
     @log_errors(context="BayesianOptimizer.observe")
-    def observe(self, params: Dict[str, Any], score: float) -> bool:
+    def observe(self, params: dict[str, Any], score: float) -> bool:
         """
         Report the score of the configuration from the last `suggest()`.
 
@@ -136,7 +140,7 @@ class BayesianOptimizer(Optimizer):
         """
         if self._active_trial is None:
             raise RuntimeError("No active trial to observe")
-        
+
         self.last_instability = False
         self.last_rollback = False
 
@@ -154,15 +158,15 @@ class BayesianOptimizer(Optimizer):
             smoothed_score = None
             self.guard.force_rollback()
             is_stable = False
-        
+
         trial = self._active_trial
         self._active_trial = None
-        
+
         if is_stable:
             if self.guard.in_rollback:
                 self.guard.exit_rollback()
                 self.tracker.log_rollback_end()
-                
+
             # The smoothed score drives the stability check and history; TPE gets
             # the raw score, which belongs to this config alone (the smoothing
             # window also contains epochs that ran under earlier configs).
@@ -173,7 +177,7 @@ class BayesianOptimizer(Optimizer):
             # allowance, may be a bad config.
             if not getattr(self.guard, "last_step_regressed", False):
                 self.rollback.update(params)
-            
+
             self.tracker.log_step(
                 step=self._step,
                 params=params,
@@ -199,7 +203,7 @@ class BayesianOptimizer(Optimizer):
                 self._rollback_params = self.rollback.rollback()
             self.tracker.log_rollback_start()
             return False
-        
+
     def _worst_completed_value(self):
         values = [
             t.value for t in self.study.trials
@@ -207,7 +211,7 @@ class BayesianOptimizer(Optimizer):
         ]
         return min(values) if values else None
 
-    def _record_observation(self, trial, params: Dict[str, Any], score: float) -> None:
+    def _record_observation(self, trial, params: dict[str, Any], score: float) -> None:
         """
         Tell the study which hyperparameters produced `score`.
 
@@ -252,4 +256,3 @@ class BayesianOptimizer(Optimizer):
     def rollback_params(self):
         """The last good configuration, set when `observe()` rejects a configuration; `None` until then."""
         return self._rollback_params
-        

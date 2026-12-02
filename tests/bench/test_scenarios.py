@@ -4,11 +4,11 @@ from types import SimpleNamespace
 import torch
 from torch.utils.data import Subset
 
-from autotunenet.bench.core.trainer import Trainer
 from autotunenet.bench.core.registry import TASKS
+from autotunenet.bench.core.trainer import Trainer
 from autotunenet.bench.scenarios.bad_initial_lr import BadInitialLR
 from autotunenet.bench.scenarios.gradient_noise import GradientNoise
-from autotunenet.bench.scenarios.label_noise import corrupt_labels, LabelNoise
+from autotunenet.bench.scenarios.label_noise import LabelNoise, corrupt_labels
 from autotunenet.bench.tasks.toy import LabelledTensors
 
 
@@ -29,9 +29,11 @@ def test_label_noise_changes_the_right_share_of_the_split_only():
 
 
 def test_label_noise_works_with_tensor_targets_and_keeps_global_rng():
-    random.seed(3); torch.manual_seed(3)
+    random.seed(3)
+    torch.manual_seed(3)
     expected = (random.random(), torch.rand(1).item())
-    random.seed(3); torch.manual_seed(3)
+    random.seed(3)
+    torch.manual_seed(3)
     base = _labels(200, tensor=True)
     before = base.targets.clone()
     corrupt_labels(base, 0.3, seed=1)

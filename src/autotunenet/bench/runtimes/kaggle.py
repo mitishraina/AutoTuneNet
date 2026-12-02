@@ -20,16 +20,15 @@ GitHub, otherwise from PyPI at your installed version.
 import importlib.metadata
 import json
 import queue
-import threading
 import re
 import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import time
 from pathlib import Path
-from typing import List
 
 import autotunenet
 from autotunenet.bench import progress
@@ -51,7 +50,7 @@ TOKEN_HELP = ("Create a token at kaggle.com -> profile picture -> Settings -> AP
 
 # ------------------------------------------------------------------ helpers
 
-def _kaggle_cmd(*args) -> List[str]:
+def _kaggle_cmd(*args) -> list[str]:
     cli = Path(sys.executable).with_name("kaggle")
     if not cli.exists() and shutil.which("kaggle") is None:
         raise SystemExit('The Kaggle CLI is missing: pip install "autotunenet[bench]"')
@@ -124,7 +123,7 @@ class LogFollower(threading.Thread):
             self.proc.terminate()
 
 
-def downloaded_events(log_dir: Path) -> List[dict]:
+def downloaded_events(log_dir: Path) -> list[dict]:
     """Events from a finished notebook's downloaded logs (logs/gpu<N>.log)."""
     found = []
     for path in sorted(log_dir.glob("gpu*.log")):
@@ -136,16 +135,16 @@ def downloaded_events(log_dir: Path) -> List[dict]:
     return found
 
 
-def snapshot(kernel_id: str, seconds: float = 20) -> List[dict]:
+def snapshot(kernel_id: str, seconds: float = 20) -> list[dict]:
     """Events of a running notebook so far, read from its live output for a few seconds."""
     proc = subprocess.Popen(_kaggle_cmd("kernels", "logs", "-f", kernel_id), text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=1)
-    lines: List[str] = []
+    lines: list[str] = []
     reader = threading.Thread(target=lambda: lines.extend(proc.stdout), daemon=True)
     reader.start()
     reader.join(seconds)
     proc.terminate()
-    return [e for e in map(progress.parse, (_clean(l) for l in lines if not _is_cli_message(l))) if e]
+    return [e for e in map(progress.parse, (_clean(line) for line in lines if not _is_cli_message(line))) if e]
 
 
 def slugify(text: str) -> str:
@@ -244,7 +243,7 @@ class Kaggle(Runtime):
         return out.returncode == 0
 
     # -- stages --------------------------------------------------------------
-    def setup(self) -> List[str]:
+    def setup(self) -> list[str]:
         problems = []
         try:
             print(f"[setup] Kaggle account: {self.user}")
@@ -398,7 +397,7 @@ class Kaggle(Runtime):
     def _log_dir(exp, results_dir) -> Path:
         return results_dir / exp.name / ".runtime" / "logs"
 
-    def describe(self, exp, results_dir) -> List[str]:
+    def describe(self, exp, results_dir) -> list[str]:
         state = self._load(exp, results_dir)
         if not state["notebooks"]:
             return ["kaggle: nothing prepared yet"]
@@ -434,7 +433,7 @@ class Kaggle(Runtime):
         state = self._load(exp, results_dir)
         board = self._board(exp, results_dir, state)
         views = {nb["slug"]: view for nb, view in zip(state["notebooks"], board.notebooks)}
-        events: "queue.Queue" = queue.Queue()
+        events: queue.Queue = queue.Queue()
         followers: dict = {}
         board.downloaded = sum(nb["cells"] for nb in state["notebooks"] if nb["pulled"])
         backfilled = set()

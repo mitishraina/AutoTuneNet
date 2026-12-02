@@ -1,6 +1,5 @@
 """Decides whether a new score is safe, or whether training should roll back."""
 import math
-from typing import Optional
 
 from autotunenet.logging.logger import get_logger
 
@@ -32,7 +31,7 @@ class StabilityMonitor:
         >>> guard.update(score=-1.5, best_score=-1.0)   # 2nd: roll back
         False
     """
-    
+
     def __init__(self, max_regression: float = 0.2, patience: int = 2, cooldown: int = 3):
         """
         Args:
@@ -44,14 +43,14 @@ class StabilityMonitor:
         self.max_regression = max_regression
         self.patience = patience
         self.cooldown = cooldown
-        
+
         self._cooldown_remaining = 0
         self._in_rollback = False
         self.reset()
-        
+
     def _is_score_valid(self, score: float) -> bool:
         return not (math.isnan(score) or math.isinf(score))
-        
+
     def is_regression(self, score: float, best_score: float) -> bool:
         """
         Return whether `score` is more than `max_regression` below `best_score`.
@@ -61,11 +60,11 @@ class StabilityMonitor:
         """
         if best_score is None:
             return False
-            
+
         drop = (best_score - score)/max(abs(best_score), 1e-8)
         return drop > self.max_regression
-        
-    def update(self, score: float, best_score: Optional[float]) -> bool:
+
+    def update(self, score: float, best_score: float | None) -> bool:
         """
         Judge one step and update the guard's state.
 
@@ -99,24 +98,24 @@ class StabilityMonitor:
 
         patience = (not self._is_score_valid(score)) or self.is_regression(score, best_score)
         self.last_step_regressed = patience
-        
+
         if self._cooldown_remaining > 0:
             # Cooldown only suppresses a second rollback; the step is still
             # judged above, so a regressing step is not recorded as good.
             self._cooldown_remaining -= 1
             return True
-            
+
         if patience:
             self._patience += 1
         else:
             self._patience = 0
-            
+
         if self._patience >= self.patience:
             self._enter_rollback()
             return False
         return True
-    
-    
+
+
     def force_rollback(self) -> None:
         """Enter rollback immediately, bypassing patience and cooldown."""
         self._enter_rollback()
@@ -125,20 +124,19 @@ class StabilityMonitor:
         self._in_rollback = True
         self._patience = 0
         self._cooldown_remaining = self.cooldown
-        
+
     def exit_rollback(self):
         """Leave the rollback state (called once a step is accepted again)."""
         self._in_rollback = False
-        
+
     @property
     def in_rollback(self) -> bool:
         """Whether the last rollback has not yet been followed by an accepted step."""
-        return self._in_rollback 
-        
+        return self._in_rollback
+
     def reset(self) -> None:
         """Clear the regression count, cooldown and rollback state."""
         self.last_step_regressed = False
         self._patience = 0
         self._cooldown_remaining = 0
-        self._in_rollback = False 
-        
+        self._in_rollback = False

@@ -3,7 +3,7 @@ import json
 import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 SCHEMA_VERSION = 1
 
@@ -13,8 +13,8 @@ class RunOutcome:
     """What a method returns: test metrics, per-epoch history, method extras."""
     test_loss: float
     test_accuracy: float
-    history: List[Dict[str, Any]]        # one dict per epoch of the reported model
-    extra: Dict[str, Any] = field(default_factory=dict)
+    history: list[dict[str, Any]]        # one dict per epoch of the reported model
+    extra: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -47,12 +47,12 @@ class RunResult:
     seed: int
     test_loss: float
     test_accuracy: float
-    history: List[Dict[str, Any]]
-    shift_epoch: Optional[int]
-    compute: Dict[str, Any]
-    environment: Dict[str, Any]
-    config: Dict[str, Any]
-    extra: Dict[str, Any] = field(default_factory=dict)
+    history: list[dict[str, Any]]
+    shift_epoch: int | None
+    compute: dict[str, Any]
+    environment: dict[str, Any]
+    config: dict[str, Any]
+    extra: dict[str, Any] = field(default_factory=dict)
     schema_version: int = SCHEMA_VERSION
 
     def save(self, path: Path) -> None:

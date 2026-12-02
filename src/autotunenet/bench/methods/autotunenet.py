@@ -1,8 +1,8 @@
 from optuna.trial import TrialState
 
-from autotunenet.factory import build_pytorch_autotunenet
 from autotunenet.bench.core.method import Controller, SingleRunMethod
 from autotunenet.bench.core.registry import METHODS
+from autotunenet.factory import build_pytorch_autotunenet
 
 
 class _AutoTuneNet(Controller):

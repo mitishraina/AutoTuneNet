@@ -69,11 +69,11 @@ def log_exception(logger: logging.Logger, exc: Exception, context: str | None = 
     error_type = type(exc).__name__
     error_msg = str(exc)
     tb = traceback.format_exc()
-    
+
     header = f"EXCEPTION OCCURED [{error_type}]"
     if context:
         header += f" | Context: {context}"
-        
+
     logger.error(header)
     logger.error(f"Message: {error_msg}")
     logger.error("Traceback:")

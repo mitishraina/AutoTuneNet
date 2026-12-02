@@ -10,8 +10,8 @@ import os
 import signal
 import time
 import traceback
+from collections.abc import Sequence
 from pathlib import Path
-from typing import List, Optional, Sequence
 
 from autotunenet.bench import progress
 from autotunenet.bench.core.device import resolve_device
@@ -90,18 +90,18 @@ def path_of(results_dir: Path, exp: Experiment, cell: Cell) -> Path:
     return result_path(results_dir, exp.name, cell.method, cell.task, cell.scenario, cell.seed)
 
 
-def pending_cells(exp: Experiment, results_dir: Path, cells: Optional[Sequence[Cell]] = None) -> List[Cell]:
+def pending_cells(exp: Experiment, results_dir: Path, cells: Sequence[Cell] | None = None) -> list[Cell]:
     """Cells without a result yet (all of the experiment's cells by default)."""
     cells = exp.cells() if cells is None else cells
     return [c for c in cells if not path_of(results_dir, exp, c).exists()]
 
 
-def read_cells(path: Path) -> List[Cell]:
+def read_cells(path: Path) -> list[Cell]:
     return [Cell(**c) for c in json.loads(Path(path).read_text())]
 
 
 def execute(exp: Experiment, cells: Sequence[Cell], device_name: str, results_dir: Path,
-            force: bool = False) -> List[Cell]:
+            force: bool = False) -> list[Cell]:
     """Run the given cells (skipping finished ones unless force); returns the cells that failed."""
     todo = cells if force else pending_cells(exp, results_dir, cells)
     device = resolve_device(device_name)

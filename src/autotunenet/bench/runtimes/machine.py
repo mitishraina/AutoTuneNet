@@ -1,5 +1,4 @@
 """The default runtime: train on this machine (CUDA GPU, then Apple GPU, then CPU)."""
-from typing import List
 
 from autotunenet.bench.core.device import resolve_device
 from autotunenet.bench.run import execute, pending_cells
@@ -9,7 +8,7 @@ from autotunenet.bench.runtimes.base import Runtime
 class Machine(Runtime):
     name = "machine"
 
-    def setup(self) -> List[str]:
+    def setup(self) -> list[str]:
         print(f"[setup] this machine: training on {resolve_device('auto')}")
         return []
 

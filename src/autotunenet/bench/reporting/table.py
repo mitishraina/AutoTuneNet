@@ -4,12 +4,16 @@ scenario, each cell holding the test-accuracy summary and its rank.
 Renderers (image, Markdown, HTML) only format this structure.
 """
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
 
 from autotunenet.bench.reporting.labels import (
-    BASELINE, METHOD_ORDER, SCENARIO_ORDER, TASK_LABELS, SCENARIO_LABELS, label, ordered,
+    BASELINE,
+    METHOD_ORDER,
+    SCENARIO_LABELS,
+    SCENARIO_ORDER,
+    TASK_LABELS,
+    label,
+    ordered,
 )
-
 
 DONE, PARTIAL, PENDING, NA = "done", "partial", "pending", "n/a"
 
@@ -17,24 +21,24 @@ DONE, PARTIAL, PENDING, NA = "done", "partial", "pending", "n/a"
 @dataclass
 class Cell:
     status: str = NA                    # done | partial (some seeds) | pending (planned, not run) | n/a
-    mean: Optional[float] = None        # test accuracy in %
-    std: Optional[float] = None
+    mean: float | None = None        # test accuracy in %
+    std: float | None = None
     n: int = 0                          # seeds with results
     planned: int = 0                    # seeds planned (0 when there is no plan)
-    rank: Optional[int] = None          # 1 = best in its column (among cells with results)
-    delta: Optional[float] = None       # percentage points vs the baseline in the same column
+    rank: int | None = None          # 1 = best in its column (among cells with results)
+    delta: float | None = None       # percentage points vs the baseline in the same column
     worse_than_baseline: bool = False
 
 
 @dataclass
 class Matrix:
-    columns: List[Tuple[str, str]]                      # (task, scenario)
-    rows: List[str]                                     # methods, baseline last
-    cells: Dict[Tuple[str, str, str], Cell]             # (method, task, scenario)
-    cost: Dict[str, Optional[dict]] = field(default_factory=dict)  # method -> epochs / parallel / restarts
-    tasks: List[str] = field(default_factory=list)
+    columns: list[tuple[str, str]]                      # (task, scenario)
+    rows: list[str]                                     # methods, baseline last
+    cells: dict[tuple[str, str, str], Cell]             # (method, task, scenario)
+    cost: dict[str, dict | None] = field(default_factory=dict)  # method -> epochs / parallel / restarts
+    tasks: list[str] = field(default_factory=list)
 
-    def progress(self) -> Tuple[int, int]:
+    def progress(self) -> tuple[int, int]:
         """(cells complete, cells planned); without a plan every cell with results counts."""
         planned = [c for c in self.cells.values() if c.status != NA]
         return sum(c.status == DONE for c in planned), len(planned)
@@ -49,7 +53,7 @@ class Matrix:
         return label(TASK_LABELS, task)
 
 
-def build_matrix(summary: dict, plan: Optional[dict] = None) -> Matrix:
+def build_matrix(summary: dict, plan: dict | None = None) -> Matrix:
     """
     plan (optional): {"cells": {(method, task, scenario), ...}, "seeds": int} from
     an experiment file. With a plan, every planned cell appears: with results,
@@ -103,7 +107,7 @@ def _mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
-def cost_text(cost: Optional[dict]) -> str:
+def cost_text(cost: dict | None) -> str:
     if cost is None:
         return "—"
     text = f"{cost['epochs']:.0f} epochs"

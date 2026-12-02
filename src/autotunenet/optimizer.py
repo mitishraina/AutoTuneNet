@@ -1,7 +1,7 @@
 """Base class shared by AutoTuneNet optimizers, and metric-to-score conversion."""
-from abc import ABC, abstractmethod
 import math
-from typing import TYPE_CHECKING, Any, Dict, List, Tuple
+from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from autotunenet.parameters import ParameterSpace
@@ -50,11 +50,11 @@ class Optimizer(ABC):
             param_space: The search space, usually a `ParameterSpace`.
         '''
         self.param_space = param_space
-        self.history: List[Tuple[Dict[str, Any], float]] = []
+        self.history: list[tuple[dict[str, Any], float]] = []
         self._step = 0
 
     @abstractmethod
-    def suggest(self) -> Dict[str, Any]:
+    def suggest(self) -> dict[str, Any]:
         '''
         Propose the next configuration to try.
 
@@ -63,7 +63,7 @@ class Optimizer(ABC):
         '''
         pass
 
-    def observe(self, params: Dict[str, Any], score: float) -> None:
+    def observe(self, params: dict[str, Any], score: float) -> None:
         '''
         Record the score of a configuration.
 
@@ -75,11 +75,11 @@ class Optimizer(ABC):
             ValueError: `score` is not a single number.
         '''
         score = to_score(score)
-        
+
         self._step += 1
         self.history.append((params, score))
-        
-    def best_result(self) -> Tuple[Dict[str, Any], float]:
+
+    def best_result(self) -> tuple[dict[str, Any], float]:
         """
         Return the best `(params, score)` in `history`, ignoring non-finite scores.
 
@@ -93,10 +93,10 @@ class Optimizer(ABC):
             raise RuntimeError("No observations available yet")
         return max(finite, key=lambda item: item[1])
 
-    def best_params(self) -> Dict[str, Any]:
+    def best_params(self) -> dict[str, Any]:
         """Return the hyperparameters of `best_result()`."""
         return self.best_result()[0]
-    
+
     def best_score(self) -> float:
         """Return the score of `best_result()`."""
         return self.best_result()[1]

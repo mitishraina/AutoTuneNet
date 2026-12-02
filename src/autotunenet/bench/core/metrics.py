@@ -1,9 +1,9 @@
 """Metrics computed from a run's per-epoch history (pure functions)."""
-from typing import Dict, List, Optional, Sequence
+from collections.abc import Sequence
 
 
-def post_shift_metrics(val_losses: Sequence[float], shift_epoch: Optional[int],
-                       epsilon: float = 0.05) -> Dict[str, Optional[float]]:
+def post_shift_metrics(val_losses: Sequence[float], shift_epoch: int | None,
+                       epsilon: float = 0.05) -> dict[str, float | None]:
     """
     How a run coped with a shift at `shift_epoch` (the first epoch trained under it).
 
@@ -32,5 +32,5 @@ def cumulative_regret(controller_val_losses: Sequence[float], baseline_val_losse
     return float(sum(c - b for c, b in zip(controller_val_losses, baseline_val_losses)))
 
 
-def val_losses(history: List[dict]) -> List[float]:
+def val_losses(history: list[dict]) -> list[float]:
     return [h["val_loss"] for h in history]

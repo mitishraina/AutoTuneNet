@@ -2,7 +2,7 @@
 import math
 import random
 import warnings
-from typing import Dict, Any
+from typing import Any
 
 # A range spanning at least this ratio (high / low) is wide enough that a
 # linear scale badly over-samples its top end.
@@ -38,7 +38,7 @@ class ParameterSpace:
         True
     """
 
-    def __init__(self, space: Dict[str, Any]):
+    def __init__(self, space: dict[str, Any]):
         """
         Args:
             space: Mapping from hyperparameter name to its range or choices
@@ -56,8 +56,8 @@ class ParameterSpace:
             UserWarning: A linear range with `low > 0` spans 100x or more;
                 use `log=True` for such ranges.
         """
-        self.space: Dict[str, Any] = dict(space)
-        self.log: Dict[str, bool] = {}
+        self.space: dict[str, Any] = dict(space)
+        self.log: dict[str, bool] = {}
         self._validate_space()
 
     def _validate_space(self) -> None:
@@ -113,7 +113,7 @@ class ParameterSpace:
             except ValueError:
                 raise ValueError(
                     f"Parameter '{name}' value '{value}' is not numeric"
-                )
+                ) from None
 
         raise TypeError(
             f"Parameter '{name}' has invalid type: {type(value)}"
@@ -123,7 +123,7 @@ class ParameterSpace:
         """Return whether `name` is a log-scale range (`False` for choices and unknown names)."""
         return self.log.get(name, False)
 
-    def sample(self) -> Dict[str, Any]:
+    def sample(self) -> dict[str, Any]:
         """
         Draw one random configuration (uniform, or log-uniform for log ranges).
 

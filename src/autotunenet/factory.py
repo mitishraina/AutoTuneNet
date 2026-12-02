@@ -1,12 +1,13 @@
 """Build a ready-to-use PyTorch adapter from a configuration dictionary."""
 import torch
 
-from autotunenet.parameters import ParameterSpace
-from autotunenet.bayesian_optimizer import BayesianOptimizer
-from autotunenet.metrics import DEFAULT_SMOOTHING_WINDOW
 from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
+from autotunenet.bayesian_optimizer import BayesianOptimizer
 from autotunenet.config.schema import AutoTuneConfig
+from autotunenet.metrics import DEFAULT_SMOOTHING_WINDOW
+from autotunenet.parameters import ParameterSpace
 from autotunenet.safeguards.stability import StabilityMonitor
+
 
 def build_pytorch_autotunenet(
     torch_optimizer: torch.optim.Optimizer,

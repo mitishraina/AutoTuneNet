@@ -1,5 +1,4 @@
 """Scenario: what happens to a training run besides the method's own decisions."""
-from typing import Optional
 
 
 class Scenario:
@@ -16,7 +15,7 @@ class Scenario:
         overrides_initial_lr: `True` if every method, including population
             methods, must start from `initial_lr(task)`.
     """
-    shift_epoch: Optional[int] = None
+    shift_epoch: int | None = None
     overrides_initial_lr: bool = False   # True if every method must start from initial_lr(task)
 
     def initial_lr(self, task) -> float:

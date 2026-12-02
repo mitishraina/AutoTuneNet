@@ -53,6 +53,7 @@ def test_prepare_spreads_every_pending_cell_over_the_gpus_once(tmp_path, monkeyp
 def test_a_deleted_notebook_ends_its_round(tmp_path, monkeypatch):
     """A notebook deleted on Kaggle must not keep `run` waiting forever."""
     from types import SimpleNamespace
+
     from autotunenet.bench.runtimes import kaggle as K
     exp = Experiment.load("smoke")
     monkeypatch.setattr(K.Kaggle, "user", property(lambda self: "someone"))
@@ -70,6 +71,7 @@ def test_a_deleted_notebook_ends_its_round(tmp_path, monkeypatch):
 def test_prepare_replaces_a_round_whose_notebooks_are_gone(tmp_path, monkeypatch, capsys):
     """`run` after the notebooks were deleted must plan new ones, not 'continue' nothing."""
     from types import SimpleNamespace
+
     from autotunenet.bench.runtimes import kaggle as K
     exp = Experiment.load("smoke")
     monkeypatch.setattr(K.Kaggle, "user", property(lambda self: "someone"))

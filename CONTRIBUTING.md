@@ -40,7 +40,7 @@ Commit `uv.lock` whenever `pyproject.toml` changes; CI installs with `uv sync --
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `fix(adapter): restore the rollback target exactly`.
 - New behaviour comes with tests, and a fixed bug comes with a test that failed before the fix.
 - Add a line under `Unreleased` in `CHANGELOG.md` for anything a user would notice.
-- CI runs the tests on Python 3.10 and 3.11 and builds the documentation; both must pass.
+- CI runs `ruff check` and the tests (Python 3.10 to 3.13) and builds the documentation; all must pass. Run `uv run ruff check .` before pushing.
 
 ## Benchmark results
 

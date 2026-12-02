@@ -12,7 +12,6 @@ import os
 import sys
 import time
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
 
 MARKER = "@@autotunenet "
 EVENTS_ENV = "AUTOTUNENET_EVENTS"
@@ -35,7 +34,7 @@ def emit(event: str, **fields) -> None:
         print(MARKER + json.dumps({"event": event, "time": time.time(), **fields}), flush=True)
 
 
-def parse(line: str) -> Optional[dict]:
+def parse(line: str) -> dict | None:
     """The event in a log line, or None."""
     i = line.find(MARKER)
     if i < 0:
@@ -73,11 +72,11 @@ def run_failed(i: int, n: int, cell, error: str) -> None:
 @dataclass
 class Slot:
     """One GPU process inside a notebook."""
-    run: Optional[str] = None
+    run: str | None = None
     since: float = 0.0
     done: int = 0
     total: int = 0
-    failed: List[str] = field(default_factory=list)
+    failed: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -85,12 +84,12 @@ class NotebookProgress:
     title: str
     cells: int
     state: str = "prepared"
-    slots: Dict[int, Slot] = field(default_factory=dict)
-    last: Optional[str] = None
+    slots: dict[int, Slot] = field(default_factory=dict)
+    last: str | None = None
     last_time: float = 0.0
     applied: set = field(default_factory=set)
 
-    def apply(self, event: dict) -> Optional[str]:
+    def apply(self, event: dict) -> str | None:
         """
         Update from one event; return a one-line description of it, or None if
         it was already applied (Kaggle replays the whole log on every reconnect).
@@ -139,7 +138,7 @@ def _bar(done: int, total: int, width: int = 10) -> str:
 class Board:
     """Draws the progress of a hosted run; redraws in place on a terminal."""
 
-    def __init__(self, title: str, notebooks: List[NotebookProgress], log_dir, stream=None):
+    def __init__(self, title: str, notebooks: list[NotebookProgress], log_dir, stream=None):
         self.title, self.notebooks, self.log_dir = title, notebooks, log_dir
         self.stream = stream or sys.stdout
         self.started = time.time()
@@ -148,7 +147,7 @@ class Board:
         self._height = 0
         self.live = self.stream.isatty() and os.environ.get("TERM") != "dumb"
 
-    def lines(self) -> List[str]:
+    def lines(self) -> list[str]:
         now = time.time()
         gpus = sum(max(len(nb.slots), 2) for nb in self.notebooks)
         out = [f"{self.title} · {self.total} runs on {len(self.notebooks)} notebook(s) ({gpus} GPUs)"

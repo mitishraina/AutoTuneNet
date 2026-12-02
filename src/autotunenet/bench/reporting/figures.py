@@ -1,7 +1,7 @@
 """Figures drawn from per-run histories: mean line with a +/- 1 std band over seeds."""
 from collections import defaultdict
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable, List, Optional
 
 import matplotlib
 
@@ -10,7 +10,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from autotunenet.bench.reporting.labels import (  # noqa: E402
-    METHOD_LABELS, METHOD_ORDER, SCENARIO_LABELS, TASK_LABELS, label, ordered,
+    METHOD_LABELS,
+    METHOD_ORDER,
+    SCENARIO_LABELS,
+    TASK_LABELS,
+    label,
+    ordered,
 )
 
 # One colour per method everywhere; the paper's three methods keep the paper's colours.
@@ -40,7 +45,7 @@ def _finish(fig, ax, title, xlabel, ylabel, path: Path, note: str):
 
 
 def curves(results, task: str, scenario: str, key: str, path: Path, title: str,
-           methods: Optional[Iterable[str]] = None, log_y: bool = False, ylabel: Optional[str] = None) -> bool:
+           methods: Iterable[str] | None = None, log_y: bool = False, ylabel: str | None = None) -> bool:
     """Per-epoch `key` (val_loss, val_accuracy, lr) for each method; marks the shift epoch."""
     cells = _by_cell(results)
     available = {m for (m, t, s) in cells if t == task and s == scenario}
@@ -89,7 +94,7 @@ def accuracy_vs_compute(results, task: str, scenario: str, path: Path) -> bool:
     return True
 
 
-def paper_figures(results, task: str, out_dir: Path) -> List[Path]:
+def paper_figures(results, task: str, out_dir: Path) -> list[Path]:
     """The four figures from the AutoTuneNet paper, for one task."""
     t = label(TASK_LABELS, task)
     trio = ["fixed_lr", "cosine", "autotunenet"]

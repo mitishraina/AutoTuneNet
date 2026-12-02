@@ -10,7 +10,7 @@ def test_raise_outside_except_block():
 
 def test_inside_except_block_reports_file_and_line():
     try:
-        1 / 0
+        _ = 1 / 0
     except ZeroDivisionError as e:
         err = CustomException(e, sys)
     assert "test_custom_exception.py" in str(err)

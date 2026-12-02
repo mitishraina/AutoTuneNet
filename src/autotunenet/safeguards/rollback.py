@@ -1,6 +1,7 @@
 """Stores the last known-good hyperparameters so they can be restored."""
 
-from typing import Dict, Any, Optional
+from typing import Any
+
 
 class Rollback:
     """
@@ -11,13 +12,13 @@ class Rollback:
     """
 
     def __init__(self):
-        self._last_good_params: Optional[Dict[str, Any]] = None
-        
-    def update(self, params: Dict[str, Any]) -> None:
+        self._last_good_params: dict[str, Any] | None = None
+
+    def update(self, params: dict[str, Any]) -> None:
         """Remember `params` (a copy) as the last good configuration."""
         self._last_good_params = params.copy()
-        
-    def rollback(self) -> Dict[str, Any]:
+
+    def rollback(self) -> dict[str, Any]:
         """
         Return a copy of the last good configuration.
 
@@ -26,5 +27,5 @@ class Rollback:
         """
         if self._last_good_params is None:
             raise RuntimeError("No safe parameters available for rollback")
-        
+
         return self._last_good_params.copy()

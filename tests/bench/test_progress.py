@@ -66,6 +66,7 @@ def test_kaggle_cli_messages_and_mangled_text_are_cleaned():
 
 def test_downloaded_gpu_logs_fill_in_events_the_stream_missed(tmp_path):
     import json
+
     from autotunenet.bench.runtimes.kaggle import downloaded_events
     done = {"event": "done", "i": 1, "n": 1, "method": "pbt", "task": "mnist", "scenario": "stationary",
             "seed": 42, "accuracy": 0.99, "seconds": 760, "time": 1.0}

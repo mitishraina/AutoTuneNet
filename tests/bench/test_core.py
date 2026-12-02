@@ -5,7 +5,7 @@ from torch.utils.data import DataLoader, TensorDataset
 
 from autotunenet.bench.core.experiment import Experiment, parse_shard, take_shard
 from autotunenet.bench.core.metrics import cumulative_regret, post_shift_metrics
-from autotunenet.bench.core.registry import METHODS, Registry, SCENARIOS, TASKS
+from autotunenet.bench.core.registry import METHODS, SCENARIOS, TASKS, Registry
 from autotunenet.bench.core.result import RunResult, result_path
 from autotunenet.bench.core.trainer import Trainer
 

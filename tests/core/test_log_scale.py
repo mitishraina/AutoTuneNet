@@ -4,9 +4,9 @@ import warnings
 import optuna
 import pytest
 
-from autotunenet.parameters import ParameterSpace
 from autotunenet.bayesian_optimizer import BayesianOptimizer
 from autotunenet.config.schema import normalize_parameter_space
+from autotunenet.parameters import ParameterSpace
 
 optuna.logging.set_verbosity(optuna.logging.ERROR)
 

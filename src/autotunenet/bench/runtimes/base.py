@@ -6,8 +6,8 @@ repeat: it skips work already done, so interrupting at any point and running
 the same command again continues where it stopped.
 """
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
 from pathlib import Path
-from typing import List, Sequence
 
 from autotunenet.bench.core.experiment import Cell, Experiment
 
@@ -25,7 +25,7 @@ class Runtime(ABC):
     """
     name: str = ""
 
-    def setup(self) -> List[str]:
+    def setup(self) -> list[str]:
         """
         Check what this runtime needs.
 
@@ -73,13 +73,13 @@ class Runtime(ABC):
         """Whether started work is still running."""
         return False
 
-    def describe(self, exp: Experiment, results_dir: Path) -> List[str]:
+    def describe(self, exp: Experiment, results_dir: Path) -> list[str]:
         """Status lines for `autotunenet status`."""
         return []
 
     @abstractmethod
     def run(self, exp: Experiment, exp_path: Path, cells: Sequence[Cell], results_dir: Path,
-            plugins: Sequence[str], parallel: int, device: str) -> List[Cell]:
+            plugins: Sequence[str], parallel: int, device: str) -> list[Cell]:
         """
         Run every stage until the cells are done or the work stops.
 
