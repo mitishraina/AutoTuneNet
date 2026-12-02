@@ -449,6 +449,7 @@ class Kaggle(Runtime):
         board.downloaded = sum(nb["cells"] for nb in state["notebooks"] if nb["pulled"])
         backfilled = set()
         next_poll = 0.0
+        done = False
         try:
             while True:
                 if time.time() >= next_poll:
@@ -474,14 +475,15 @@ class Kaggle(Runtime):
                             backfilled.add(nb["slug"])
                             for event in downloaded_events(board.log_dir / nb["slug"]):
                                 events.put(("event", nb["slug"], event))
-                    if not self.in_progress(exp, results_dir):
-                        break
+                    done = not self.in_progress(exp, results_dir)
                     next_poll = time.time() + 60
                 while not events.empty():
                     kind, slug, event = events.get()
                     text = views[slug].apply(event) if kind == "event" else None
                     if text:
                         board.note(f"{slug} GPU {event.get('gpu', 0)}  {text}")
+                if done:                 # after applying the last notebook's downloaded events
+                    break
                 board.draw()
                 time.sleep(2)
         finally:
