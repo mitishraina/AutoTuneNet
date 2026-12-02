@@ -1,6 +1,6 @@
 import json
 
-from autotunenet.bench.core.experiment import Experiment
+from autotunenet.bench.core.experiment import BUILT_IN, Experiment
 from autotunenet.bench.runtimes import RUNTIMES, get_runtime
 from autotunenet.bench.runtimes.kaggle import GPUS_PER_NOTEBOOK, Kaggle, render_notebook, slugify
 
@@ -65,3 +65,23 @@ def test_a_deleted_notebook_ends_its_round(tmp_path, monkeypatch):
     assert runtime._state_of("someone/nb") == "missing"
     assert runtime.pull(exp, tmp_path, quiet=True) == 0
     assert not runtime.in_progress(exp, tmp_path)
+
+
+def test_prepare_replaces_a_round_whose_notebooks_are_gone(tmp_path, monkeypatch, capsys):
+    """`run` after the notebooks were deleted must plan new ones, not 'continue' nothing."""
+    from types import SimpleNamespace
+    from autotunenet.bench.runtimes import kaggle as K
+    exp = Experiment.load("smoke")
+    monkeypatch.setattr(K.Kaggle, "user", property(lambda self: "someone"))
+    monkeypatch.setattr(K.Kaggle, "_dataset_exists", lambda self, task: False)
+    monkeypatch.setattr(K, "kaggle", lambda *a, **k: SimpleNamespace(
+        stdout="", stderr="Cannot access kernel 'someone/nb' (Permission 'kernels.get' was denied)."))
+    runtime = K.Kaggle()
+    runtime._save(exp, tmp_path, {"round": 1, "install": "x", "notebooks": [
+        {"id": "someone/nb", "slug": "nb", "title": "t", "datasets": [], "cells": 2,
+         "pushed": True, "pulled": False, "state": "running"}]})
+    runtime.prepare(exp, BUILT_IN / "smoke.yaml", None, tmp_path, [], 2)
+    state = runtime._load(exp, tmp_path)
+    assert state["round"] == 2
+    assert state["notebooks"] and not any(nb["pushed"] for nb in state["notebooks"])
+    assert "still in progress" not in capsys.readouterr().out

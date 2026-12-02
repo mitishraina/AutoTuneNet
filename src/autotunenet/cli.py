@@ -299,8 +299,7 @@ def _run(args):
     if not args.no_report:
         from autotunenet.bench.report import build_report, plan_of
         if any((results_dir / exp.name).glob("*/*/*/seed_*.json")):
-            out = build_report(results_dir, exp.name, "Support matrix", plan_of(exp))
-            print((out / "support_matrix.md").read_text())
+            build_report(results_dir, exp.name, "Support matrix", plan_of(exp))
     if left:
         print(f"{len(left)} cell(s) are not finished; run the same command again to continue.")
         return 1
