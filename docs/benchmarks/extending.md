@@ -15,7 +15,45 @@ autotunenet run --experiment examples/bench_experiment.yaml --plugins examples/b
 A task is a `TaskSpec`: how to build the data loaders, the test loader and a fresh model, plus training defaults.
 
 ```python
---8<-- "examples/bench_plugin.py:task"
+_TRANSFORM = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.2860,), (0.3530,))])
+
+
+def _loaders(batch_size: int, seed: int):
+    full = load_dataset(datasets.FashionMNIST, train=True, transform=_TRANSFORM)
+    val_size = len(full) // 10
+    train, val = random_split(full, [len(full) - val_size, val_size],
+                              generator=torch.Generator().manual_seed(seed))   # same split for every method
+    return DataLoader(train, batch_size, shuffle=True), DataLoader(val, batch_size)
+
+
+def _test_loader(batch_size: int):
+    return DataLoader(load_dataset(datasets.FashionMNIST, train=False, transform=_TRANSFORM), batch_size)
+
+
+def _fetch():
+    for train in (True, False):
+        load_dataset(datasets.FashionMNIST, train=train)
+
+
+def _model():
+    return nn.Sequential(
+        nn.Conv2d(1, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        nn.Flatten(), nn.Linear(64 * 7 * 7, 128), nn.ReLU(), nn.Linear(128, 10),
+    )
+
+
+TASKS.add("fashion_mnist", TaskSpec(
+    name="fashion_mnist",
+    build_loaders=_loaders,
+    build_test_loader=_test_loader,
+    build_model=_model,
+    batch_size=64,
+    lr=1e-3,                          # initial learning rate (Adam)
+    lr_range=(1e-4, 1e-2),            # every tuning method searches this, log scale
+    data_paths=("FashionMNIST/raw",), # what to upload for hosted runtimes, relative to the data dir
+    prepare_data=_fetch,
+))
 ```
 
 | Field | Meaning |
@@ -35,7 +73,23 @@ Read data from the data directory (`autotunenet.bench.paths.data_dir()`: `./data
 A scenario changes training independently of the method: corrupt data, add noise, or force a starting learning rate. Subclass `Scenario` and register it:
 
 ```python
---8<-- "examples/bench_plugin.py:scenario"
+@SCENARIOS.register("input_noise")
+class InputNoise(Scenario):
+    """From `start_epoch`, Gaussian noise with standard deviation `std` is added to every input."""
+
+    def __init__(self, start_epoch: int = 5, std: float = 0.5, seed: int = 0):
+        self.shift_epoch = start_epoch
+        self.std = std
+        self.generator = torch.Generator().manual_seed(seed)
+
+    def _add_noise(self, module, inputs):
+        x = inputs[0]
+        noise = torch.randn(x.shape, generator=self.generator).to(x.device)
+        return (x + self.std * noise,)
+
+    def on_epoch_start(self, epoch: int, trainer) -> None:
+        if epoch == self.shift_epoch:
+            trainer.model.register_forward_pre_hook(self._add_noise)
 ```
 
 | Member | Meaning |

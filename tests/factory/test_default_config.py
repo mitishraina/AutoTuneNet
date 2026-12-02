@@ -17,9 +17,31 @@ def _optimizer():
     return torch.optim.Adam(model.parameters(), lr=0.01)
 
 
-def test_packaged_defaults_start_tuning_once_loss_is_low_enough():
+def _settings(adapter):
+    bo, guard = adapter.autotune_optimizer, adapter.autotune_optimizer.guard
+    return {
+        "tune_n_steps": adapter.tune_n_steps, "warmup_epochs": adapter.warmup_epochs,
+        "warmup_metric_threshold": adapter.warmup_metric_threshold, "max_delta": adapter.max_delta,
+        "smoothing_window": bo.smoother.window_size, "n_startup_trials": bo.study.sampler._n_startup_trials,
+        "max_regression": guard.max_regression, "patience": guard.patience, "cooldown": guard.cooldown,
+    }
+
+
+def test_packaged_defaults_yaml_matches_the_code_defaults():
+    """defaults.yaml must behave exactly like a config that sets only parameter_space."""
     path = str(files("autotunenet.config").joinpath("defaults.yaml"))
-    adapter = PyTorchHyperParameterAdapter.from_config(_optimizer(), path, seed=0)
+    from_file = PyTorchHyperParameterAdapter.from_config(_optimizer(), path, seed=0)
+    from autotunenet.factory import build_pytorch_autotunenet
+    minimal = build_pytorch_autotunenet(_optimizer(), {"parameter_space": {"lr": [1e-3, 1e-1]}}, seed=0)
+    assert _settings(from_file) == _settings(minimal)
+
+
+def test_warmup_threshold_starts_tuning_once_loss_is_low_enough():
+    from autotunenet.factory import build_pytorch_autotunenet
+    adapter = build_pytorch_autotunenet(_optimizer(), {
+        "parameter_space": {"lr": {"low": 1e-3, "high": 1e-1, "log": True}},
+        "tuning": {"warmup_metric_threshold": 0.5},
+    }, seed=0)
 
     for loss in [2.0, 1.0, 0.8]:               # warmup epochs, loss above 0.5
         adapter.on_epoch_end(metric=-loss)
