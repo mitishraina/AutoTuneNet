@@ -87,3 +87,20 @@ def test_prepare_replaces_a_round_whose_notebooks_are_gone(tmp_path, monkeypatch
     assert state["round"] == 2
     assert state["notebooks"] and not any(nb["pushed"] for nb in state["notebooks"])
     assert "still in progress" not in capsys.readouterr().out
+
+
+def test_dataset_upload_leaves_out_archives_whose_contents_are_uploaded(tmp_path, monkeypatch):
+    """Kaggle fails to process a dataset holding both x.gz and x (as torchvision leaves MNIST)."""
+    import tarfile
+
+    from autotunenet.bench.runtimes import kaggle as K
+    raw = tmp_path / "MNIST" / "raw"
+    raw.mkdir(parents=True)
+    for name in ("train-images", "train-images.gz", "only-packed.gz"):
+        (raw / name).write_text("x")
+    monkeypatch.setattr(K, "DATA_DIR", tmp_path)
+    with tarfile.open(tmp_path / "data.tar", "w") as tar:
+        tar.add(raw, arcname="MNIST/raw", filter=K._skip_unpacked_archives)
+    with tarfile.open(tmp_path / "data.tar") as tar:
+        names = sorted(n for n in tar.getnames() if n != "MNIST/raw")
+    assert names == ["MNIST/raw/only-packed.gz", "MNIST/raw/train-images"]
