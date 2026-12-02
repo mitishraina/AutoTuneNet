@@ -287,6 +287,11 @@ class Kaggle(Runtime):
 
     def prepare(self, exp, exp_path, cells, results_dir, plugins, parallel):
         state = self._load(exp, results_dir)
+        if any(nb["pushed"] and not nb["pulled"] for nb in state["notebooks"]):
+            # Collect notebooks that ended (or were deleted) since the last command, so a
+            # round with nothing left on Kaggle is closed here and a new one is planned.
+            self.pull(exp, results_dir, quiet=True)
+            state = self._load(exp, results_dir)
         if any(not nb["pulled"] for nb in state["notebooks"]):
             print(f"[prepare] round {state['round']} is still in progress; continuing it")
             return
