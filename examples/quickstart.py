@@ -5,9 +5,7 @@
 import torch
 from torch import nn
 
-from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
-from autotunenet.bayesian_optimizer import BayesianOptimizer
-from autotunenet.parameters import ParameterSpace
+from autotunenet import PyTorchHyperParameterAdapter
 
 torch.manual_seed(0)
 
@@ -20,14 +18,9 @@ model = nn.Linear(1, 1)
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
 loss_fn = nn.MSELoss()
 
-space = ParameterSpace({"lr": {"low": 1e-4, "high": 1e-1, "log": True}})
-tuner = BayesianOptimizer(space, seed=0, n_startup_trials=3)
-adapter = PyTorchHyperParameterAdapter(
-    torch_optimizer=optimizer,
-    autotune_optimizer=tuner,
-    warmup_epochs=2,      # leave the first 2 epochs alone
-    max_delta=0.5,        # change lr by at most ±50% per epoch
-)
+# Tunes lr within [0.01 / 100, 0.01 * 10] (log scale), leaves the first 2 epochs
+# alone and changes lr by at most ±50% per epoch.
+tuner = PyTorchHyperParameterAdapter(optimizer, seed=0)
 
 for epoch in range(15):
     model.train()
@@ -40,6 +33,6 @@ for epoch in range(15):
     with torch.no_grad():
         val_loss = loss_fn(model(x_val), y_val).item()
 
-    adapter.on_epoch_end(metric=-val_loss)          # higher is better
+    tuner.on_epoch_end(metric=-val_loss)            # higher is better
     print(f"epoch {epoch:2d}  val_loss={val_loss:.4f}  lr={optimizer.param_groups[0]['lr']:.5f}"
-          f"{'  rollback' if adapter.last_rollback else ''}")
+          f"{'  rollback' if tuner.last_rollback else ''}")

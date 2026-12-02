@@ -62,7 +62,9 @@ PBT runs its members concurrently, as Ray's PBT is designed to; which results it
 
 ## Experiment files
 
-An experiment lists what to run. The built-in ones are `smoke` (toy task, seconds), `pilot` (a scratch experiment for test runs; edit it freely, its results are not tracked) and `comparison` (the published run). Pass a name or a path to your own file:
+An experiment lists what to run. The built-in ones are `smoke` (toy task, seconds), `pilot` (a scratch experiment for test runs; edit it freely, its results are not tracked) `comparison` (the published run) and `ablation` (each v1.2 AutoTuneNet option switched on alone). Pass a name or a path to your own file. A method can appear more than once under different names: `uses: <method>` plus its own arguments makes a variant, as in `ablation.yaml`.
+
+
 
 ```yaml
 # AutoTuneNet vs. other learning-rate strategies.

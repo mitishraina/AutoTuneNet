@@ -20,7 +20,7 @@ def test_multi_param_update():
     })
 
     autotune = BayesianOptimizer(space, seed=42)
-    adapter = PyTorchHyperParameterAdapter(optimizer, autotune)
+    adapter = PyTorchHyperParameterAdapter(optimizer, autotune, warmup_epochs=0, max_delta=None)
 
     initial = optimizer.param_groups[0].copy()
     adapter.step(metric=-0.01)

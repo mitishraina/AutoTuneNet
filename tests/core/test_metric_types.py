@@ -29,7 +29,7 @@ def test_adapter_accepts_a_tensor_metric():
     model = torch.nn.Linear(2, 1)
     optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
     bo = BayesianOptimizer(ParameterSpace({"lr": {"low": 1e-4, "high": 1e-1, "log": True}}), seed=0)
-    adapter = PyTorchHyperParameterAdapter(optimizer, bo)
+    adapter = PyTorchHyperParameterAdapter(optimizer, bo, warmup_epochs=0, max_delta=None)
 
     val_loss = torch.tensor(0.25)
     adapter.on_epoch_end(metric=-val_loss)

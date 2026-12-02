@@ -102,9 +102,9 @@ Values refer to the **first** param group. Every other group keeps its original 
 
 **It does not:**
 
-- **Restore weights or optimizer state.** If a bad learning rate has already damaged the weights, putting the old learning rate back does not undo the damage. The stress test in the [results](benchmarks/results.md) shows this.
-- **Detect problems inside an interval.** It reacts at the next tuning call.
-- **Correct for non-stationarity in TPE.** TPE assumes a configuration has one score, but here a score depends on *when* in training it is measured. Smoothing, bounded steps and rollback limit the damage; the surrogate is not reset or time-weighted.
-- **Use many observations.** Tuning once per epoch in a 10-epoch run gives TPE at most about 8 points. Lower `n_startup_trials` (default 10, Optuna's default) to 2–3 for short runs, or every proposal will be random.
+- **Restore weights by default.** If a bad learning rate has already damaged the weights, putting the old learning rate back does not undo the damage; the stress test in the [results](benchmarks/results.md) shows this. `keep_best=True` keeps and restores the best weights ([PyTorch guide](pytorch.md#keeping-the-best-weights)).
+- **Detect problems inside an interval by default.** It reacts at the next tuning call, unless the divergence guard (`spike_factor` with `on_batch_end`) is on.
+- **Fully correct for non-stationarity in TPE.** TPE assumes a configuration has one score, but here a score depends on *when* in training it is measured. Smoothing, bounded steps and rollback limit the damage. `score="progress"` scores the improvement during an interval instead of the level, and `history_window` forgets old trials; both are off until the ablation (`ablation` experiment) shows they help.
+- **Use many observations.** Tuning once per epoch in a 10-epoch run gives TPE at most about 8 points; `n_startup_trials` defaults to 3 so most of them use the model.
 
 The problem these choices address is defined formally in [OHA](oha.md).

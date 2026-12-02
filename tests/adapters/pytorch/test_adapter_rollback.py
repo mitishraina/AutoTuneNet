@@ -17,7 +17,8 @@ def _setup(**adapter_kwargs):
     space = ParameterSpace({"lr": {"low": 1e-3, "high": 1e-1, "log": True}})
     autotune = BayesianOptimizer(space, seed=42, smoothing_window=1)
     autotune.guard = StabilityMonitor(max_regression=0.2, patience=1, cooldown=0)
-    adapter = PyTorchHyperParameterAdapter(optimizer, autotune, **adapter_kwargs)
+    kwargs = {"warmup_epochs": 0, "max_delta": None, **adapter_kwargs}
+    adapter = PyTorchHyperParameterAdapter(optimizer, autotune, **kwargs)
     return optimizer, autotune, adapter
 
 

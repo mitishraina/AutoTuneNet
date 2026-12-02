@@ -13,7 +13,7 @@ SPACE = {"lr": {"low": 1e-4, "high": 1e-1, "log": True}}
 
 def _adapter(optimizer, **kwargs):
     bo = BayesianOptimizer(ParameterSpace(SPACE), seed=0, smoothing_window=1)
-    return bo, PyTorchHyperParameterAdapter(optimizer, bo, **kwargs)
+    return bo, PyTorchHyperParameterAdapter(optimizer, bo, **{"warmup_epochs": 0, "max_delta": None, **kwargs})
 
 
 def test_only_tuned_hyperparameters_are_recorded_and_restored():

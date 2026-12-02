@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 This project follows Semantic Versioning (https://semver.org)
 
 <!-- --8<-- [start:body] -->
+## [Unreleased]
+
+### Changed
+
+- **Defaults now match the published benchmark**: `warmup_epochs=2`, `max_delta=0.5`, `n_startup_trials=3`, in the adapter, `BayesianOptimizer`, configs and `defaults.yaml`. Code that relied on the old defaults (no warmup, unclipped steps, 10 random trials) should pass `warmup_epochs=0, max_delta=None` and `n_startup_trials=10`.
+
+### Added
+
+- `PyTorchHyperParameterAdapter(optimizer)`: the search space is optional. Without one, the learning rate is tuned within `[lr / 100, lr * 10]` (log scale); `tune=["lr", "weight_decay"]` adds weight decay. `infer_space()` exposes the rule.
+- `from autotunenet import PyTorchHyperParameterAdapter` (and `BayesianOptimizer`, `ParameterSpace`, `infer_space`, `build_pytorch_autotunenet`).
+- `tuner.history`, a decision log (one entry per call: what ran, its score, the action and why), and `history_to_csv()`.
+- `state_dict()` / `load_state_dict()` on the adapter and `BayesianOptimizer`: a resumed run makes the same decisions as an uninterrupted one. Plain values only, so `torch.load(weights_only=True)` works.
+- Options, off by default until the ablation decides: `score="progress"` (TPE learns from the improvement during each interval), `history_window` (TPE forgets old trials), `spike_factor` with `on_batch_end(loss)` (cuts the learning rate within an epoch on a loss spike or NaN), `model=..., keep_best=True` with `restore_best()` (keeps the best weights; restored automatically on divergence). The config accepts `tuning.score`, `tuning.spike_factor` and `search.history_window`.
+- Benchmark: the `ablation` experiment (each option on its own, 144 runs), method variants in experiment files (`uses: <method>`), controller hooks `on_train_start`, `on_batch_end` and `on_train_end`, and the decision log stored with each AutoTuneNet result.
+- `autotunenet run --fresh`, and the `pilot` experiment as a scratch space for test runs (its results are not tracked).
+
 ## [1.1.0] - 2026-12-02
 
 ### Added

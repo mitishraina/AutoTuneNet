@@ -51,10 +51,13 @@ In the Python `ParameterSpace` API used directly (not through a config), a **tup
 | Section | Key | Default | Constraint | Description |
 |---|---|---|---|---|
 | `tuning` | `tune_n_steps` | `1` | int > 0 | Tune every *n* adapter calls |
-| `tuning` | `warmup_epochs` | `0` | int ≥ 0 | Epochs before tuning starts |
+| `tuning` | `warmup_epochs` | `2` | int ≥ 0 | Epochs before tuning starts |
 | `tuning` | `warmup_metric_threshold` | `None` | number > 0 | Tuning starts once the validation loss is at or below this value (the adapter receives `-val_loss`) |
-| `tuning` | `max_delta` | `None` | 0 < x < 1 | Max relative change per tuning step |
-| `search` | `n_startup_trials` | `10` | int ≥ 0 | Trials TPE samples at random before using its model. Runs with few tuning steps need a small value (e.g. 3), or every proposal is random |
+| `tuning` | `max_delta` | `0.5` | 0 < x < 1, or `null` | Max relative change per tuning step; `null` applies proposals unclipped |
+| `tuning` | `score` | `level` | `level` or `progress` | What TPE learns from: the metric reached, or its relative improvement during the interval. The stability guard always judges the level |
+| `tuning` | `spike_factor` | `None` | number > 1 | Turns on the divergence guard in `on_batch_end`: a batch loss above this × the median of the last 20 (or NaN/Inf) cuts the learning rate at once |
+| `search` | `n_startup_trials` | `3` | int ≥ 0 | Trials TPE samples at random before using its model (Optuna's default of 10 would be most of an online run) |
+| `search` | `history_window` | `None` | int > `n_startup_trials` | TPE learns only from the last *n* scored configurations; `None` keeps all |
 | `metrics` | `smoothing_window` | `3` | int > 0 | Moving-average window over observed metrics |
 | `stability` | `max_regression` | `0.2` | number ≥ 0 | Relative drop from best smoothed score counted as a regression |
 | `stability` | `patience` | `2` | int > 0 | Consecutive regressions before rollback |

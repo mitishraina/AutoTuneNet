@@ -15,6 +15,30 @@ from .metrics import DEFAULT_SMOOTHING_WINDOW, MetricSmoother
 from .optimizer import Optimizer, to_score
 from .parameters import ParameterSpace
 
+# Optuna's default is 10 random trials; an online run has few tuning steps, so it
+# would spend most of them sampling at random.
+DEFAULT_STARTUP_TRIALS = 3
+
+
+def _rng_states(sampler) -> dict[str, Any]:
+    """The TPE sampler's random states as plain lists (private Optuna fields; empty if absent)."""
+    states = {}
+    for name, owner in (("tpe", sampler), ("random", getattr(sampler, "_random_sampler", None))):
+        lazy = getattr(owner, "_rng", None)
+        if lazy is not None and hasattr(lazy, "rng"):
+            kind, keys, pos, has_gauss, gauss = lazy.rng.get_state()
+            states[name] = [kind, [int(k) for k in keys], int(pos), int(has_gauss), float(gauss)]
+    return states
+
+
+def _set_rng_states(sampler, states: dict[str, Any]) -> None:
+    import numpy as np
+    for name, owner in (("tpe", sampler), ("random", getattr(sampler, "_random_sampler", None))):
+        lazy = getattr(owner, "_rng", None)
+        if name in states and lazy is not None and hasattr(lazy, "rng"):
+            kind, keys, pos, has_gauss, gauss = states[name]
+            lazy.rng.set_state((kind, np.array(keys, dtype=np.uint32), pos, has_gauss, gauss))
+
 
 class BayesianOptimizer(Optimizer):
     """
@@ -55,7 +79,8 @@ class BayesianOptimizer(Optimizer):
         param_space: ParameterSpace,
         seed: int | None = None,
         smoothing_window: int = DEFAULT_SMOOTHING_WINDOW,
-        n_startup_trials: int = 10,
+        n_startup_trials: int = DEFAULT_STARTUP_TRIALS,
+        history_window: int | None = None,
     ):
         """
         Args:
@@ -63,17 +88,29 @@ class BayesianOptimizer(Optimizer):
             seed: Seed for the TPE sampler (`None` for a random seed).
             smoothing_window: Moving-average window used by the stability check.
             n_startup_trials: Number of completed trials TPE samples at random
-                before it starts using its model. Optuna's default is 10; online
-                runs with few tuning steps should use a smaller value, or every
-                proposal will be random.
+                before it starts using its model. Optuna's default is 10, but an
+                online run has few tuning steps, so the default here is 3.
+            history_window: If set, TPE learns only from the last
+                `history_window` scored configurations. Early-training scores
+                describe a different phase of training; forgetting them keeps
+                the model current. Must exceed `n_startup_trials`. `None` keeps
+                every observation.
 
         Raises:
-            ValueError: `n_startup_trials` is not a non-negative integer.
+            ValueError: `n_startup_trials` is not a non-negative integer, or
+                `history_window` is not an integer above `n_startup_trials`.
         """
         super().__init__(param_space)
 
         if not isinstance(n_startup_trials, int) or isinstance(n_startup_trials, bool) or n_startup_trials < 0:
             raise ValueError("n_startup_trials must be a non-negative integer")
+        if history_window is not None and (not isinstance(history_window, int) or isinstance(history_window, bool)
+                                           or history_window <= n_startup_trials):
+            raise ValueError(f"history_window must be an integer above n_startup_trials ({n_startup_trials}), "
+                             "or None to keep every observation")
+        self.seed = seed
+        self.n_startup_trials = n_startup_trials
+        self.history_window = history_window
 
         self.study = optuna.create_study(
             direction="maximize",
@@ -99,6 +136,8 @@ class BayesianOptimizer(Optimizer):
         Returns:
             Hyperparameter name to proposed value, one entry per item in the space.
         """
+        if self.history_window is not None:
+            self._forget_old_trials()
         self._active_trial = self.study.ask()
         params = {}
 
@@ -117,8 +156,17 @@ class BayesianOptimizer(Optimizer):
         return params
 
 
+    def _forget_old_trials(self) -> None:
+        """Keep only the last `history_window` scored trials in the study TPE samples from."""
+        scored = [t for t in self.study.trials if t.state == TrialState.COMPLETE]
+        if len(scored) <= self.history_window:
+            return
+        study = optuna.create_study(direction="maximize", sampler=self.study.sampler)
+        study.add_trials(scored[-self.history_window:])
+        self.study = study
+
     @log_errors(context="BayesianOptimizer.observe")
-    def observe(self, params: dict[str, Any], score: float) -> bool:
+    def observe(self, params: dict[str, Any], score: float, objective: float | None = None) -> bool:
         """
         Report the score of the configuration from the last `suggest()`.
 
@@ -127,7 +175,10 @@ class BayesianOptimizer(Optimizer):
                 from the proposal (for example after `max_delta` clipping);
                 TPE records these values.
             score: Higher-is-better metric, e.g. `-val_loss`. NaN or infinity
-                triggers an immediate rollback.
+                triggers an immediate rollback. The stability guard judges it.
+            objective: What TPE is told about this configuration, if not
+                `score`; e.g. the improvement during the interval rather than
+                the level reached. The guard still judges `score`.
 
         Returns:
             `True` if the configuration was accepted, `False` if it was
@@ -145,6 +196,7 @@ class BayesianOptimizer(Optimizer):
         self.last_rollback = False
 
         score = to_score(score)
+        told = score if objective is None else to_score(objective)
 
         if math.isfinite(score):
             smoothed_score = self.smoother.add(score)
@@ -171,7 +223,7 @@ class BayesianOptimizer(Optimizer):
             # the raw score, which belongs to this config alone (the smoothing
             # window also contains epochs that ran under earlier configs).
             super().observe(params, smoothed_score)
-            self._record_observation(trial, params, score)
+            self._record_observation(trial, params, told)
             # Only a non-regressing step becomes the rollback target. A step
             # accepted during cooldown, or one still within the patience
             # allowance, may be a bad config.
@@ -190,8 +242,8 @@ class BayesianOptimizer(Optimizer):
             self.last_rollback = True
             # Report the rejected config with the score it actually produced, so
             # TPE learns that this region is harmful (a FAIL would be ignored).
-            if math.isfinite(score):
-                self._record_observation(trial, params, score)
+            if math.isfinite(score) and math.isfinite(told):
+                self._record_observation(trial, params, told)
             else:
                 worst = self._worst_completed_value()
                 if worst is None:
@@ -251,6 +303,59 @@ class BayesianOptimizer(Optimizer):
         self.study.add_trial(
             optuna.trial.create_trial(params=applied, distributions=distributions, value=score)
         )
+
+    # --------------------------------------------------------------- state
+    def state_dict(self) -> dict[str, Any]:
+        """
+        Everything needed to continue this optimizer in a new process.
+
+        Holds only plain Python values, so it can be saved with `torch.save`
+        (and loaded with `weights_only=True`) or as JSON.
+        """
+        completed = [t for t in self.study.trials if t.state == TrialState.COMPLETE]
+        active = self._active_trial
+        return {
+            "trials": [{"params": dict(t.params), "value": t.value,
+                        "distributions": {k: optuna.distributions.distribution_to_json(d)
+                                          for k, d in t.distributions.items()}} for t in completed],
+            "active_params": dict(active.params) if active is not None else None,
+            "sampler_rng": _rng_states(self.study.sampler),
+            "history": [[dict(p), s] for p, s in self.history],
+            "step": self._step,
+            "smoother": list(self.smoother._values),
+            "guard": {"patience": self.guard._patience, "cooldown": self.guard._cooldown_remaining,
+                      "in_rollback": self.guard._in_rollback, "last_step_regressed": self.guard.last_step_regressed},
+            "rollback_target": self.rollback._last_good_params,
+            "rollback_params": self._rollback_params,
+        }
+
+    def load_state_dict(self, state: dict[str, Any]) -> None:
+        """Restore a `state_dict()` into an optimizer built with the same space and settings."""
+        study = optuna.create_study(direction="maximize", sampler=self.study.sampler)
+        for t in state["trials"]:
+            study.add_trial(optuna.trial.create_trial(
+                params=t["params"], value=t["value"],
+                distributions={k: optuna.distributions.json_to_distribution(d)
+                               for k, d in t["distributions"].items()}))
+        self.study = study
+        _set_rng_states(self.study.sampler, state["sampler_rng"])
+        self._active_trial = None
+        if state["active_params"] is not None:
+            # Re-open the pending trial with the same values, so the next observe() completes it.
+            self.study.enqueue_trial(state["active_params"])
+            rng = _rng_states(self.study.sampler)
+            self.suggest()
+            _set_rng_states(self.study.sampler, rng)
+        self.history = [(dict(p), s) for p, s in state["history"]]
+        self._step = state["step"]
+        self.smoother.reset()
+        for value in state["smoother"]:
+            self.smoother.add(value)
+        g = state["guard"]
+        self.guard._patience, self.guard._cooldown_remaining = g["patience"], g["cooldown"]
+        self.guard._in_rollback, self.guard.last_step_regressed = g["in_rollback"], g["last_step_regressed"]
+        self.rollback._last_good_params = state["rollback_target"]
+        self._rollback_params = state["rollback_params"]
 
     @property
     def rollback_params(self):

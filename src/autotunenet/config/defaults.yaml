@@ -10,9 +10,11 @@ parameter_space:
 
 tuning:
   tune_n_steps: 1                # tune on every hook call
-  warmup_epochs: 0               # hook calls ignored before tuning starts
+  warmup_epochs: 2               # hook calls ignored before tuning starts
   warmup_metric_threshold: null  # e.g. 0.5: wait until the validation loss is <= 0.5
-  max_delta: null                # e.g. 0.5: limit each step to +/-50%; null = unclipped
+  max_delta: 0.5                 # each step moves a value by at most +/-50%; null = unclipped
+  score: level                   # TPE learns from the metric reached; `progress`: its improvement
+  spike_factor: null             # e.g. 3: on_batch_end cuts the LR when a loss is 3x the recent median
 
 metrics:
   smoothing_window: 3
@@ -23,4 +25,5 @@ stability:
   cooldown: 3
 
 search:
-  n_startup_trials: 10
+  n_startup_trials: 3            # random proposals before TPE uses its model
+  history_window: null           # e.g. 8: TPE learns from the last 8 scored configurations only

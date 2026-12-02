@@ -16,7 +16,7 @@ def _setup(max_delta=0.5):
         ParameterSpace({"lr": {"low": 1e-4, "high": 1e-1, "log": True}}), seed=0, smoothing_window=1
     )
     bo.guard = StabilityMonitor(max_regression=0.1, patience=1, cooldown=0)
-    return optimizer, bo, PyTorchHyperParameterAdapter(optimizer, bo, max_delta=max_delta)
+    return optimizer, bo, PyTorchHyperParameterAdapter(optimizer, bo, max_delta=max_delta, warmup_epochs=0)
 
 
 def test_rollback_restores_the_last_good_value_exactly():

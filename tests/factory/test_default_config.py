@@ -24,6 +24,7 @@ def _settings(adapter):
         "warmup_metric_threshold": adapter.warmup_metric_threshold, "max_delta": adapter.max_delta,
         "smoothing_window": bo.smoother.window_size, "n_startup_trials": bo.study.sampler._n_startup_trials,
         "max_regression": guard.max_regression, "patience": guard.patience, "cooldown": guard.cooldown,
+        "score": adapter.score, "spike_factor": adapter.spike_factor, "history_window": bo.history_window,
     }
 
 
@@ -64,3 +65,21 @@ def test_non_positive_threshold_rejected_by_adapter():
     bo = BayesianOptimizer(ParameterSpace({"lr": (1e-3, 1e-2)}), seed=0)
     with pytest.raises(ValueError, match="warmup_metric_threshold"):
         PyTorchHyperParameterAdapter(_optimizer(), bo, warmup_metric_threshold=-0.2)
+
+
+def test_v1_2_options_are_read_from_the_config():
+    from autotunenet.factory import build_pytorch_autotunenet
+    adapter = build_pytorch_autotunenet(_optimizer(), {
+        "parameter_space": {"lr": {"low": 1e-3, "high": 1e-1, "log": True}},
+        "tuning": {"score": "progress", "spike_factor": 4, "max_delta": None},
+        "search": {"history_window": 6},
+    })
+    assert (adapter.score, adapter.spike_factor, adapter.max_delta) == ("progress", 4, None)
+    assert adapter.autotune_optimizer.history_window == 6
+
+
+@pytest.mark.parametrize("section, key, bad", [
+    ("tuning", "score", "loss"), ("tuning", "spike_factor", 1), ("search", "history_window", 0)])
+def test_v1_2_options_are_validated(section, key, bad):
+    with pytest.raises(ValueError, match=key):
+        load_config_from_dict({"parameter_space": {"lr": [1e-3, 1e-2]}, section: {key: bad}})

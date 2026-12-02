@@ -49,5 +49,5 @@ def test_factory_uses_safe_defaults():
     )
 
     assert adapter.tune_n_steps == 1
-    assert adapter.warmup_epochs == 0
-    assert adapter.max_delta is None
+    assert adapter.warmup_epochs == 2
+    assert adapter.max_delta == 0.5

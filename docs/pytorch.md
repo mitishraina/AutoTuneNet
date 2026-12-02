@@ -1,6 +1,6 @@
 # PyTorch guide
 
-How the adapter interacts with a PyTorch training loop: which hook to call and when, param groups, learning-rate schedulers and checkpoints.
+How the adapter (`tuner` in the examples) interacts with a PyTorch training loop: hooks, param groups, schedulers, checkpoints, the decision log, the divergence guard and best-weight restore.
 
 ## Hooks
 
@@ -19,7 +19,7 @@ The metric must have been measured with the hyperparameters in effect since the 
 for epoch in range(epochs):
     train_one_epoch(model, optimizer)
     val_loss = evaluate(model)                 # measured with this epoch's lr
-    adapter.on_epoch_end(metric=-val_loss)     # credits it, then sets next epoch's lr
+    tuner.on_epoch_end(metric=-val_loss)       # credits it, then sets next epoch's lr
 ```
 
 Pass a loss as `-loss`, or a higher-is-better metric (accuracy, F1) as it is. Floats, NumPy scalars and one-element tensors are accepted; `loss.item()` is not required.
@@ -32,7 +32,7 @@ For long epochs, validate on a held-out subset every few hundred steps and call 
 for step, batch in enumerate(loader):
     train_step(batch)
     if step % 500 == 499:
-        adapter.on_validation_end(metric=-quick_val_loss(model))
+        tuner.on_validation_end(metric=-quick_val_loss(model))
 ```
 
 More calls give TPE more observations per run. Keep the validation subset fixed, so scores are comparable between calls.
@@ -80,23 +80,72 @@ Warmup schedules are covered by `warmup_epochs`: AutoTuneNet leaves the optimize
 
 ## Checkpoints
 
-The adapter and the TPE study are ordinary Python objects. To resume a run with the controller's state, pickle the adapter together with your checkpoint:
+Save the tuner's state next to the model and optimizer. `state_dict()` holds plain values only, so `torch.load(..., weights_only=True)` reads it:
 
 ```python
-import pickle
-torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict()}, "ckpt.pt")
-with open("adapter.pkl", "wb") as f:
-    pickle.dump(adapter, f)
+torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+            "tuner": tuner.state_dict()}, "ckpt.pt")
 ```
 
-When restoring, load the optimizer state first, then unpickle the adapter and point it at the restored optimizer: `adapter.torch_optimizer = optimizer`. Without the pickle, a resumed run starts a fresh study (warmup and TPE history start over), which is safe but loses what was learned.
+To resume, restore the optimizer first, build the tuner with the same arguments as before, then load its state:
+
+```python
+ckpt = torch.load("ckpt.pt", weights_only=True)
+model.load_state_dict(ckpt["model"])
+optimizer.load_state_dict(ckpt["optimizer"])
+tuner = PyTorchHyperParameterAdapter(optimizer, seed=0)
+tuner.load_state_dict(ckpt["tuner"])
+```
+
+The resumed run makes the same decisions as one that was never interrupted: TPE's trials and random state, the warmup, the stability guard and the search range all continue. The range is restored rather than inferred again, so it does not move with the resumed learning rate. The weights kept by `keep_best` are not part of the state; your model checkpoint covers them.
+
+## Decision log
+
+`tuner.history` has one entry per hook call (and per divergence cut):
+
+| Key | Meaning |
+|---|---|
+| `call`, `epoch`, `batch` | When: hook call number, epoch count, batch count (cuts only) |
+| `action` | `warmup` (not tuning yet), `skip` (`tune_n_steps`), `start` (first proposal), `accept`, `rollback`, `cut` |
+| `reason` | For `rollback` and `cut`: `regression`, `nan` or `spike` |
+| `metric`, `smoothed`, `best` | The metric passed in, its moving average, and the best accepted score |
+| `objective` | What TPE was told, when `score="progress"` |
+| `ran`, `next` | The values that produced `metric`, and the values in effect afterwards |
+
+`tuner.history_to_csv("decisions.csv")` writes it with one column per setting (`ran_lr`, `next_lr`, ...).
+
+## Divergence guard
+
+A learning rate that is far too high can wreck the weights within an epoch, before the next tuning call. With `spike_factor`, call `on_batch_end` after each optimizer step:
+
+```python
+tuner = PyTorchHyperParameterAdapter(optimizer, spike_factor=3)
+for x, y in loader:
+    loss = loss_fn(model(x), y)
+    loss.backward(); optimizer.step(); optimizer.zero_grad()
+    tuner.on_batch_end(loss.item())
+```
+
+A loss that is NaN/Inf, or more than 3× the median of the last 20 batches, halves the learning rate at once (by `1 - max_delta`). The cut is logged as a `cut` decision, and the next tuning call scores the reduced value. It costs a few comparisons per batch.
+
+## Keeping the best weights
+
+A rollback restores hyperparameters, not weights. To also keep the weights of the best epoch, pass the model:
+
+```python
+tuner = PyTorchHyperParameterAdapter(optimizer, model=model, keep_best=True)
+...
+tuner.restore_best()        # e.g. after the last epoch, before testing
+```
+
+The tuner copies the model and optimizer state to the CPU whenever the metric beats its best so far, and restores it automatically when training diverges (a NaN/Inf metric or batch loss). `restore_best()` keeps the current hyperparameters. The copy costs one model's worth of CPU memory and a device-to-host transfer per improving epoch.
 
 ## Rollback scope
 
-A rollback restores **hyperparameters only**. Model weights and optimizer moments are left as they are. If you want weight rollback too, check `adapter.last_rollback` after each call and restore your own last checkpoint when it is `True`:
+A rollback restores **hyperparameters only**. Model weights and optimizer moments are left as they are, unless `keep_best=True` and training diverged (above). To restore weights on every rollback, check `tuner.last_rollback` after each call:
 
 ```python
-adapter.on_epoch_end(metric=-val_loss)
-if adapter.last_rollback:
-    model.load_state_dict(best_state)          # your own copy, kept when val_loss improved
+tuner.on_epoch_end(metric=-val_loss)
+if tuner.last_rollback:
+    tuner.restore_best()                       # needs model=..., keep_best=True
 ```
