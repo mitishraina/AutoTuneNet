@@ -62,7 +62,7 @@ PBT runs its members concurrently, as Ray's PBT is designed to; which results it
 
 ## Experiment files
 
-An experiment lists what to run. The built-in ones are `smoke` (toy task, seconds), `pilot` (a few cells, for timing) and `comparison` (the published run). Pass a name or a path to your own file:
+An experiment lists what to run. The built-in ones are `smoke` (toy task, seconds), `pilot` (a scratch experiment for test runs; edit it freely, its results are not tracked) and `comparison` (the published run). Pass a name or a path to your own file:
 
 ```yaml
 # AutoTuneNet vs. other learning-rate strategies.
@@ -153,7 +153,7 @@ src/autotunenet/
     ├── scenarios/          # one module per scenario
     ├── methods/            # one module per method
     ├── runtimes/           # where cells run: machine.py (this computer), kaggle.py (+ notebook template)
-    ├── experiments/        # comparison.yaml (the real run), pilot.yaml, smoke.yaml (toy task, seconds)
+    ├── experiments/        # comparison.yaml (the real run), pilot.yaml (test runs), smoke.yaml (toy task, seconds)
     ├── reporting/          # support matrix (data model + SVG/Markdown/HTML) and figures
     ├── run.py              # run cells on this machine, skipping finished ones
     ├── aggregate.py        # mean ± std over seeds -> summary.json
