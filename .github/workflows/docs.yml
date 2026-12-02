@@ -1,7 +1,8 @@
 name: Docs
 
 # Builds only when something on the site changes: pages, docstrings (src), examples,
-# the changelog and contributing guide (included by snippets) or result figures.
+# the changelog and contributing guide (included by snippets) or the figures it shows.
+# Raw results, notebooks, README and community files never trigger it.
 on:
   push:
     branches: [main]
@@ -13,7 +14,8 @@ on:
       - "src/**"
       - "CHANGELOG.md"
       - "CONTRIBUTING.md"
-      - "benchmarks/results/**"
+      - "benchmarks/results/*/report/**"          # figures on the Results page, not raw results
+      - "benchmarks/results/legacy/figures/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/docs.yml"
@@ -27,7 +29,8 @@ on:
       - "src/**"
       - "CHANGELOG.md"
       - "CONTRIBUTING.md"
-      - "benchmarks/results/**"
+      - "benchmarks/results/*/report/**"          # figures on the Results page, not raw results
+      - "benchmarks/results/legacy/figures/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/docs.yml"
