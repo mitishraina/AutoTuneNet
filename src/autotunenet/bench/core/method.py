@@ -90,7 +90,19 @@ class Method(ABC):
 
 
 class Controller(ABC):
-    """Per-epoch decision logic of a single-run method (e.g. a scheduler step)."""
+    """Per-epoch decision logic of a single-run method (e.g. a scheduler step).
+
+    Only `on_epoch_end` is required; the other hooks do nothing unless overridden.
+    """
+
+    def on_train_start(self, model: torch.nn.Module) -> None:
+        """Called once before training, with the model being trained."""
+
+    def on_batch_end(self, loss: float) -> None:
+        """Called after every optimizer step with the batch's training loss."""
+
+    def on_train_end(self) -> None:
+        """Called after the last epoch, before the test split is evaluated."""
 
     @abstractmethod
     def on_epoch_end(self, epoch: int, val_loss: float) -> None:
@@ -116,16 +128,20 @@ def train_epochs(ctx: RunContext, ledger: ComputeLedger, trainer: Trainer, optim
     split is not touched here.
     """
     history = []
+    controller.on_train_start(trainer.model)
+    # Only controllers that override on_batch_end pay for a call per batch.
+    batch_hook = controller.on_batch_end if type(controller).on_batch_end is not Controller.on_batch_end else None
     for epoch in range(ctx.epochs):
         scenario.on_epoch_start(epoch, trainer)
         lr = optimizer.param_groups[0]["lr"]
-        train_loss = trainer.train_epoch(optimizer)
+        train_loss = trainer.train_epoch(optimizer, on_batch_end=batch_hook)
         ledger.add_epochs(1)
         val_loss, val_accuracy = trainer.evaluate()
         history.append({"epoch": epoch, "lr": lr, "train_loss": train_loss,
                         "val_loss": val_loss, "val_accuracy": val_accuracy})
         with ledger.time_controller():
             controller.on_epoch_end(epoch, val_loss)
+    controller.on_train_end()
     return history
 
 
