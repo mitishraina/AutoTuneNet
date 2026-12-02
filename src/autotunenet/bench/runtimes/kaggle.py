@@ -123,6 +123,17 @@ class LogFollower(threading.Thread):
             self.proc.terminate()
 
 
+def _skip_unpacked_archives(info: tarfile.TarInfo):
+    """Leave out `x.gz` when `x` is uploaded too (torchvision keeps both for MNIST).
+
+    Kaggle unpacks archives inside a dataset; unpacking `x.gz` next to `x` makes
+    the dataset fail to process, and it never appears.
+    """
+    if info.name.endswith(".gz") and (DATA_DIR / info.name[:-3]).exists():
+        return None
+    return info
+
+
 def downloaded_events(log_dir: Path) -> list[dict]:
     """Events from a finished notebook's downloaded logs (logs/gpu<N>.log)."""
     found = []
@@ -270,7 +281,7 @@ class Kaggle(Runtime):
                         src = DATA_DIR / rel
                         if not src.exists():
                             raise SystemExit(f"{task.name}: {src} not found; fetch the data first")
-                        tar.add(src, arcname=rel)
+                        tar.add(src, arcname=rel, filter=_skip_unpacked_archives)
                     marker = stage / "autotunenet_data.json"
                     marker.write_text(json.dumps({"task": task.name, "paths": list(task.data_paths)}))
                     tar.add(marker, arcname="autotunenet_data.json")
