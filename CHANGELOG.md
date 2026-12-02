@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 This project follows Semantic Versioning (https://semver.org)
 
 <!-- --8<-- [start:body] -->
-## [Unreleased]
+## [1.1.0] - 2026-12-02
 
 ### Added
 
@@ -17,6 +17,16 @@ This project follows Semantic Versioning (https://semver.org)
 - `CONTRIBUTING.md`.
 - `--run-timeout MINUTES`: a run that exceeds it fails and the next one starts (60 minutes by default on Kaggle). PBT uses Ray's own time budget inside it, so Ray stops cleanly.
 - Live progress for Kaggle runs: which run each GPU is on, finished and failed runs with accuracy and time, and a local `live.log` per notebook. Local runs print one readable line per run (▶ started, ✓ finished, ✗ failed).
+- `CITATION.cff` for GitHub's "Cite this repository".
+- `MNISTCNN` model and the `benchmarks/common/tasks.py` task registry.
+- Regression tests for config parsing, factory stability settings and `from_config`.
+- Log-scale search ranges: `{low, high, log: true}` in configs, and `{"low", "high", "log": True}` in Python. A warning is shown for wide linear ranges.
+- `n_startup_trials` (config section `search`) controls how many random trials TPE runs before using its model.
+- Benchmark runners take `--task`, `--device` (including Apple MPS) and `--seed`. Adds `autotunenet_bench/aggregate.py` for multi-seed summaries and `plot_results.py`, which also redraws the paper's figures.
+- Python 3.12 and 3.13 support (tested in CI on 3.10 to 3.13), and `ruff check` in CI.
+- Tests that run the Kaggle runtime end to end against a fake `kaggle` CLI.
+- Release workflow: a `vX.Y.Z` tag publishes to PyPI with trusted publishing and creates the GitHub release.
+- Community files: code of conduct, security policy, accessibility statement, issue and pull request templates.
 
 ### Fixed
 
@@ -35,24 +45,21 @@ This project follows Semantic Versioning (https://semver.org)
 - Regressing steps, during cooldown or within the patience allowance, no longer become the rollback target.
 - `step()`, `on_step_end()` and `on_validation_end()` score the configuration that produced the metric, using the same flow as `on_epoch_end()`. The metric warmup gate is latched once passed.
 - Post-shift benchmark metrics use a pre-shift baseline that is frozen at the shift.
-- The packaged `defaults.yaml` no longer disables tuning (`warmup_metric_threshold` is now 0.5, and values ≤ 0 are rejected).
+- The packaged `defaults.yaml` no longer disables tuning, and now holds exactly the code defaults; values ≤ 0 for `warmup_metric_threshold` are rejected.
+- Kaggle: the MNIST dataset upload is processed (it held both `.gz` files and their contents, which Kaggle rejected), so notebooks attach it instead of downloading MNIST.
+- Kaggle: `autotunenet run` starts a new round when the previous round's notebooks were deleted, instead of ending without running anything.
+- Kaggle: the final summary includes the last notebook to finish.
+- PBT loads checkpoints on the CPU; every member used to crash after its first exploit on a GPU. A run fails if any member fails.
+- Ctrl-C stops a PBT run (Ray no longer catches it).
 
 ### Changed
 
+- `autotunenet run` saves the report without printing the support matrix; `autotunenet report` prints it.
 - The benchmark scripts in `benchmarks/` and `autotunenet_bench/` were replaced by `autotunenet.bench` and the `autotunenet` command. Their results are kept in `benchmarks/results/legacy/` and converted to the new format in `benchmarks/results/previous/`.
 - Categorical values in configs must be written as `{choices: [...]}`. A continuous range can also be written as `{low: a, high: b}`. Lists that don't have exactly two elements are rejected.
 - Config validation now covers `smoothing_window`, `max_regression`, `patience` and `cooldown`.
 - Benchmarks are reported as mean ± std over 3 seeds, with test accuracy on the held-out test split, on MNIST and CIFAR-10.
 - Development tooling moved to [uv](https://docs.astral.sh/uv/): a `dev` dependency group, a `uv.lock` lockfile, and `.python-version`. CI uses `uv sync --locked`. `requirements.txt` was removed.
-
-### Added
-
-- `CITATION.cff` for GitHub's "Cite this repository".
-- `MNISTCNN` model and the `benchmarks/common/tasks.py` task registry.
-- Regression tests for config parsing, factory stability settings and `from_config`.
-- Log-scale search ranges: `{low, high, log: true}` in configs, and `{"low", "high", "log": True}` in Python. A warning is shown for wide linear ranges.
-- `n_startup_trials` (config section `search`) controls how many random trials TPE runs before using its model.
-- Benchmark runners take `--task`, `--device` (including Apple MPS) and `--seed`. Adds `autotunenet_bench/aggregate.py` for multi-seed summaries and `plot_results.py`, which also redraws the paper's figures.
 
 ## [v1.0.1] - 2025-12-28
 

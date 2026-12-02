@@ -8,14 +8,14 @@ Bayesian hyperparameter tuning *during* a single PyTorch training run, with boun
 [![Docs](https://github.com/mitishraina/AutoTuneNet/actions/workflows/docs.yml/badge.svg)](https://mitishraina.github.io/AutoTuneNet/)
 [![PyPI](https://img.shields.io/pypi/v/autotunenet.svg)](https://pypi.org/project/autotunenet/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/mitishraina/AutoTuneNet/blob/main/LICENSE)
 
 [Documentation](https://mitishraina.github.io/AutoTuneNet/) · [Quick start](https://mitishraina.github.io/AutoTuneNet/quickstart/) · [API reference](https://mitishraina.github.io/AutoTuneNet/api/) · [Benchmarks](https://mitishraina.github.io/AutoTuneNet/benchmarks/) · [Citation](#citation)
 
 </div>
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" width="100%" alt="AutoTuneNet architecture: the training run sends a validation metric to the controller, which smooths it, checks stability, and either updates a TPE surrogate and applies a bounded hyperparameter change, or rolls back to the last stable configuration." />
+  <img src="https://raw.githubusercontent.com/mitishraina/AutoTuneNet/main/docs/assets/architecture.svg" width="100%" alt="AutoTuneNet architecture: the training run sends a validation metric to the controller, which smooths it, checks stability, and either updates a TPE surrogate and applies a bounded hyperparameter change, or rolls back to the last stable configuration." />
 </p>
 
 ## Abstract
@@ -68,15 +68,15 @@ for epoch in range(epochs):
     adapter.on_epoch_end(metric=-val_loss)      # higher is better; sets the next epoch's lr
 ```
 
-A complete script that runs in a second: [`examples/quickstart.py`](examples/quickstart.py). Several parameters, YAML configs, param groups and schedulers are covered in the [user guide](https://mitishraina.github.io/AutoTuneNet/configuration/).
+A complete script that runs in a second: [`examples/quickstart.py`](https://github.com/mitishraina/AutoTuneNet/blob/main/examples/quickstart.py). Several parameters, YAML configs, param groups and schedulers are covered in the [user guide](https://mitishraina.github.io/AutoTuneNet/configuration/).
 
 ## Benchmarks
 
 <p align="center">
-  <img src="benchmarks/results/comparison/report/support_matrix.svg" width="100%" alt="Support matrix: test accuracy of AutoTuneNet and seven other learning-rate strategies on MNIST and CIFAR-10 across four scenarios, coloured by the difference from a fixed learning rate" />
+  <img src="https://raw.githubusercontent.com/mitishraina/AutoTuneNet/main/benchmarks/results/comparison/report/support_matrix.svg" width="100%" alt="Support matrix: test accuracy of AutoTuneNet and seven other learning-rate strategies on MNIST and CIFAR-10 across four scenarios, coloured by the difference from a fixed learning rate" />
 </p>
 
-Test accuracy on the held-out split, as mean ± std over 3 seeds (42–44), from runs on Kaggle T4 GPUs; the notebooks that ran them are in [`benchmarks/results/comparison/notebooks/`](benchmarks/results/comparison/notebooks/). Each cell is coloured by its difference from Fixed LR (the top row), and the last column shows each method's training cost. All tables and figures: [Results](https://mitishraina.github.io/AutoTuneNet/benchmarks/results/).
+Test accuracy on the held-out split, as mean ± std over 3 seeds (42–44), from runs on Kaggle T4 GPUs; the notebooks that ran them are in [`benchmarks/results/comparison/notebooks/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/comparison/notebooks/). Each cell is coloured by its difference from Fixed LR (the top row), and the last column shows each method's training cost. All tables and figures: [Results](https://mitishraina.github.io/AutoTuneNet/benchmarks/results/).
 
 Reproduce or extend:
 
@@ -98,13 +98,13 @@ Every command can be stopped and rerun; only unfinished runs train. `autotunenet
 | [Benchmarks](https://mitishraina.github.io/AutoTuneNet/benchmarks/) · [CLI](https://mitishraina.github.io/AutoTuneNet/benchmarks/cli/) · [Runtimes](https://mitishraina.github.io/AutoTuneNet/benchmarks/runtimes/) · [Extending](https://mitishraina.github.io/AutoTuneNet/benchmarks/extending/) | Comparing methods |
 | [API reference](https://mitishraina.github.io/AutoTuneNet/api/) · [FAQ](https://mitishraina.github.io/AutoTuneNet/faq/) | Lookup |
 
-The same pages are in [`docs/`](docs/) for reading on GitHub.
+The same pages are in [`docs/`](https://github.com/mitishraina/AutoTuneNet/tree/main/docs/) for reading on GitHub.
 
 Known limitations and the work planned for each are tracked in [issue #58](https://github.com/mitishraina/AutoTuneNet/issues/58).
 
 ## Contributing
 
-Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), the [security policy](SECURITY.md) and the [accessibility statement](ACCESSIBILITY.md). AutoTuneNet builds on [Optuna](https://optuna.org/) and [PyTorch](https://pytorch.org/), and the PBT baseline uses [Ray Tune](https://docs.ray.io/en/latest/tune/). Released under the [MIT License](LICENSE).
+Issues and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/mitishraina/AutoTuneNet/blob/main/CONTRIBUTING.md), the [Code of Conduct](https://github.com/mitishraina/AutoTuneNet/blob/main/CODE_OF_CONDUCT.md), the [security policy](https://github.com/mitishraina/AutoTuneNet/blob/main/SECURITY.md) and the [accessibility statement](https://github.com/mitishraina/AutoTuneNet/blob/main/ACCESSIBILITY.md). AutoTuneNet builds on [Optuna](https://optuna.org/) and [PyTorch](https://pytorch.org/), and the PBT baseline uses [Ray Tune](https://docs.ray.io/en/latest/tune/). Released under the [MIT License](https://github.com/mitishraina/AutoTuneNet/blob/main/LICENSE).
 
 ## Citation
 
@@ -113,7 +113,7 @@ Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md), th
   author    = {Raina, Mitish},
   title     = {{AutoTuneNet}: Online Hyperparameter Adaptation},
   year      = {2025},
-  version   = {1.0.2},
+  version   = {1.1.0},
   url       = {https://github.com/mitishraina/AutoTuneNet},
   license   = {MIT}
 }
