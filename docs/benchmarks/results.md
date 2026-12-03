@@ -34,11 +34,28 @@ Each variant switches on one option on top of the published AutoTuneNet settings
 |---|---|---|
 | Progress score (`score="progress"`) | CIFAR-10 stationary +1.1 over AutoTuneNet with half its spread; elsewhere within noise | Kept as an option; not the default |
 | Last 4 trials (`history_window=4`) | No difference anywhere: a 10-epoch run has about 8 trials, so there is little to forget | Kept as an option for long runs only |
-| Divergence guard (`spike_factor=3`) | With the fixed rule it cut 0 times in 15 of 18 runs (once per MNIST label-noise run, at the noise onset), so it matches AutoTuneNet within noise. Nothing here diverges in a way it can catch: at lr 0.1 the loss collapses rather than spikes. The first rule read late-training jitter (0.02 → 0.08) as spikes and cut the learning rate to near zero; those runs were withdrawn and rerun | Harmless; its test is `recovery` |
+| Divergence guard (`spike_factor=3`) | With the fixed rule it cut 0 times in 15 of 18 runs (once per MNIST label-noise run, at the noise onset), so it matches AutoTuneNet within noise. Nothing here diverges in a way it can catch: at lr 0.1 the loss collapses rather than spikes. The first rule read late-training jitter (0.02 → 0.08) as spikes and cut the learning rate to near zero; those runs were withdrawn and rerun | Harmless; did not fire in `recovery` either |
 | Best weights (`keep_best`) | MNIST label noise +0.9; CIFAR-10 label noise −2.4: it restores the weights from before the noise starts, which on CIFAR-10 are less trained | Kept as an option; not the default |
 | Inferred range (`[lr/100, lr·10]`) | Equal to or better than the hand-set task ranges, except when the starting learning rate is itself the bad one | The zero-config default stands |
 
-A cosine schedule matches or beats every variant. **Bad initial LR (0.1)** cannot be won by any learning-rate method: the validation loss is 2.30 (ln 10, a uniform prediction) from the first epoch, because the network dies within its first batches. AutoTuneNet does lower the learning rate, from 0.1 to about 1e-3, but the weights do not recover. The `recovery` experiment tests starts that are bad but survivable instead: 3× and 10× each task's learning rate.
+A cosine schedule matches or beats every variant. **Bad initial LR (0.1)** cannot be won by any learning-rate method: the validation loss is 2.30 (ln 10, a uniform prediction) from the first epoch, because the network dies within its first batches. AutoTuneNet does lower the learning rate, from 0.1 to about 1e-3, but the weights do not recover. The `recovery` experiment below tests starts that are bad but survivable instead.
+
+## Recovery: a learning rate 3× and 10× too high
+
+<p align="center">
+  <img src="../../benchmarks/results/recovery/report/support_matrix.svg" width="100%" alt="Recovery matrix: test accuracy when training starts 3x and 10x above each task's learning rate, for Fixed LR, a cosine schedule, ReduceLROnPlateau and three AutoTuneNet variants, on MNIST and CIFAR-10" />
+</p>
+
+Training starts at 3× or 10× each task's learning rate (`recovery` experiment, 3 seeds, 10 epochs, Kaggle T4, 72 runs).
+
+| Finding | Detail |
+|---|---|
+| MNIST cannot separate the methods | At 10× every run dies (chance accuracy). At 3× every method trains on seed 42 (94–98%) and dies on seeds 43 and 44, so the means are equal within noise |
+| On CIFAR-10, AutoTuneNet is last | 62.4 at 3× and 28.1 at 10×, against Fixed LR 68.8 / 37.2, cosine 67.0 / 35.5 and ReduceLROnPlateau 69.4 / 41.7 (the best) |
+| Why: it overcorrects | After warmup it halves the learning rate almost every epoch (the most `max_delta=0.5` allows) and reaches the bottom of its range (1e-4) by about epoch 6, long after the bad start has been corrected. The validation loss keeps falling as training proceeds, so TPE keeps crediting the lower values |
+| Variants do not help | Without warmup it is lower still on CIFAR-10 3× (57.6). The divergence guard cut 0 times in all 12 runs: a high but finite learning rate makes training slow, not spiky |
+
+**What this means.** Across `comparison`, `ablation` and `recovery`, AutoTuneNet does not beat a cosine schedule or ReduceLROnPlateau on accuracy, and from a too-high start it decays too far. Its strengths are practical: one run, bounded changes, rollback, an inspectable decision log and checkpointable state. Fixing the overcorrection (separating the effect of the learning rate from the passage of training time) is open research, not part of v1.2.
 
 ## Result folders
 
@@ -46,6 +63,7 @@ A cosine schedule matches or beats every variant. **Bad initial LR (0.1)** canno
 |---|---|
 | [`legacy/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/legacy/) | Raw output of the earlier benchmark scripts (Apple MPS, 3 seeds), kept unchanged |
 | [`previous/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/previous/) | `legacy/` converted to the current result format by `benchmarks/legacy_import.py`; feeds the matrix above |
+| [`recovery/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/recovery/) | The recovery experiment on Kaggle, with its notebooks |
 | [`ablation/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/ablation/) | The v1.2 ablation on Kaggle, with its notebooks |
 | [`comparison/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/comparison/) | The comparison run on Kaggle, with the notebooks that produced it (`notebooks/round-1/`, with later rounds for reruns: `round-3/` is the PBT rerun) |
 

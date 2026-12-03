@@ -1,0 +1,116 @@
+{
+  "experiment": "recovery",
+  "method": "fixed_lr",
+  "task": "mnist",
+  "scenario": "lr_x10",
+  "seed": 44,
+  "test_loss": 2.3230574161529542,
+  "test_accuracy": 0.0958,
+  "history": [
+    {
+      "epoch": 0,
+      "lr": 0.1,
+      "train_loss": 6.139032876261958,
+      "val_loss": 2.3104333190917967,
+      "val_accuracy": 0.10766666666666666
+    },
+    {
+      "epoch": 1,
+      "lr": 0.1,
+      "train_loss": 2.309776071407177,
+      "val_loss": 2.3092003898620606,
+      "val_accuracy": 0.11233333333333333
+    },
+    {
+      "epoch": 2,
+      "lr": 0.1,
+      "train_loss": 2.3100159785659224,
+      "val_loss": 2.3118611386617025,
+      "val_accuracy": 0.09733333333333333
+    },
+    {
+      "epoch": 3,
+      "lr": 0.1,
+      "train_loss": 2.3096879140359383,
+      "val_loss": 2.314676946004232,
+      "val_accuracy": 0.09983333333333333
+    },
+    {
+      "epoch": 4,
+      "lr": 0.1,
+      "train_loss": 2.309905664090757,
+      "val_loss": 2.3045638593037925,
+      "val_accuracy": 0.11233333333333333
+    },
+    {
+      "epoch": 5,
+      "lr": 0.1,
+      "train_loss": 2.309879718074092,
+      "val_loss": 2.314522621154785,
+      "val_accuracy": 0.11233333333333333
+    },
+    {
+      "epoch": 6,
+      "lr": 0.1,
+      "train_loss": 2.3093989537556965,
+      "val_loss": 2.3071168123881023,
+      "val_accuracy": 0.09983333333333333
+    },
+    {
+      "epoch": 7,
+      "lr": 0.1,
+      "train_loss": 2.3102715687221953,
+      "val_loss": 2.309719824473063,
+      "val_accuracy": 0.09733333333333333
+    },
+    {
+      "epoch": 8,
+      "lr": 0.1,
+      "train_loss": 2.3100376532519307,
+      "val_loss": 2.3053774973551433,
+      "val_accuracy": 0.09883333333333333
+    },
+    {
+      "epoch": 9,
+      "lr": 0.1,
+      "train_loss": 2.310266973707411,
+      "val_loss": 2.322596939086914,
+      "val_accuracy": 0.09883333333333333
+    }
+  ],
+  "shift_epoch": null,
+  "compute": {
+    "epochs_trained": 10,
+    "max_parallel_models": 1,
+    "trials": 1,
+    "restarts": 0,
+    "wall_time_sec": 147.08107555199967,
+    "controller_time_sec": 3.2016999739425955e-05
+  },
+  "environment": {
+    "device": "cuda",
+    "accelerator": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "git_commit": null
+  },
+  "config": {
+    "epochs": 10,
+    "method_params": {},
+    "scenario_params": {
+      "lr_factor": 10
+    },
+    "task": {
+      "batch_size": 64,
+      "lr": 0.01,
+      "lr_range": [
+        0.0001,
+        0.1
+      ]
+    }
+  },
+  "extra": {},
+  "schema_version": 1
+}

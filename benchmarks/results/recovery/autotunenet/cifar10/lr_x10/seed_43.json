@@ -1,0 +1,219 @@
+{
+  "experiment": "recovery",
+  "method": "autotunenet",
+  "task": "cifar10",
+  "scenario": "lr_x10",
+  "seed": 43,
+  "test_loss": 1.8251681352615357,
+  "test_accuracy": 0.2224,
+  "history": [
+    {
+      "epoch": 0,
+      "lr": 0.01,
+      "train_loss": 3.2331170323265925,
+      "val_loss": 2.1054105949401856,
+      "val_accuracy": 0.1682
+    },
+    {
+      "epoch": 1,
+      "lr": 0.01,
+      "train_loss": 2.1456002683851456,
+      "val_loss": 2.0359971313476564,
+      "val_accuracy": 0.1746
+    },
+    {
+      "epoch": 2,
+      "lr": 0.01,
+      "train_loss": 2.1278944346533883,
+      "val_loss": 2.032555313873291,
+      "val_accuracy": 0.164
+    },
+    {
+      "epoch": 3,
+      "lr": 0.005,
+      "train_loss": 2.096865402391222,
+      "val_loss": 1.9759599769592284,
+      "val_accuracy": 0.1938
+    },
+    {
+      "epoch": 4,
+      "lr": 0.0025,
+      "train_loss": 2.0818105720096165,
+      "val_loss": 1.9548847442626953,
+      "val_accuracy": 0.1974
+    },
+    {
+      "epoch": 5,
+      "lr": 0.00125,
+      "train_loss": 2.0805847100575763,
+      "val_loss": 1.922183052253723,
+      "val_accuracy": 0.2072
+    },
+    {
+      "epoch": 6,
+      "lr": 0.000625,
+      "train_loss": 2.0239065115186903,
+      "val_loss": 1.8451682928085327,
+      "val_accuracy": 0.2044
+    },
+    {
+      "epoch": 7,
+      "lr": 0.0003125,
+      "train_loss": 2.0063958087073432,
+      "val_loss": 1.8409341075897216,
+      "val_accuracy": 0.2188
+    },
+    {
+      "epoch": 8,
+      "lr": 0.00015625,
+      "train_loss": 1.9999731587304008,
+      "val_loss": 1.8344363433837891,
+      "val_accuracy": 0.2228
+    },
+    {
+      "epoch": 9,
+      "lr": 0.00010974495440958486,
+      "train_loss": 1.9984732582092286,
+      "val_loss": 1.8341132411956786,
+      "val_accuracy": 0.2258
+    }
+  ],
+  "shift_epoch": null,
+  "compute": {
+    "epochs_trained": 10,
+    "max_parallel_models": 1,
+    "trials": 1,
+    "restarts": 0,
+    "wall_time_sec": 251.984377813,
+    "controller_time_sec": 0.01555816800004095
+  },
+  "environment": {
+    "device": "cuda",
+    "accelerator": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "git_commit": null
+  },
+  "config": {
+    "epochs": 10,
+    "method_params": {
+      "n_startup_trials": 3,
+      "warmup_epochs": 2,
+      "max_delta": 0.5,
+      "smoothing_window": 3,
+      "max_regression": 0.2,
+      "patience": 2,
+      "cooldown": 3
+    },
+    "scenario_params": {
+      "lr_factor": 10
+    },
+    "task": {
+      "batch_size": 128,
+      "lr": 0.001,
+      "lr_range": [
+        0.0001,
+        0.001
+      ]
+    }
+  },
+  "extra": {
+    "rollbacks": 0,
+    "configs_scored": 7,
+    "decisions": [
+      {
+        "epoch": 1,
+        "action": "warmup",
+        "reason": "",
+        "metric": -2.1054105949401856,
+        "next": {
+          "lr": 0.01
+        }
+      },
+      {
+        "epoch": 2,
+        "action": "warmup",
+        "reason": "",
+        "metric": -2.0359971313476564,
+        "next": {
+          "lr": 0.01
+        }
+      },
+      {
+        "epoch": 3,
+        "action": "start",
+        "reason": "",
+        "metric": -2.032555313873291,
+        "next": {
+          "lr": 0.005
+        }
+      },
+      {
+        "epoch": 4,
+        "action": "accept",
+        "reason": "",
+        "metric": -1.9759599769592284,
+        "next": {
+          "lr": 0.0025
+        }
+      },
+      {
+        "epoch": 5,
+        "action": "accept",
+        "reason": "",
+        "metric": -1.9548847442626953,
+        "next": {
+          "lr": 0.00125
+        }
+      },
+      {
+        "epoch": 6,
+        "action": "accept",
+        "reason": "",
+        "metric": -1.922183052253723,
+        "next": {
+          "lr": 0.000625
+        }
+      },
+      {
+        "epoch": 7,
+        "action": "accept",
+        "reason": "",
+        "metric": -1.8451682928085327,
+        "next": {
+          "lr": 0.0003125
+        }
+      },
+      {
+        "epoch": 8,
+        "action": "accept",
+        "reason": "",
+        "metric": -1.8409341075897216,
+        "next": {
+          "lr": 0.00015625
+        }
+      },
+      {
+        "epoch": 9,
+        "action": "accept",
+        "reason": "",
+        "metric": -1.8344363433837891,
+        "next": {
+          "lr": 0.00010974495440958486
+        }
+      },
+      {
+        "epoch": 10,
+        "action": "accept",
+        "reason": "",
+        "metric": -1.8341132411956786,
+        "next": {
+          "lr": 0.00010570087419652576
+        }
+      }
+    ]
+  },
+  "schema_version": 1
+}

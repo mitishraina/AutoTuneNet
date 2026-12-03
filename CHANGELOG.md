@@ -20,10 +20,10 @@ This project follows Semantic Versioning (https://semver.org)
 - `from autotunenet import PyTorchHyperParameterAdapter` (and `BayesianOptimizer`, `ParameterSpace`, `infer_space`, `build_pytorch_autotunenet`).
 - `tuner.history`, a decision log (one entry per call: what ran, its score, the action and why), and `history_to_csv()`.
 - `state_dict()` / `load_state_dict()` on the adapter and `BayesianOptimizer`: a resumed run makes the same decisions as an uninterrupted one. Plain values only, so `torch.load(weights_only=True)` works.
-- Options, off by default until the ablation decides: `score="progress"` (TPE learns from the improvement during each interval), `history_window` (TPE forgets old trials), `spike_factor` with `on_batch_end(loss)` (cuts the learning rate within an epoch on a loss spike or NaN), `model=..., keep_best=True` with `restore_best()` (keeps the best weights; restored automatically on divergence). The config accepts `tuning.score`, `tuning.spike_factor` and `search.history_window`.
+- Options, off by default (the ablation and recovery runs showed no accuracy gain from any of them): `score="progress"` (TPE learns from the improvement during each interval), `history_window` (TPE forgets old trials), `spike_factor` with `on_batch_end(loss)` (cuts the learning rate within an epoch on a loss spike or NaN), `model=..., keep_best=True` with `restore_best()` (keeps the best weights; restored automatically on divergence). The config accepts `tuning.score`, `tuning.spike_factor` and `search.history_window`.
 - Benchmark: the `ablation` experiment (each option on its own, 144 runs), method variants in experiment files (`uses: <method>`), controller hooks `on_train_start`, `on_batch_end` and `on_train_end`, and the decision log stored with each AutoTuneNet result.
 - Benchmark: the `recovery` experiment (starts 3× and 10× above each task's learning rate), `bad_initial_lr` takes `lr_factor` (a multiple of the task's learning rate), and scenario variants (`uses: <scenario>`).
-- Ablation results on the Results page.
+- Ablation and recovery results on the Results page, and a plain statement in the README of what they show: AutoTuneNet does not beat simple schedules on accuracy.
 - `autotunenet run --fresh`, and the `pilot` experiment as a scratch space for test runs (its results are not tracked).
 
 ## [1.1.0] - 2026-12-02
