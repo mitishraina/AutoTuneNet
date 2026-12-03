@@ -3506,6 +3506,882 @@
         }
       ]
     },
+    "autotunenet_spike/cifar10/bad_initial_lr": {
+      "method": "autotunenet_spike",
+      "task": "cifar10",
+      "scenario": "bad_initial_lr",
+      "metrics": {
+        "test_accuracy": {
+          "mean": 0.10943333333333334,
+          "std": 0.01625248698917595,
+          "n": 3,
+          "values": [
+            0.1001,
+            0.1282,
+            0.1
+          ]
+        },
+        "test_loss": {
+          "mean": 2.2936196791330974,
+          "std": 0.01852998809795938,
+          "n": 3,
+          "values": [
+            2.3059556159973145,
+            2.272311401748657,
+            2.3025920196533205
+          ]
+        },
+        "final_val_accuracy": {
+          "mean": 0.10693333333333332,
+          "std": 0.017311653108046415,
+          "n": 3,
+          "values": [
+            0.1002,
+            0.1266,
+            0.094
+          ]
+        },
+        "epochs_trained": {
+          "mean": 10.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            10,
+            10,
+            10
+          ]
+        },
+        "max_parallel_models": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "trials": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "restarts": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wall_time_sec": {
+          "mean": 249.39700113366666,
+          "std": 0.7822571487378535,
+          "n": 3,
+          "values": [
+            249.15615463499995,
+            248.76348740300006,
+            250.27136136299998
+          ]
+        },
+        "regret_vs_fixed_lr": {
+          "mean": -0.061910797373453764,
+          "std": 0.030436781991100507,
+          "n": 3,
+          "values": [
+            -0.038385081100463125,
+            -0.09628567008972144,
+            -0.05106164093017673
+          ]
+        },
+        "post_shift_degradation": null,
+        "recovery_epochs": null
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "test_accuracy": 0.1001,
+          "test_loss": 2.3059556159973145,
+          "final_val_accuracy": 0.1002,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 249.15615463499995,
+          "regret_vs_fixed_lr": -0.038385081100463125,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 43,
+          "test_accuracy": 0.1282,
+          "test_loss": 2.272311401748657,
+          "final_val_accuracy": 0.1266,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 248.76348740300006,
+          "regret_vs_fixed_lr": -0.09628567008972144,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 44,
+          "test_accuracy": 0.1,
+          "test_loss": 2.3025920196533205,
+          "final_val_accuracy": 0.094,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 250.27136136299998,
+          "regret_vs_fixed_lr": -0.05106164093017673,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        }
+      ]
+    },
+    "autotunenet_spike/cifar10/label_noise": {
+      "method": "autotunenet_spike",
+      "task": "cifar10",
+      "scenario": "label_noise",
+      "metrics": {
+        "test_accuracy": {
+          "mean": 0.7070666666666666,
+          "std": 0.02377905240612701,
+          "n": 3,
+          "values": [
+            0.7179,
+            0.6798,
+            0.7235
+          ]
+        },
+        "test_loss": {
+          "mean": 1.0850013364156086,
+          "std": 0.04800304832488392,
+          "n": 3,
+          "values": [
+            1.0493452903747558,
+            1.139582283592224,
+            1.0660764352798462
+          ]
+        },
+        "final_val_accuracy": {
+          "mean": 0.7024666666666667,
+          "std": 0.031225843997133743,
+          "n": 3,
+          "values": [
+            0.7136,
+            0.6672,
+            0.7266
+          ]
+        },
+        "epochs_trained": {
+          "mean": 10.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            10,
+            10,
+            10
+          ]
+        },
+        "max_parallel_models": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "trials": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "restarts": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wall_time_sec": {
+          "mean": 242.7474352226667,
+          "std": 2.896985613265188,
+          "n": 3,
+          "values": [
+            245.98204604600002,
+            241.86870632,
+            240.39155330200003
+          ]
+        },
+        "regret_vs_fixed_lr": {
+          "mean": -0.27282385911941537,
+          "std": 0.159862090346733,
+          "n": 3,
+          "values": [
+            -0.44174758329391484,
+            -0.12390682277679466,
+            -0.25281717128753667
+          ]
+        },
+        "post_shift_degradation": {
+          "mean": 0.21536479808171582,
+          "std": 0.03312612607861091,
+          "n": 3,
+          "values": [
+            0.21667532869339,
+            0.1816028550338744,
+            0.24781621051788305
+          ]
+        },
+        "recovery_epochs": null
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "test_accuracy": 0.7179,
+          "test_loss": 1.0493452903747558,
+          "final_val_accuracy": 0.7136,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 245.98204604600002,
+          "regret_vs_fixed_lr": -0.44174758329391484,
+          "post_shift_degradation": 0.21667532869339,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 43,
+          "test_accuracy": 0.6798,
+          "test_loss": 1.139582283592224,
+          "final_val_accuracy": 0.6672,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 241.86870632,
+          "regret_vs_fixed_lr": -0.12390682277679466,
+          "post_shift_degradation": 0.1816028550338744,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 44,
+          "test_accuracy": 0.7235,
+          "test_loss": 1.0660764352798462,
+          "final_val_accuracy": 0.7266,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 240.39155330200003,
+          "regret_vs_fixed_lr": -0.25281717128753667,
+          "post_shift_degradation": 0.24781621051788305,
+          "recovery_epochs": null
+        }
+      ]
+    },
+    "autotunenet_spike/cifar10/stationary": {
+      "method": "autotunenet_spike",
+      "task": "cifar10",
+      "scenario": "stationary",
+      "metrics": {
+        "test_accuracy": {
+          "mean": 0.7273333333333333,
+          "std": 0.018603852647592473,
+          "n": 3,
+          "values": [
+            0.7368,
+            0.7059,
+            0.7393
+          ]
+        },
+        "test_loss": {
+          "mean": 0.7680659967740376,
+          "std": 0.05146296240913967,
+          "n": 3,
+          "values": [
+            0.7391373798370361,
+            0.8274834791183472,
+            0.7375771313667298
+          ]
+        },
+        "final_val_accuracy": {
+          "mean": 0.7222,
+          "std": 0.025821696303690054,
+          "n": 3,
+          "values": [
+            0.7326,
+            0.6928,
+            0.7412
+          ]
+        },
+        "epochs_trained": {
+          "mean": 10.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            10,
+            10,
+            10
+          ]
+        },
+        "max_parallel_models": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "trials": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "restarts": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wall_time_sec": {
+          "mean": 243.55369841366664,
+          "std": 1.0823324118475708,
+          "n": 3,
+          "values": [
+            244.80012710199998,
+            242.85139492099995,
+            243.0095732179999
+          ]
+        },
+        "regret_vs_fixed_lr": {
+          "mean": -0.002307299073537291,
+          "std": 0.1350988723969412,
+          "n": 3,
+          "values": [
+            -0.07747647457122797,
+            0.15365761480331397,
+            -0.08310303745269787
+          ]
+        },
+        "post_shift_degradation": null,
+        "recovery_epochs": null
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "test_accuracy": 0.7368,
+          "test_loss": 0.7391373798370361,
+          "final_val_accuracy": 0.7326,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 244.80012710199998,
+          "regret_vs_fixed_lr": -0.07747647457122797,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 43,
+          "test_accuracy": 0.7059,
+          "test_loss": 0.8274834791183472,
+          "final_val_accuracy": 0.6928,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 242.85139492099995,
+          "regret_vs_fixed_lr": 0.15365761480331397,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 44,
+          "test_accuracy": 0.7393,
+          "test_loss": 0.7375771313667298,
+          "final_val_accuracy": 0.7412,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 243.0095732179999,
+          "regret_vs_fixed_lr": -0.08310303745269787,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        }
+      ]
+    },
+    "autotunenet_spike/mnist/bad_initial_lr": {
+      "method": "autotunenet_spike",
+      "task": "mnist",
+      "scenario": "bad_initial_lr",
+      "metrics": {
+        "test_accuracy": {
+          "mean": 0.1135,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            0.1135,
+            0.1135,
+            0.1135
+          ]
+        },
+        "test_loss": {
+          "mean": 2.301111802037557,
+          "std": 3.820482413747241e-05,
+          "n": 3,
+          "values": [
+            2.3011076988220216,
+            2.301075814437866,
+            2.301151892852783
+          ]
+        },
+        "final_val_accuracy": {
+          "mean": 0.11155555555555556,
+          "std": 0.0006938886664887056,
+          "n": 3,
+          "values": [
+            0.111,
+            0.11133333333333334,
+            0.11233333333333333
+          ]
+        },
+        "epochs_trained": {
+          "mean": 10.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            10,
+            10,
+            10
+          ]
+        },
+        "max_parallel_models": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "trials": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "restarts": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wall_time_sec": {
+          "mean": 148.92393777600003,
+          "std": 0.9014580438441773,
+          "n": 3,
+          "values": [
+            149.81260724600008,
+            148.94899257500003,
+            148.010213507
+          ]
+        },
+        "regret_vs_fixed_lr": {
+          "mean": -0.046393992106119906,
+          "std": 0.013795771737737326,
+          "n": 3,
+          "values": [
+            -0.0393696047465002,
+            -0.037524069468180876,
+            -0.06228830210367864
+          ]
+        },
+        "post_shift_degradation": null,
+        "recovery_epochs": null
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "test_accuracy": 0.1135,
+          "test_loss": 2.3011076988220216,
+          "final_val_accuracy": 0.111,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 149.81260724600008,
+          "regret_vs_fixed_lr": -0.0393696047465002,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 43,
+          "test_accuracy": 0.1135,
+          "test_loss": 2.301075814437866,
+          "final_val_accuracy": 0.11133333333333334,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 148.94899257500003,
+          "regret_vs_fixed_lr": -0.037524069468180876,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 44,
+          "test_accuracy": 0.1135,
+          "test_loss": 2.301151892852783,
+          "final_val_accuracy": 0.11233333333333333,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 148.010213507,
+          "regret_vs_fixed_lr": -0.06228830210367864,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        }
+      ]
+    },
+    "autotunenet_spike/mnist/label_noise": {
+      "method": "autotunenet_spike",
+      "task": "mnist",
+      "scenario": "label_noise",
+      "metrics": {
+        "test_accuracy": {
+          "mean": 0.9660333333333333,
+          "std": 0.010973756573449837,
+          "n": 3,
+          "values": [
+            0.9787,
+            0.9594,
+            0.96
+          ]
+        },
+        "test_loss": {
+          "mean": 0.4738733710130056,
+          "std": 0.03145006716107022,
+          "n": 3,
+          "values": [
+            0.44031510796546935,
+            0.47863214645385743,
+            0.5026728586196899
+          ]
+        },
+        "final_val_accuracy": {
+          "mean": 0.9648888888888889,
+          "std": 0.013238552007650175,
+          "n": 3,
+          "values": [
+            0.98,
+            0.9553333333333334,
+            0.9593333333333334
+          ]
+        },
+        "epochs_trained": {
+          "mean": 10.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            10,
+            10,
+            10
+          ]
+        },
+        "max_parallel_models": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "trials": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "restarts": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wall_time_sec": {
+          "mean": 150.13124214566662,
+          "std": 0.6690290173572572,
+          "n": 3,
+          "values": [
+            149.5575009459999,
+            149.9700997959999,
+            150.86612569500005
+          ]
+        },
+        "regret_vs_fixed_lr": {
+          "mean": -0.20623574727069993,
+          "std": 0.19656091615922047,
+          "n": 3,
+          "values": [
+            -0.4331119927850861,
+            -0.09841640350222577,
+            -0.08717884552478791
+          ]
+        },
+        "post_shift_degradation": {
+          "mean": 0.4116060799890094,
+          "std": 0.014342540582290612,
+          "n": 3,
+          "values": [
+            0.39571678144137057,
+            0.42359499855438876,
+            0.41550645997126895
+          ]
+        },
+        "recovery_epochs": null
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "test_accuracy": 0.9787,
+          "test_loss": 0.44031510796546935,
+          "final_val_accuracy": 0.98,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 149.5575009459999,
+          "regret_vs_fixed_lr": -0.4331119927850861,
+          "post_shift_degradation": 0.39571678144137057,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 43,
+          "test_accuracy": 0.9594,
+          "test_loss": 0.47863214645385743,
+          "final_val_accuracy": 0.9553333333333334,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 149.9700997959999,
+          "regret_vs_fixed_lr": -0.09841640350222577,
+          "post_shift_degradation": 0.42359499855438876,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 44,
+          "test_accuracy": 0.96,
+          "test_loss": 0.5026728586196899,
+          "final_val_accuracy": 0.9593333333333334,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 150.86612569500005,
+          "regret_vs_fixed_lr": -0.08717884552478791,
+          "post_shift_degradation": 0.41550645997126895,
+          "recovery_epochs": null
+        }
+      ]
+    },
+    "autotunenet_spike/mnist/stationary": {
+      "method": "autotunenet_spike",
+      "task": "mnist",
+      "scenario": "stationary",
+      "metrics": {
+        "test_accuracy": {
+          "mean": 0.9793333333333334,
+          "std": 0.0058243740722358495,
+          "n": 3,
+          "values": [
+            0.9858,
+            0.9777,
+            0.9745
+          ]
+        },
+        "test_loss": {
+          "mean": 0.07180473970806246,
+          "std": 0.016567038935066586,
+          "n": 3,
+          "values": [
+            0.05358616017740278,
+            0.07586137680476532,
+            0.08596668214201927
+          ]
+        },
+        "final_val_accuracy": {
+          "mean": 0.9790555555555556,
+          "std": 0.005603405049445211,
+          "n": 3,
+          "values": [
+            0.9855,
+            0.9763333333333334,
+            0.9753333333333334
+          ]
+        },
+        "epochs_trained": {
+          "mean": 10.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            10,
+            10,
+            10
+          ]
+        },
+        "max_parallel_models": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "trials": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "restarts": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wall_time_sec": {
+          "mean": 147.89923166766673,
+          "std": 0.5572651297748361,
+          "n": 3,
+          "values": [
+            148.25844582399998,
+            147.25727373000018,
+            148.181975449
+          ]
+        },
+        "regret_vs_fixed_lr": {
+          "mean": -0.1942387553780702,
+          "std": 0.14419562825690868,
+          "n": 3,
+          "values": [
+            -0.1955539428778769,
+            -0.33777229145169263,
+            -0.04939003180464105
+          ]
+        },
+        "post_shift_degradation": null,
+        "recovery_epochs": null
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "test_accuracy": 0.9858,
+          "test_loss": 0.05358616017740278,
+          "final_val_accuracy": 0.9855,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 148.25844582399998,
+          "regret_vs_fixed_lr": -0.1955539428778769,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 43,
+          "test_accuracy": 0.9777,
+          "test_loss": 0.07586137680476532,
+          "final_val_accuracy": 0.9763333333333334,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 147.25727373000018,
+          "regret_vs_fixed_lr": -0.33777229145169263,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        },
+        {
+          "seed": 44,
+          "test_accuracy": 0.9745,
+          "test_loss": 0.08596668214201927,
+          "final_val_accuracy": 0.9753333333333334,
+          "epochs_trained": 10,
+          "max_parallel_models": 1,
+          "trials": 1,
+          "restarts": 0,
+          "wall_time_sec": 148.181975449,
+          "regret_vs_fixed_lr": -0.04939003180464105,
+          "post_shift_degradation": null,
+          "recovery_epochs": null
+        }
+      ]
+    },
     "autotunenet_window/cifar10/bad_initial_lr": {
       "method": "autotunenet_window",
       "task": "cifar10",
