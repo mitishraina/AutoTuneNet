@@ -67,3 +67,20 @@ def test_best_weights_are_restored_on_divergence_with_current_hyperparameters():
     assert tuner.best_metric == -0.5 and tuner.last_rollback
     # The hyperparameters are the rollback's, not those saved with the snapshot.
     assert optimizer.param_groups[0]["lr"] == tuner.history[-1]["next"]["lr"]
+
+
+def test_small_late_losses_varying_by_large_ratios_are_not_spikes():
+    """The ablation's bug: on MNIST the guard read 0.02 -> 0.08 as a spike and cut lr to ~1e-82."""
+    _, optimizer, tuner = _setup(spike_factor=3)
+    for loss in [2.3] * 10 + [0.02] * 20 + [0.08, 0.1, 0.02, 0.15] * 50:
+        tuner.on_batch_end(loss)
+    assert tuner.batch_cuts == 0 and optimizer.param_groups[0]["lr"] == 0.1
+    assert tuner.on_batch_end(3.0) is True                   # above where training started: a real spike
+
+
+def test_cuts_stop_at_the_bottom_of_the_search_range():
+    _, optimizer, tuner = _setup(spike_factor=3)
+    low = tuner.autotune_optimizer.param_space.space["lr"][0]
+    cuts = sum(tuner.on_batch_end(float("nan")) for _ in range(50))
+    assert optimizer.param_groups[0]["lr"] == pytest.approx(low)
+    assert cuts == 7                                         # six halvings from 0.1, then one clamped to 0.001

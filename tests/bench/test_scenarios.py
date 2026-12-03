@@ -1,6 +1,7 @@
 import random
 from types import SimpleNamespace
 
+import pytest
 import torch
 from torch.utils.data import Subset
 
@@ -90,3 +91,31 @@ def test_gradient_noise_hooks_can_be_removed():
 
 def test_bad_initial_lr_overrides_the_task_default():
     assert BadInitialLR(initial_lr=0.3).initial_lr(TASKS.get("toy")) == 0.3
+
+
+def test_bad_initial_lr_scales_with_the_task_and_needs_one_setting():
+    from autotunenet.bench.core.registry import SCENARIOS, TASKS
+    cls = SCENARIOS.get("bad_initial_lr")
+    task = TASKS.get("toy")
+    assert cls(lr_factor=3).initial_lr(task) == pytest.approx(task.lr * 3)
+    assert cls(initial_lr=0.2).initial_lr(task) == 0.2
+    for bad in ({}, {"initial_lr": 0.1, "lr_factor": 3}):
+        with pytest.raises(ValueError, match="exactly one"):
+            cls(**bad)
+
+
+def test_scenario_variants_run_the_scenario_they_use(tmp_path):
+    import yaml
+
+    from autotunenet import cli
+    exp = {"name": "variants", "epochs": 2, "seeds": [0], "tasks": ["toy"],
+           "scenarios": {"x3": {"uses": "bad_initial_lr", "lr_factor": 3},
+                         "x10": {"uses": "bad_initial_lr", "lr_factor": 10}},
+           "methods": {"fixed_lr": {}}}
+    path = tmp_path / "variants.yaml"
+    path.write_text(yaml.safe_dump(exp))
+    assert cli.main(["run", "-e", str(path), "--results-dir", str(tmp_path), "--device", "cpu", "--no-report"]) == 0
+    import json
+    runs = tmp_path / "variants" / "fixed_lr" / "toy"
+    lrs = {s: json.loads((runs / s / "seed_0.json").read_text())["history"][0]["lr"] for s in ("x3", "x10")}
+    assert lrs["x10"] == pytest.approx(lrs["x3"] * 10 / 3)

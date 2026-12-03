@@ -215,6 +215,7 @@ class PyTorchHyperParameterAdapter:
         self._pending_observation = False
         self._interval_start: float | None = None      # metric when the running configuration was applied
         self._recent_losses: deque[float] = deque(maxlen=SPIKE_WINDOW)
+        self._start_loss: float | None = None             # median of the first batch losses
         self._best_metric: float | None = None
         self._best_state: dict[str, Any] | None = None
 
@@ -264,11 +265,15 @@ class PyTorchHyperParameterAdapter:
         """
         Divergence guard, called after each training batch with its loss (lower is better).
 
-        Does nothing unless `spike_factor` is set. A loss that is NaN/Inf, or
-        above `spike_factor` times the median of the last 20 batch losses,
-        halves the learning rate at once (by `1 - max_delta` if set), without
-        waiting for the next tuning call. A NaN/Inf loss also restores the best
-        weights when `keep_best` is on. Costs a few comparisons per batch.
+        Does nothing unless `spike_factor` is set. A loss that is NaN/Inf, or a
+        spike, halves the learning rate at once (by `1 - max_delta` if set),
+        without waiting for the next tuning call. A spike is a loss above both
+        `spike_factor` times the median of the last 20 batch losses and the
+        loss training started from (the median of its first 10 batches): late
+        in training, small losses vary by large ratios without diverging. The
+        learning rate is never cut below the bottom of its search range. A
+        NaN/Inf loss also restores the best weights when `keep_best` is on.
+        Costs a few comparisons per batch.
 
         Args:
             loss: The batch's training loss.
@@ -281,16 +286,21 @@ class PyTorchHyperParameterAdapter:
         self._batch += 1
         loss = to_score(loss)
         finite = math.isfinite(loss)
-        spike = finite and len(self._recent_losses) >= SPIKE_WINDOW // 2 and \
-            loss > self.spike_factor * statistics.median(self._recent_losses)
+        spike = (finite and self._start_loss is not None and len(self._recent_losses) >= SPIKE_WINDOW // 2
+                 and loss > self.spike_factor * statistics.median(self._recent_losses)
+                 and loss > self._start_loss)
         if finite and not spike:
             self._recent_losses.append(loss)
+            if self._start_loss is None and len(self._recent_losses) == SPIKE_WINDOW // 2:
+                self._start_loss = statistics.median(self._recent_losses)
             return False
 
         before = self._read_current_params()
-        if "lr" in before:
-            factor = 1 - (self.max_delta if self.max_delta is not None else DEFAULT_MAX_DELTA)
-            self._apply_params({"lr": before["lr"] * factor}, bounded=False)
+        floor = self._lr_floor()
+        if "lr" not in before or before["lr"] <= floor:
+            return False                     # nothing left to cut
+        factor = 1 - (self.max_delta if self.max_delta is not None else DEFAULT_MAX_DELTA)
+        self._apply_params({"lr": max(floor, before["lr"] * factor)}, bounded=False)
         if not finite:
             self._restore_best_if_kept()
         self._recent_losses.clear()          # the loss level changes after a cut
@@ -298,6 +308,11 @@ class PyTorchHyperParameterAdapter:
         self._log(action="cut", reason="nan" if not finite else "spike", metric=loss, ran=before,
                   next=self._read_current_params())
         return True
+
+    def _lr_floor(self) -> float:
+        """The lowest learning rate a cut may reach: the bottom of the search range, if lr has one."""
+        bounds = (self._space() or {}).get("lr")
+        return float(bounds[0]) if isinstance(bounds, tuple) else 0.0
 
     # ----------------------------------------------------------- best weights
     def restore_best(self) -> bool:
@@ -470,7 +485,8 @@ class PyTorchHyperParameterAdapter:
             "tuning_enabled": self._tuning_enabled, "pending_observation": self._pending_observation,
             "interval_start": self._interval_start, "initial_params": dict(self._initial_params),
             "last_good_params": dict(self._last_good_params), "group_ratios": [dict(r) for r in self._group_ratios],
-            "recent_losses": list(self._recent_losses), "batch_cuts": self.batch_cuts,
+            "recent_losses": list(self._recent_losses), "start_loss": self._start_loss,
+            "batch_cuts": self.batch_cuts,
             "best_metric": self._best_metric if self._best_state is not None or not self.keep_best else None,
             "history": copy.deepcopy(self.history),
             "optimizer": self.autotune_optimizer.state_dict(),
@@ -494,6 +510,7 @@ class PyTorchHyperParameterAdapter:
         self._last_good_params = dict(state["last_good_params"])
         self._group_ratios = [dict(r) for r in state["group_ratios"]]
         self._recent_losses = deque(state["recent_losses"], maxlen=SPIKE_WINDOW)
+        self._start_loss = state.get("start_loss")
         self.batch_cuts = state["batch_cuts"]
         self._best_metric = state["best_metric"]
         self._best_state = None

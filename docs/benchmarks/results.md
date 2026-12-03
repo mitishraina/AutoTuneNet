@@ -22,12 +22,31 @@ Redraw it:
 autotunenet report --experiment comparison
 ```
 
+## Ablation: the v1.2 options
+
+<p align="center">
+  <img src="../../benchmarks/results/ablation/report/support_matrix.svg" width="100%" alt="Ablation matrix: test accuracy of AutoTuneNet with each v1.2 option switched on alone, against Fixed LR and a cosine schedule, on MNIST and CIFAR-10 across three scenarios" />
+</p>
+
+Each variant switches on one option on top of the published AutoTuneNet settings (`ablation` experiment, 3 seeds, Kaggle T4). With 3 seeds the standard deviation is 1–3 points, so differences under about 2 points are within noise.
+
+| Option | Finding | Decision |
+|---|---|---|
+| Progress score (`score="progress"`) | CIFAR-10 stationary +1.1 over AutoTuneNet with half its spread; elsewhere within noise | Kept as an option; not the default |
+| Last 4 trials (`history_window=4`) | No difference anywhere: a 10-epoch run has about 8 trials, so there is little to forget | Kept as an option for long runs only |
+| Divergence guard (`spike_factor=3`) | The first rule read normal late-training jitter (0.02 → 0.08) as spikes and cut the learning rate to near zero on MNIST. Fixed: a spike must also exceed the starting loss, and cuts stop at the bottom of the range. Rerun pending | — |
+| Best weights (`keep_best`) | MNIST label noise +0.9; CIFAR-10 label noise −2.4: it restores the weights from before the noise starts, which on CIFAR-10 are less trained | Kept as an option; not the default |
+| Inferred range (`[lr/100, lr·10]`) | Equal to or better than the hand-set task ranges, except when the starting learning rate is itself the bad one | The zero-config default stands |
+
+A cosine schedule matches or beats every variant. **Bad initial LR (0.1)** cannot be won by any learning-rate method: the validation loss is 2.30 (ln 10, a uniform prediction) from the first epoch, because the network dies within its first batches. AutoTuneNet does lower the learning rate, from 0.1 to about 1e-3, but the weights do not recover. The `recovery` experiment tests starts that are bad but survivable instead: 3× and 10× each task's learning rate.
+
 ## Result folders
 
 | Folder | Contents |
 |---|---|
 | [`legacy/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/legacy/) | Raw output of the earlier benchmark scripts (Apple MPS, 3 seeds), kept unchanged |
 | [`previous/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/previous/) | `legacy/` converted to the current result format by `benchmarks/legacy_import.py`; feeds the matrix above |
+| [`ablation/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/ablation/) | The v1.2 ablation on Kaggle, with its notebooks |
 | [`comparison/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/comparison/) | The comparison run on Kaggle, with the notebooks that produced it (`notebooks/round-1/`, with later rounds for reruns: `round-3/` is the PBT rerun) |
 
 ## Verifying a result

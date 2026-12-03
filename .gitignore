@@ -225,4 +225,6 @@ benchmarks/results/*
 !benchmarks/results/legacy/
 !benchmarks/results/previous/
 !benchmarks/results/comparison/
+!benchmarks/results/ablation/
+!benchmarks/results/recovery/
 autotunenet_results/

@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1186" height="820" viewBox="0 0 1186 820" role="img" aria-label="Ablation: AutoTuneNet v1.2 options">
+<title>Ablation: AutoTuneNet v1.2 options</title>
+<style>
+.bg{fill:#ffffff}.ink{fill:#1d2733}.soft{fill:#5d6b7a}.rule{stroke:#d8dee6}
+.n3{fill:#c2414f}.n2{fill:#e0838c}.n1{fill:#f3c6ca}.z{fill:#e9edf2}.p1{fill:#bfe6dc}.p2{fill:#6cc3ab}.p3{fill:#1f8f74}
+.ref{fill:#f4f6f9;stroke:#9aa6b4}.pend{fill:url(#hatch);stroke:#b3bdc8}.na{fill:none;stroke:#e1e6ec}
+.hatch-line{stroke:#d6dde5}.bar{fill:#7d8fa3}.track{fill:#eef1f5}
+.dark-text{fill:#ffffff}.light-text{fill:#1d2733}
+@media (prefers-color-scheme: dark){
+.bg{fill:#11161d}.ink{fill:#e6ebf1}.soft{fill:#93a1b0}.rule{stroke:#2a333e}
+.n3{fill:#b8404d}.n2{fill:#8c3a44}.n1{fill:#4e2f36}.z{fill:#232b35}.p1{fill:#21453d}.p2{fill:#24735f}.p3{fill:#2fae8c}
+.ref{fill:#1a212a;stroke:#5c6b7b}.pend{stroke:#3b4652}.na{stroke:#262e38}
+.hatch-line{stroke:#2c3642}.bar{fill:#6f8399}.track{fill:#1c232c}
+.dark-text{fill:#ffffff}.light-text{fill:#e6ebf1}}
+</style>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="bg"/><line x1="0" y1="0" x2="0" y2="8" class="hatch-line" stroke-width="3"/></pattern></defs>
+<rect width="1186" height="820" class="bg"/>
+<text x="28.0" y="54.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">Ablation: AutoTuneNet v1.2 options</text>
+<text x="28.0" y="76.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">ablation · 3 seeds · test accuracy on held-out data · 42 of 48 planned cells complete</text>
+<text x="28.0" y="102.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">vs Fixed LR (pp)</text>
+<rect x="150" y="88" width="54" height="18" rx="3" class="n3"/>
+<text x="177.0" y="101.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="middle">≤ −2</text>
+<rect x="208" y="88" width="54" height="18" rx="3" class="n2"/>
+<text x="235.0" y="101.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="middle">−2 to −1</text>
+<rect x="266" y="88" width="54" height="18" rx="3" class="n1"/>
+<text x="293.0" y="101.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="middle">−1 to −¼</text>
+<rect x="324" y="88" width="54" height="18" rx="3" class="z"/>
+<text x="351.0" y="101.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="middle">± ¼</text>
+<rect x="382" y="88" width="54" height="18" rx="3" class="p1"/>
+<text x="409.0" y="101.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="middle">¼ to 1</text>
+<rect x="440" y="88" width="54" height="18" rx="3" class="p2"/>
+<text x="467.0" y="101.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="middle">1 to 2</text>
+<rect x="498" y="88" width="54" height="18" rx="3" class="p3"/>
+<text x="525.0" y="101.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="middle">≥ 2</text>
+<rect x="574" y="88" width="54" height="18" rx="3" class="pend"/>
+<text x="636.0" y="101.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">— not run yet</text>
+<rect x="740" y="88" width="54" height="18" rx="3" class="na"/>
+<text x="802.0" y="101.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">n/a</text>
+<text x="208.0" y="162.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">MNIST</text>
+<line x1="208" y1="170" x2="560" y2="170" class="rule" stroke-width="1"/>
+<text x="568.0" y="162.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">CIFAR-10</text>
+<line x1="568" y1="170" x2="920" y2="170" class="rule" stroke-width="1"/>
+<text x="214.0" y="194.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">stationary</text>
+<text x="334.0" y="194.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">label noise</text>
+<text x="454.0" y="194.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">bad initial LR</text>
+<text x="574.0" y="194.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">stationary</text>
+<text x="694.0" y="194.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">label noise</text>
+<text x="814.0" y="194.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">bad initial LR</text>
+<text x="938.0" y="194.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start">training cost per cell</text>
+<text x="28.0" y="245.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Fixed LR</text>
+<text x="28.0" y="261.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start">reference</text>
+<rect x="208" y="216" width="112" height="58" rx="4" class="ref"><title>Fixed LR: 96.57% ± 0.66 over 3 seeds, rank 7</title></rect>
+<text x="218.0" y="241.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">96.57</text>
+<text x="310.0" y="241.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#7</text>
+<text x="218.0" y="262.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">±0.66</text>
+<rect x="328" y="216" width="112" height="58" rx="4" class="ref"><title>Fixed LR: 94.80% ± 0.94 over 3 seeds, rank 7</title></rect>
+<text x="338.0" y="241.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">94.80</text>
+<text x="430.0" y="241.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#7</text>
+<text x="338.0" y="262.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">±0.94</text>
+<rect x="448" y="216" width="112" height="58" rx="4" class="ref"><title>Fixed LR: 10.00% ± 0.38 over 3 seeds, rank 7</title></rect>
+<text x="458.0" y="241.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">10.00</text>
+<text x="550.0" y="241.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#7</text>
+<text x="458.0" y="262.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">±0.38</text>
+<rect x="568" y="216" width="112" height="58" rx="4" class="ref"><title>Fixed LR: 74.32% ± 0.15 over 3 seeds, rank 1</title></rect>
+<text x="578.0" y="241.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">74.32</text>
+<text x="670.0" y="241.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="578.0" y="262.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">±0.15</text>
+<rect x="688" y="216" width="112" height="58" rx="4" class="ref"><title>Fixed LR: 70.91% ± 1.14 over 3 seeds, rank 3</title></rect>
+<text x="698.0" y="241.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">70.91</text>
+<text x="790.0" y="241.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#3</text>
+<text x="698.0" y="262.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">±1.14</text>
+<rect x="808" y="216" width="112" height="58" rx="4" class="ref"><title>Fixed LR: 10.00% ± 0.01 over 3 seeds, rank 3</title></rect>
+<text x="818.0" y="241.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">10.00</text>
+<text x="910.0" y="241.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#3</text>
+<text x="818.0" y="262.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">±0.01</text>
+<rect x="938" y="230" width="200" height="6" rx="3" class="track"/>
+<rect x="938" y="230" width="200.0" height="6" rx="3" class="bar"/>
+<text x="938.0" y="256.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start">10 epochs</text>
+<line x1="28" y1="285.0" x2="1158" y2="285.0" class="rule" stroke-dasharray="2 4"/>
+<text x="28.0" y="330.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">AutoTuneNet</text>
+<rect x="208" y="296" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet: 97.91% ± 0.39 over 3 seeds, rank 4, +1.34 pp vs Fixed LR</title></rect>
+<text x="218.0" y="321.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">97.91</text>
+<text x="310.0" y="321.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#4</text>
+<text x="218.0" y="342.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.34 pp · ±0.39</text>
+<rect x="328" y="296" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet: 96.17% ± 0.72 over 3 seeds, rank 4, +1.37 pp vs Fixed LR</title></rect>
+<text x="338.0" y="321.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">96.17</text>
+<text x="430.0" y="321.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#4</text>
+<text x="338.0" y="342.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.37 pp · ±0.72</text>
+<rect x="448" y="296" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet: 11.35% ± 0.00 over 3 seeds, rank 1, +1.35 pp vs Fixed LR</title></rect>
+<text x="458.0" y="321.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">11.35</text>
+<text x="550.0" y="321.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="458.0" y="342.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.35 pp · ±0.00</text>
+<rect x="568" y="296" width="112" height="58" rx="4" class="n3"><title>AutoTuneNet: 72.19% ± 2.21 over 3 seeds, rank 7, -2.13 pp vs Fixed LR</title></rect>
+<text x="578.0" y="321.0" class="dark-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">72.19</text>
+<text x="670.0" y="321.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#7</text>
+<text x="578.0" y="342.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-2.13 pp · ±2.21</text>
+<rect x="688" y="296" width="112" height="58" rx="4" class="n1"><title>AutoTuneNet: 70.34% ± 3.05 over 3 seeds, rank 5, -0.57 pp vs Fixed LR</title></rect>
+<text x="698.0" y="321.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">70.34</text>
+<text x="790.0" y="321.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#5</text>
+<text x="698.0" y="342.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-0.57 pp · ±3.05</text>
+<rect x="808" y="296" width="112" height="58" rx="4" class="z"><title>AutoTuneNet: 10.00% ± 0.01 over 3 seeds, rank 3, +0.00 pp vs Fixed LR</title></rect>
+<text x="818.0" y="321.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">10.00</text>
+<text x="910.0" y="321.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#3</text>
+<text x="818.0" y="342.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+0.00 pp · ±0.01</text>
+<rect x="938" y="310" width="200" height="6" rx="3" class="track"/>
+<rect x="938" y="310" width="200.0" height="6" rx="3" class="bar"/>
+<text x="938.0" y="336.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start">10 epochs</text>
+<text x="28.0" y="396.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">AutoTuneNet · progress score</text>
+<rect x="208" y="362" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · progress score: 97.65% ± 0.87 over 3 seeds, rank 6, +1.08 pp vs Fixed LR</title></rect>
+<text x="218.0" y="387.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">97.65</text>
+<text x="310.0" y="387.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#6</text>
+<text x="218.0" y="408.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.08 pp · ±0.87</text>
+<rect x="328" y="362" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · progress score: 96.33% ± 1.20 over 3 seeds, rank 3, +1.52 pp vs Fixed LR</title></rect>
+<text x="338.0" y="387.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">96.33</text>
+<text x="430.0" y="387.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#3</text>
+<text x="338.0" y="408.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.52 pp · ±1.20</text>
+<rect x="448" y="362" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · progress score: 11.35% ± 0.00 over 3 seeds, rank 1, +1.35 pp vs Fixed LR</title></rect>
+<text x="458.0" y="387.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">11.35</text>
+<text x="550.0" y="387.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="458.0" y="408.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.35 pp · ±0.00</text>
+<rect x="568" y="362" width="112" height="58" rx="4" class="n2"><title>AutoTuneNet · progress score: 73.26% ± 0.92 over 3 seeds, rank 4, -1.06 pp vs Fixed LR</title></rect>
+<text x="578.0" y="387.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">73.26</text>
+<text x="670.0" y="387.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#4</text>
+<text x="578.0" y="408.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-1.06 pp · ±0.92</text>
+<rect x="688" y="362" width="112" height="58" rx="4" class="n1"><title>AutoTuneNet · progress score: 70.51% ± 2.32 over 3 seeds, rank 4, -0.40 pp vs Fixed LR</title></rect>
+<text x="698.0" y="387.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">70.51</text>
+<text x="790.0" y="387.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#4</text>
+<text x="698.0" y="408.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-0.40 pp · ±2.32</text>
+<rect x="808" y="362" width="112" height="58" rx="4" class="z"><title>AutoTuneNet · progress score: 10.01% ± 0.01 over 3 seeds, rank 2, +0.00 pp vs Fixed LR</title></rect>
+<text x="818.0" y="387.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">10.01</text>
+<text x="910.0" y="387.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#2</text>
+<text x="818.0" y="408.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+0.00 pp · ±0.01</text>
+<rect x="938" y="376" width="200" height="6" rx="3" class="track"/>
+<rect x="938" y="376" width="200.0" height="6" rx="3" class="bar"/>
+<text x="938.0" y="402.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start">10 epochs</text>
+<text x="28.0" y="462.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">AutoTuneNet · last 4 trials</text>
+<rect x="208" y="428" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · last 4 trials: 97.96% ± 0.50 over 3 seeds, rank 2, +1.40 pp vs Fixed LR</title></rect>
+<text x="218.0" y="453.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">97.96</text>
+<text x="310.0" y="453.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#2</text>
+<text x="218.0" y="474.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.40 pp · ±0.50</text>
+<rect x="328" y="428" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · last 4 trials: 96.10% ± 0.85 over 3 seeds, rank 5, +1.30 pp vs Fixed LR</title></rect>
+<text x="338.0" y="453.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">96.10</text>
+<text x="430.0" y="453.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#5</text>
+<text x="338.0" y="474.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.30 pp · ±0.85</text>
+<rect x="448" y="428" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · last 4 trials: 11.35% ± 0.00 over 3 seeds, rank 1, +1.35 pp vs Fixed LR</title></rect>
+<text x="458.0" y="453.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">11.35</text>
+<text x="550.0" y="453.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="458.0" y="474.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.35 pp · ±0.00</text>
+<rect x="568" y="428" width="112" height="58" rx="4" class="n2"><title>AutoTuneNet · last 4 trials: 72.54% ± 2.05 over 3 seeds, rank 6, -1.79 pp vs Fixed LR</title></rect>
+<text x="578.0" y="453.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">72.54</text>
+<text x="670.0" y="453.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#6</text>
+<text x="578.0" y="474.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-1.79 pp · ±2.05</text>
+<rect x="688" y="428" width="112" height="58" rx="4" class="n1"><title>AutoTuneNet · last 4 trials: 70.19% ± 2.33 over 3 seeds, rank 6, -0.72 pp vs Fixed LR</title></rect>
+<text x="698.0" y="453.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">70.19</text>
+<text x="790.0" y="453.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#6</text>
+<text x="698.0" y="474.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-0.72 pp · ±2.33</text>
+<rect x="808" y="428" width="112" height="58" rx="4" class="z"><title>AutoTuneNet · last 4 trials: 10.18% ± 0.29 over 3 seeds, rank 1, +0.18 pp vs Fixed LR</title></rect>
+<text x="818.0" y="453.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">10.18</text>
+<text x="910.0" y="453.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="818.0" y="474.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+0.18 pp · ±0.29</text>
+<rect x="938" y="442" width="200" height="6" rx="3" class="track"/>
+<rect x="938" y="442" width="200.0" height="6" rx="3" class="bar"/>
+<text x="938.0" y="468.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start">10 epochs</text>
+<text x="28.0" y="528.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">AutoTuneNet · divergence guard</text>
+<rect x="208" y="494" width="112" height="58" rx="4" class="pend"><title>AutoTuneNet · divergence guard: not run yet</title></rect>
+<text x="264.0" y="528.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">—</text>
+<rect x="328" y="494" width="112" height="58" rx="4" class="pend"><title>AutoTuneNet · divergence guard: not run yet</title></rect>
+<text x="384.0" y="528.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">—</text>
+<rect x="448" y="494" width="112" height="58" rx="4" class="pend"><title>AutoTuneNet · divergence guard: not run yet</title></rect>
+<text x="504.0" y="528.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">—</text>
+<rect x="568" y="494" width="112" height="58" rx="4" class="pend"><title>AutoTuneNet · divergence guard: not run yet</title></rect>
+<text x="624.0" y="528.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">—</text>
+<rect x="688" y="494" width="112" height="58" rx="4" class="pend"><title>AutoTuneNet · divergence guard: not run yet</title></rect>
+<text x="744.0" y="528.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">—</text>
+<rect x="808" y="494" width="112" height="58" rx="4" class="pend"><title>AutoTuneNet · divergence guard: not run yet</title></rect>
+<text x="864.0" y="528.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">—</text>
+<text x="938.0" y="534.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start">—</text>
+<text x="28.0" y="594.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">AutoTuneNet · best weights</text>
+<rect x="208" y="560" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · best weights: 97.89% ± 0.45 over 3 seeds, rank 5, +1.32 pp vs Fixed LR</title></rect>
+<text x="218.0" y="585.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">97.89</text>
+<text x="310.0" y="585.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#5</text>
+<text x="218.0" y="606.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.32 pp · ±0.45</text>
+<rect x="328" y="560" width="112" height="58" rx="4" class="p3"><title>AutoTuneNet · best weights: 97.04% ± 1.05 over 3 seeds, rank 2, +2.24 pp vs Fixed LR</title></rect>
+<text x="338.0" y="585.0" class="dark-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">97.04</text>
+<text x="430.0" y="585.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#2</text>
+<text x="338.0" y="606.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+2.24 pp · ±1.05</text>
+<rect x="448" y="560" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · best weights: 11.35% ± 0.00 over 3 seeds, rank 1, +1.35 pp vs Fixed LR</title></rect>
+<text x="458.0" y="585.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">11.35</text>
+<text x="550.0" y="585.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="458.0" y="606.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.35 pp · ±0.00</text>
+<rect x="568" y="560" width="112" height="58" rx="4" class="n2"><title>AutoTuneNet · best weights: 72.73% ± 1.75 over 3 seeds, rank 5, -1.59 pp vs Fixed LR</title></rect>
+<text x="578.0" y="585.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">72.73</text>
+<text x="670.0" y="585.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#5</text>
+<text x="578.0" y="606.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-1.59 pp · ±1.75</text>
+<rect x="688" y="560" width="112" height="58" rx="4" class="n3"><title>AutoTuneNet · best weights: 67.97% ± 1.62 over 3 seeds, rank 7, -2.94 pp vs Fixed LR</title></rect>
+<text x="698.0" y="585.0" class="dark-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">67.97</text>
+<text x="790.0" y="585.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#7</text>
+<text x="698.0" y="606.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-2.94 pp · ±1.62</text>
+<rect x="808" y="560" width="112" height="58" rx="4" class="z"><title>AutoTuneNet · best weights: 10.00% ± 0.01 over 3 seeds, rank 3, +0.00 pp vs Fixed LR</title></rect>
+<text x="818.0" y="585.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">10.00</text>
+<text x="910.0" y="585.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#3</text>
+<text x="818.0" y="606.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+0.00 pp · ±0.01</text>
+<rect x="938" y="574" width="200" height="6" rx="3" class="track"/>
+<rect x="938" y="574" width="200.0" height="6" rx="3" class="bar"/>
+<text x="938.0" y="600.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start">10 epochs</text>
+<text x="28.0" y="660.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">AutoTuneNet · inferred range</text>
+<rect x="208" y="626" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · inferred range: 97.96% ± 0.58 over 3 seeds, rank 2, +1.39 pp vs Fixed LR</title></rect>
+<text x="218.0" y="651.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">97.96</text>
+<text x="310.0" y="651.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#2</text>
+<text x="218.0" y="672.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.39 pp · ±0.58</text>
+<rect x="328" y="626" width="112" height="58" rx="4" class="p2"><title>AutoTuneNet · inferred range: 95.95% ± 0.72 over 3 seeds, rank 6, +1.15 pp vs Fixed LR</title></rect>
+<text x="338.0" y="651.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">95.95</text>
+<text x="430.0" y="651.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#6</text>
+<text x="338.0" y="672.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.15 pp · ±0.72</text>
+<rect x="448" y="626" width="112" height="58" rx="4" class="p1"><title>AutoTuneNet · inferred range: 10.93% ± 0.72 over 3 seeds, rank 6, +0.93 pp vs Fixed LR</title></rect>
+<text x="458.0" y="651.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">10.93</text>
+<text x="550.0" y="651.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#6</text>
+<text x="458.0" y="672.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+0.93 pp · ±0.72</text>
+<rect x="568" y="626" width="112" height="58" rx="4" class="n1"><title>AutoTuneNet · inferred range: 73.67% ± 2.10 over 3 seeds, rank 2, -0.65 pp vs Fixed LR</title></rect>
+<text x="578.0" y="651.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">73.67</text>
+<text x="670.0" y="651.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#2</text>
+<text x="578.0" y="672.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-0.65 pp · ±2.10</text>
+<rect x="688" y="626" width="112" height="58" rx="4" class="z"><title>AutoTuneNet · inferred range: 70.96% ± 3.11 over 3 seeds, rank 2, +0.05 pp vs Fixed LR</title></rect>
+<text x="698.0" y="651.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">70.96</text>
+<text x="790.0" y="651.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#2</text>
+<text x="698.0" y="672.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+0.05 pp · ±3.11</text>
+<rect x="808" y="626" width="112" height="58" rx="4" class="z"><title>AutoTuneNet · inferred range: 9.99% ± 0.01 over 3 seeds, rank 7, -0.01 pp vs Fixed LR</title></rect>
+<text x="818.0" y="651.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">9.99</text>
+<text x="910.0" y="651.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#7</text>
+<text x="818.0" y="672.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-0.01 pp · ±0.01</text>
+<rect x="938" y="640" width="200" height="6" rx="3" class="track"/>
+<rect x="938" y="640" width="200.0" height="6" rx="3" class="bar"/>
+<text x="938.0" y="666.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start">10 epochs</text>
+<text x="28.0" y="726.0" class="ink" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Cosine schedule</text>
+<rect x="208" y="692" width="112" height="58" rx="4" class="p2"><title>Cosine schedule: 98.04% ± 0.42 over 3 seeds, rank 1, +1.47 pp vs Fixed LR</title></rect>
+<text x="218.0" y="717.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">98.04</text>
+<text x="310.0" y="717.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="218.0" y="738.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.47 pp · ±0.42</text>
+<rect x="328" y="692" width="112" height="58" rx="4" class="p3"><title>Cosine schedule: 97.07% ± 0.60 over 3 seeds, rank 1, +2.26 pp vs Fixed LR</title></rect>
+<text x="338.0" y="717.0" class="dark-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">97.07</text>
+<text x="430.0" y="717.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="338.0" y="738.0" class="dark-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+2.26 pp · ±0.60</text>
+<rect x="448" y="692" width="112" height="58" rx="4" class="p2"><title>Cosine schedule: 11.35% ± 0.00 over 3 seeds, rank 1, +1.35 pp vs Fixed LR</title></rect>
+<text x="458.0" y="717.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">11.35</text>
+<text x="550.0" y="717.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="458.0" y="738.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+1.35 pp · ±0.00</text>
+<rect x="568" y="692" width="112" height="58" rx="4" class="n2"><title>Cosine schedule: 73.27% ± 0.68 over 3 seeds, rank 3, -1.05 pp vs Fixed LR</title></rect>
+<text x="578.0" y="717.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">73.27</text>
+<text x="670.0" y="717.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#3</text>
+<text x="578.0" y="738.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-1.05 pp · ±0.68</text>
+<rect x="688" y="692" width="112" height="58" rx="4" class="p1"><title>Cosine schedule: 71.69% ± 1.13 over 3 seeds, rank 1, +0.78 pp vs Fixed LR</title></rect>
+<text x="698.0" y="717.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">71.69</text>
+<text x="790.0" y="717.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#1</text>
+<text x="698.0" y="738.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">+0.78 pp · ±1.13</text>
+<rect x="808" y="692" width="112" height="58" rx="4" class="z"><title>Cosine schedule: 10.00% ± 0.01 over 3 seeds, rank 3, -0.01 pp vs Fixed LR</title></rect>
+<text x="818.0" y="717.0" class="light-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="start">10.00</text>
+<text x="910.0" y="717.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end">#3</text>
+<text x="818.0" y="738.0" class="light-text" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start">-0.01 pp · ±0.01</text>
+<rect x="938" y="706" width="200" height="6" rx="3" class="track"/>
+<rect x="938" y="706" width="200.0" height="6" rx="3" class="bar"/>
+<text x="938.0" y="732.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start">10 epochs</text>
+<text x="28.0" y="780.0" class="soft" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start">Test accuracy (%) on held-out data, mean ± std over seeds; colour = difference from the reference row in percentage points; #rank within the column.</text>
+</svg>

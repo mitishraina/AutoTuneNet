@@ -55,7 +55,7 @@ In the Python `ParameterSpace` API used directly (not through a config), a **tup
 | `tuning` | `warmup_metric_threshold` | `None` | number > 0 | Tuning starts once the validation loss is at or below this value (the adapter receives `-val_loss`) |
 | `tuning` | `max_delta` | `0.5` | 0 < x < 1, or `null` | Max relative change per tuning step; `null` applies proposals unclipped |
 | `tuning` | `score` | `level` | `level` or `progress` | What TPE learns from: the metric reached, or its relative improvement during the interval. The stability guard always judges the level |
-| `tuning` | `spike_factor` | `None` | number > 1 | Turns on the divergence guard in `on_batch_end`: a batch loss above this × the median of the last 20 (or NaN/Inf) cuts the learning rate at once |
+| `tuning` | `spike_factor` | `None` | number > 1 | Turns on the divergence guard in `on_batch_end`: a batch loss above this × the median of the last 20 and above the starting loss (or NaN/Inf) cuts the learning rate at once, down to the bottom of its range at most |
 | `search` | `n_startup_trials` | `3` | int ≥ 0 | Trials TPE samples at random before using its model (Optuna's default of 10 would be most of an online run) |
 | `search` | `history_window` | `None` | int > `n_startup_trials` | TPE learns only from the last *n* scored configurations; `None` keeps all |
 | `metrics` | `smoothing_window` | `3` | int > 0 | Moving-average window over observed metrics |
