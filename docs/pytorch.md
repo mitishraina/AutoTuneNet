@@ -126,7 +126,7 @@ for x, y in loader:
     tuner.on_batch_end(loss.item())
 ```
 
-A loss that is NaN/Inf, or more than 3× the median of the last 20 batches, halves the learning rate at once (by `1 - max_delta`). The cut is logged as a `cut` decision, and the next tuning call scores the reduced value. It costs a few comparisons per batch.
+A loss that is NaN/Inf, or a spike, halves the learning rate at once (by `1 - max_delta`). A spike is a loss more than 3× the median of the last 20 batches **and** above the loss training started from: late in training, small losses vary by large ratios without anything going wrong. Cuts never take the learning rate below the bottom of its search range. The cut is logged as a `cut` decision, and the next tuning call scores the reduced value. It costs a few comparisons per batch.
 
 ## Keeping the best weights
 

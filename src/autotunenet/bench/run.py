@@ -27,7 +27,7 @@ def run_cell(exp: Experiment, cell: Cell, device) -> RunResult:
     task = TASKS.get(cell.task)
     ctx = RunContext(
         task=task,
-        scenario_name=cell.scenario,
+        scenario_name=exp.scenario_class(cell.scenario),
         scenario_params=exp.scenario_params(cell.scenario),
         seed=cell.seed,
         device=device,

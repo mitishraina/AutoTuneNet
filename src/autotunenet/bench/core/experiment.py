@@ -81,7 +81,7 @@ class Experiment:
         for name in self.tasks:
             TASKS.get(name)
         for name, params in self.scenarios.items():
-            SCENARIOS.get(name)
+            SCENARIOS.get(params.get("uses", name))
             for task in params.get("tasks", []):
                 TASKS.get(task)
             for method in params.get("methods", []):
@@ -91,7 +91,11 @@ class Experiment:
             METHODS.get(params.get("uses", name))
 
     def scenario_params(self, name: str) -> dict:
-        return {k: v for k, v in self.scenarios[name].items() if k not in ("tasks", "methods")}
+        return {k: v for k, v in self.scenarios[name].items() if k not in ("tasks", "methods", "uses")}
+
+    def scenario_class(self, name: str) -> str:
+        """The registered scenario behind `name`; a variant (`uses: <scenario>`) names it."""
+        return self.scenarios[name].get("uses", name)
 
     def build_method(self, name: str):
         """The method `name`; a variant (`uses: <method>` plus its own arguments) builds the method it uses."""
