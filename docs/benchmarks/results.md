@@ -28,7 +28,6 @@ autotunenet report --experiment comparison
 |---|---|
 | [`legacy/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/legacy/) | Raw output of the earlier benchmark scripts (Apple MPS, 3 seeds), kept unchanged |
 | [`previous/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/previous/) | `legacy/` converted to the current result format by `benchmarks/legacy_import.py`; feeds the matrix above |
-| [`pilot/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/pilot/) | A small Kaggle run used to time the methods; includes its notebook |
 | [`comparison/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/comparison/) | The comparison run on Kaggle, with the notebooks that produced it (`notebooks/round-1/`, with later rounds for reruns: `round-3/` is the PBT rerun) |
 
 ## Verifying a result

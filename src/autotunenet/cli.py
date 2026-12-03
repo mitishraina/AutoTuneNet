@@ -109,6 +109,7 @@ to continue where it stopped. Finished cells are never run twice.""",
         ["autotunenet run --experiment smoke                       (seconds, toy task)",
          "autotunenet run --experiment comparison",
          "autotunenet run --experiment comparison --method pbt --task cifar10",
+         "autotunenet run --experiment pilot --fresh                (a test run, from scratch)",
          "autotunenet run --experiment comparison --runtime kaggle --parallel 2",
          "autotunenet run --experiment my_experiment.yaml --plugins my_tasks.py"],
     ),
@@ -160,6 +161,9 @@ def build_parser() -> argparse.ArgumentParser:
                 p.add_argument("--run-timeout", type=float, metavar="MINUTES",
                                help="fail a run that takes longer than this and go on to the next "
                                     "(on Kaggle: 60 by default)")
+                p.add_argument("--fresh", action="store_true",
+                               help="delete the selected cells' results first and run them again "
+                                    "(for test runs, e.g. with the pilot experiment)")
                 p.add_argument("--cells", type=Path, help=argparse.SUPPRESS)
         elif name == "report":
             _add_common(p, experiment=False, runtime=False)
@@ -297,7 +301,10 @@ def cmd_run(args):
 def _run(args):
     exp, exp_path, results_dir = _context(args)
     cells = _cells(args, exp)
-    left = _runtime(args).run(exp, exp_path, cells, results_dir, args.plugins, args.parallel, args.device)
+    runtime = _runtime(args)
+    if args.fresh:
+        _clear_results(runtime, exp, results_dir, cells)
+    left = runtime.run(exp, exp_path, cells, results_dir, args.plugins, args.parallel, args.device)
     if not args.no_report:
         from autotunenet.bench.report import build_report, plan_of
         if any((results_dir / exp.name).glob("*/*/*/seed_*.json")):
@@ -307,6 +314,21 @@ def _run(args):
         return 1
     print(f"{exp.name}: all {len(cells)} cells done")
     return 0
+
+
+def _clear_results(runtime, exp, results_dir, cells):
+    from autotunenet.bench.run import path_of
+    in_progress = getattr(runtime, "in_progress", None)
+    if in_progress and in_progress(exp, results_dir):
+        raise SystemExit(f"--fresh: a {runtime.name} round of {exp.name} is still running; "
+                         "wait for it or delete its notebooks first")
+    removed = 0
+    for cell in cells:
+        path = path_of(results_dir, exp, cell)
+        if path.exists():
+            path.unlink()
+            removed += 1
+    print(f"[fresh] deleted {removed} earlier result(s) of {exp.name}")
 
 
 HANDLERS = {"list": cmd_list, "setup": cmd_setup, "data": cmd_data, "prepare": cmd_prepare, "start": cmd_start,

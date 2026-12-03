@@ -88,3 +88,21 @@ def test_run_timeout_fails_a_slow_run_and_moves_on(tmp_path, capsys, monkeypatch
     assert code == 1
     assert "✗ sleepy · toy · stationary · seed 1" in out and "run time limit" in out
     assert "✓ fixed_lr · toy · stationary · seed 1" in out          # the next run still ran
+
+
+def test_fresh_runs_the_selected_cells_again(tmp_path, capsys):
+    args = ["run", "-e", "smoke", "--method", "fixed_lr", "--scenario", "stationary",
+            "--results-dir", str(tmp_path), "--device", "cpu", "--no-report"]
+    assert cli.main(args) == 0
+    results = sorted((tmp_path / "smoke" / "fixed_lr").rglob("seed_*.json"))
+    assert results
+    first = {p: p.stat().st_mtime_ns for p in results}
+    capsys.readouterr()
+
+    assert cli.main(args) == 0                                     # without --fresh: nothing to do
+    assert "deleted" not in capsys.readouterr().out
+    assert {p: p.stat().st_mtime_ns for p in results} == first
+
+    assert cli.main([*args, "--fresh"]) == 0
+    assert f"deleted {len(results)} earlier result(s)" in capsys.readouterr().out
+    assert all(p.stat().st_mtime_ns != first[p] for p in results)

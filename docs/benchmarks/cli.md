@@ -39,6 +39,7 @@ Runs every stage for the cells without a result: check the runtime, fetch data, 
 | `--device {auto,cpu,cuda,mps}` | `auto` | Device on this machine |
 | `--parallel N` | `2` | Kaggle notebooks at once, 2 GPUs each (Kaggle allows at most 2) |
 | `--no-report` | off | Skip the report at the end |
+| `--fresh` | off | Delete the selected cells' results first, so they run again (for test runs) |
 | `--run-timeout MINUTES` | none here, 60 on Kaggle | Fail a run that takes longer and go on to the next; it is retried the next time you run the command |
 
 ```bash

@@ -6,7 +6,6 @@ Published benchmark results. The harness itself is part of the package (`autotun
 |---|---|
 | [`results/legacy/`](results/legacy/) | Raw output of the earlier benchmark scripts (Apple MPS, 3 seeds), unchanged |
 | [`results/previous/`](results/previous/) | `legacy/` converted to the current `RunResult` format, with its report; shown in the main README |
-| [`results/pilot/`](results/pilot/) | Small Kaggle timing run, with the notebook that ran it |
 | `results/comparison/` | The full comparison, with its Kaggle notebooks (once run) |
 | [`legacy_import.py`](legacy_import.py) | Regenerates `previous/` from `legacy/`: `uv run python benchmarks/legacy_import.py` |
 

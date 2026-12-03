@@ -1,5 +1,9 @@
-# Short timing pilot on hosted GPUs: per-epoch cost of a single model and of PBT
-# on both tasks, used to size the shards for the full comparison run.
+# Scratch experiment for test runs. Edit it freely: its results are not tracked by git.
+#   autotunenet run --experiment pilot --fresh                    # here, from scratch
+#   autotunenet run --experiment pilot --runtime kaggle --fresh   # on Kaggle
+#   autotunenet run --experiment pilot --fresh --method autotunenet --task mnist
+# --fresh deletes the earlier results of the selected cells, so they run again.
+# The published numbers come from `comparison` only.
 name: pilot
 epochs: 10
 seeds: [42]
@@ -7,7 +11,17 @@ tasks: [mnist, cifar10]
 
 scenarios:
   stationary: {}
+  bad_initial_lr: {initial_lr: 0.1}
 
+# Same settings as `comparison`, so a test run is comparable with the published cells.
 methods:
   fixed_lr: {}
-  pbt: {population: 4, perturbation_interval: 2}
+  cosine: {}
+  autotunenet:
+    n_startup_trials: 3
+    warmup_epochs: 2
+    max_delta: 0.5
+    smoothing_window: 3
+    max_regression: 0.2
+    patience: 2
+    cooldown: 3
