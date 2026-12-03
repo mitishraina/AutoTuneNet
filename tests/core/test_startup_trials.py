@@ -31,9 +31,10 @@ def test_model_based_proposals_start_after_startup_trials():
     assert model_based[2:] != random_only[2:]
 
 
-def test_default_matches_optuna():
+def test_default_suits_online_runs():
+    """Optuna's 10 random trials would be most of an online run; the default is 3."""
     opt = BayesianOptimizer(ParameterSpace(SPACE), seed=0)
-    assert opt.study.sampler._n_startup_trials == 10
+    assert opt.study.sampler._n_startup_trials == 3
 
 
 @pytest.mark.parametrize("bad", [-1, 1.5, True])

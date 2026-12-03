@@ -2,49 +2,47 @@
 
 This page adds AutoTuneNet to an existing PyTorch training loop. You need a model, an optimizer and a validation metric; nothing else in the loop changes.
 
-## 1. Define what to tune
+## 1. Create the tuner
 
 ```python
-from autotunenet.parameters import ParameterSpace
+from autotunenet import PyTorchHyperParameterAdapter
 
-space = ParameterSpace({"lr": {"low": 1e-4, "high": 1e-1, "log": True}})
+tuner = PyTorchHyperParameterAdapter(optimizer)
 ```
 
-Every name must be a numeric setting of your optimizer's param groups: `lr`, `weight_decay`, `momentum` (SGD), and so on. Use a log-scale range for the learning rate and weight decay.
+With nothing else given, it tunes the learning rate within `[lr / 100, lr * 10]` on a log scale, around the value your optimizer starts with. It leaves the first 2 epochs alone, and changes the learning rate by at most ±50% per tuning step. These are the settings used in the [benchmarks](benchmarks/results.md).
+
+To tune weight decay as well, pass `tune=["lr", "weight_decay"]` (it must start above 0). Pass `seed=0` for repeatable runs.
+
+## 2. Report a metric once per epoch
+
+```python
+for epoch in range(epochs):
+    train_one_epoch(model, optimizer)
+    val_loss = evaluate(model)
+    tuner.on_epoch_end(metric=-val_loss)     # higher is better
+```
+
+The tuner writes the next configuration into `optimizer.param_groups` before the next epoch starts. `tuner.last_rollback` is `True` after a call that rolled back, and `tuner.history` lists every decision ([decision log](pytorch.md#decision-log)).
+
+## 3. Choose the range yourself (optional)
+
+For other settings (`momentum`, `betas`, ...) or a range of your own, give a `ParameterSpace` and the `BayesianOptimizer` that searches it:
+
+```python
+from autotunenet import BayesianOptimizer, ParameterSpace, PyTorchHyperParameterAdapter
+
+space = ParameterSpace({"lr": {"low": 1e-4, "high": 1e-1, "log": True}, "momentum": (0.8, 0.99)})
+tuner = PyTorchHyperParameterAdapter(optimizer, BayesianOptimizer(space, seed=0))
+```
+
+Every name must be a numeric setting of your optimizer's param groups.
 
 | Python form | Meaning |
 |---|---|
 | `(low, high)` | continuous, linear scale |
 | `{"low": a, "high": b, "log": True}` | continuous, log scale (`low > 0`) |
 | `[a, b, c]` | categorical choices |
-
-## 2. Create the tuner and the adapter
-
-```python
-from autotunenet.bayesian_optimizer import BayesianOptimizer
-from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
-
-tuner = BayesianOptimizer(space, seed=0, n_startup_trials=3)
-adapter = PyTorchHyperParameterAdapter(
-    torch_optimizer=optimizer,
-    autotune_optimizer=tuner,
-    warmup_epochs=2,      # leave the first 2 epochs alone
-    max_delta=0.5,        # change each value by at most ±50% per tuning step
-)
-```
-
-`n_startup_trials` is how many configurations TPE tries at random before it uses its model. Optuna's default of 10 is too many when you tune once per epoch for a few dozen epochs.
-
-## 3. Report a metric once per epoch
-
-```python
-for epoch in range(epochs):
-    train_one_epoch(model, optimizer)
-    val_loss = evaluate(model)
-    adapter.on_epoch_end(metric=-val_loss)     # higher is better
-```
-
-The adapter writes the next configuration into `optimizer.param_groups` before the next epoch starts. `adapter.last_rollback` is `True` after a call that rolled back.
 
 ## A complete, runnable example
 
@@ -58,9 +56,7 @@ The adapter writes the next configuration into `optimizer.param_groups` before t
 import torch
 from torch import nn
 
-from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
-from autotunenet.bayesian_optimizer import BayesianOptimizer
-from autotunenet.parameters import ParameterSpace
+from autotunenet import PyTorchHyperParameterAdapter
 
 torch.manual_seed(0)
 
@@ -73,14 +69,9 @@ model = nn.Linear(1, 1)
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
 loss_fn = nn.MSELoss()
 
-space = ParameterSpace({"lr": {"low": 1e-4, "high": 1e-1, "log": True}})
-tuner = BayesianOptimizer(space, seed=0, n_startup_trials=3)
-adapter = PyTorchHyperParameterAdapter(
-    torch_optimizer=optimizer,
-    autotune_optimizer=tuner,
-    warmup_epochs=2,      # leave the first 2 epochs alone
-    max_delta=0.5,        # change lr by at most ±50% per epoch
-)
+# Tunes lr within [0.01 / 100, 0.01 * 10] (log scale), leaves the first 2 epochs
+# alone and changes lr by at most ±50% per epoch.
+tuner = PyTorchHyperParameterAdapter(optimizer, seed=0)
 
 for epoch in range(15):
     model.train()
@@ -93,9 +84,9 @@ for epoch in range(15):
     with torch.no_grad():
         val_loss = loss_fn(model(x_val), y_val).item()
 
-    adapter.on_epoch_end(metric=-val_loss)          # higher is better
+    tuner.on_epoch_end(metric=-val_loss)            # higher is better
     print(f"epoch {epoch:2d}  val_loss={val_loss:.4f}  lr={optimizer.param_groups[0]['lr']:.5f}"
-          f"{'  rollback' if adapter.last_rollback else ''}")
+          f"{'  rollback' if tuner.last_rollback else ''}")
 ```
 
 Output (abridged):

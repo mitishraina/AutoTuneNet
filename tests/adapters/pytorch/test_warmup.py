@@ -16,7 +16,7 @@ def test_epoch_warmup_blocks_early_tuning():
         torch_optimizer=torch_optimizer,
         autotune_optimizer=autotune_optimizer,
         tune_n_steps=1,
-        warmup_epochs=2
+        warmup_epochs=2, max_delta=None
     )
 
     # First two warmup epochs should not trigger tuning
@@ -42,7 +42,7 @@ def test_metric_threshold_blocks_tuning():
     adapter = PyTorchHyperParameterAdapter(
         torch_optimizer=torch_optimizer,
         autotune_optimizer=autotune_optimizer,
-        warmup_metric_threshold=0.3
+        warmup_metric_threshold=0.3, warmup_epochs=0, max_delta=None
     )
 
     adapter.on_epoch_end(metric=-1.0)
@@ -66,7 +66,7 @@ def test_max_delta_clamps_lr():
     adapter = PyTorchHyperParameterAdapter(
         torch_optimizer=torch_optimizer,
         autotune_optimizer=autotune_optimizer,
-        max_delta=0.5
+        max_delta=0.5, warmup_epochs=0
     )
 
     adapter.on_epoch_end(metric=-0.1)

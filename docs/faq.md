@@ -20,7 +20,7 @@ Once per epoch is the default. For long epochs, call `on_validation_end` every N
 
 ### Why are the first proposals random?
 
-TPE samples `n_startup_trials` configurations at random before it fits its model (default 10, Optuna's default). With one call per epoch, a 10-epoch run never gets past the random phase, so set it to 2–3.
+TPE samples `n_startup_trials` configurations at random before it fits its model (default 3). Optuna's own default is 10; with one call per epoch, a 10-epoch run would never get past the random phase.
 
 ### Why did the learning rate only change by 50%?
 

@@ -16,7 +16,7 @@ def test_adapter_updates_learning_rate():
     adapter = PyTorchHyperParameterAdapter(
         torch_optimizer=optimizer,
         autotune_optimizer=autotune,
-        tune_n_steps=1
+        tune_n_steps=1, warmup_epochs=0, max_delta=None
     )
 
     initial_lr = optimizer.param_groups[0]['lr']
@@ -38,7 +38,7 @@ def test_adapter_multiple_steps_safe():
     adapter = PyTorchHyperParameterAdapter(
         torch_optimizer=optimizer,
         autotune_optimizer=autotune,
-        tune_n_steps=1
+        tune_n_steps=1, warmup_epochs=0, max_delta=None
     )
 
     for _ in range(10):
@@ -55,7 +55,7 @@ def test_adapter_respects_tuning_frequency():
     adapter = PyTorchHyperParameterAdapter(
         torch_optimizer=optimizer,
         autotune_optimizer=autotune,
-        tune_n_steps=2
+        tune_n_steps=2, warmup_epochs=0, max_delta=None
     )
 
     lr_1 = optimizer.param_groups[0]['lr']

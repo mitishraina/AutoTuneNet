@@ -52,23 +52,18 @@ Requires Python 3.10+ and PyTorch. For development: `git clone`, then `uv sync` 
 
 ```python
 import torch
-from autotunenet.parameters import ParameterSpace
-from autotunenet.bayesian_optimizer import BayesianOptimizer
-from autotunenet.adapters.pytorch.adapter import PyTorchHyperParameterAdapter
+from autotunenet import PyTorchHyperParameterAdapter
 
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
-
-space = ParameterSpace({"lr": {"low": 1e-4, "high": 1e-1, "log": True}})
-tuner = BayesianOptimizer(space, seed=0, n_startup_trials=3)
-adapter = PyTorchHyperParameterAdapter(optimizer, tuner, warmup_epochs=2, max_delta=0.5)
+tuner = PyTorchHyperParameterAdapter(optimizer)  # tunes lr in [1e-4, 0.1] around its start
 
 for epoch in range(epochs):
     train_one_epoch(model, optimizer)
     val_loss = evaluate(model)
-    adapter.on_epoch_end(metric=-val_loss)      # higher is better; sets the next epoch's lr
+    tuner.on_epoch_end(metric=-val_loss)        # higher is better; sets the next epoch's lr
 ```
 
-A complete script that runs in a second: [`examples/quickstart.py`](https://github.com/mitishraina/AutoTuneNet/blob/main/examples/quickstart.py). Several parameters, YAML configs, param groups and schedulers are covered in the [user guide](https://mitishraina.github.io/AutoTuneNet/configuration/).
+A complete script that runs in a second: [`examples/quickstart.py`](https://github.com/mitishraina/AutoTuneNet/blob/main/examples/quickstart.py). Choosing ranges, several parameters, YAML configs, param groups, schedulers and checkpoints are covered in the [user guide](https://mitishraina.github.io/AutoTuneNet/configuration/).
 
 ## Benchmarks
 

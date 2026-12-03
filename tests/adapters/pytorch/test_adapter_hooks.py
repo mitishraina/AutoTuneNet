@@ -15,7 +15,7 @@ def test_epoch_hook_updates_params():
 
     adapter = PyTorchHyperParameterAdapter(
         torch_optimizer = optimizer,
-        autotune_optimizer = autotune,
+        autotune_optimizer = autotune, warmup_epochs=0, max_delta=None,
     )
 
     lr_before = optimizer.param_groups[0]['lr']
@@ -35,7 +35,7 @@ def test_hook_respects_frequency():
     adapter = PyTorchHyperParameterAdapter(
         optimizer,
         autotune,
-        tune_n_steps=2
+        tune_n_steps=2, warmup_epochs=0, max_delta=None
     )
 
     lr_1 = optimizer.param_groups[0]['lr']

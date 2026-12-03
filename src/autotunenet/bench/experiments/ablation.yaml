@@ -1,0 +1,46 @@
+# v1.2 ablation: which of AutoTuneNet's new options help (issue #54).
+# Each variant switches on ONE option on top of the `comparison` settings, so
+# its row reads directly against `autotunenet`. Defaults change only for an
+# option that wins here.
+#   autotunenet run --experiment ablation --runtime kaggle      (144 runs, about 4 GPU-hours)
+name: ablation
+epochs: 10
+seeds: [42, 43, 44]
+tasks: [mnist, cifar10]
+
+scenarios:
+  stationary: {}
+  label_noise: {start_epoch: 5, noise_ratio: 0.3}
+  bad_initial_lr: {initial_lr: 0.1}
+
+methods:
+  fixed_lr: {}                         # references, as in `comparison`
+  cosine: {}
+  autotunenet: &atn                    # the published settings
+    n_startup_trials: 3
+    warmup_epochs: 2
+    max_delta: 0.5
+    smoothing_window: 3
+    max_regression: 0.2
+    patience: 2
+    cooldown: 3
+  autotunenet_progress:                # TPE learns from the improvement during each epoch, not the loss level
+    <<: *atn
+    uses: autotunenet
+    score: progress
+  autotunenet_window:                  # TPE forgets all but the last 4 scored configurations
+    <<: *atn
+    uses: autotunenet
+    history_window: 4
+  autotunenet_spike:                   # cut the LR within the epoch when a batch loss spikes or is NaN
+    <<: *atn
+    uses: autotunenet
+    spike_factor: 3
+  autotunenet_best:                    # end the run at its best epoch's weights
+    <<: *atn
+    uses: autotunenet
+    keep_best: true
+  autotunenet_inferred:                # range from the starting LR ([lr/100, lr*10]) instead of the task's
+    <<: *atn
+    uses: autotunenet
+    infer_range: true

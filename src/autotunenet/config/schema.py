@@ -104,9 +104,9 @@ class AutoTuneConfig:
     Attributes:
         raw_config: The configuration as given.
         parameter_space: The normalized parameter space.
-        tuning: `tune_n_steps`, `warmup_epochs`, `warmup_metric_threshold`, `max_delta`.
+        tuning: `tune_n_steps`, `warmup_epochs`, `warmup_metric_threshold`, `max_delta`, `score`, `spike_factor`.
         metrics: `smoothing_window`.
-        search: `n_startup_trials`.
+        search: `n_startup_trials`, `history_window`.
         stability: `max_regression`, `patience`, `cooldown`.
     """
 
@@ -158,6 +158,20 @@ class AutoTuneConfig:
                 raise ValueError("max_delta must be a number")
             if not (0.0 < max_delta < 1.0):
                 raise ValueError("max_delta must be in range (0, 1)")
+
+        score = self.tuning.get("score")
+        if score is not None and score not in ("level", "progress"):
+            raise ValueError("score must be 'level' or 'progress'")
+
+        spike_factor = self.tuning.get("spike_factor")
+        if spike_factor is not None:
+            if isinstance(spike_factor, bool) or not isinstance(spike_factor, (int, float)) or spike_factor <= 1:
+                raise ValueError("spike_factor must be a number above 1")
+
+        history_window = self.search.get("history_window")
+        if history_window is not None:
+            if not _is_int(history_window) or history_window <= 0:
+                raise ValueError("history_window must be a positive integer")
 
         smoothing_window = self.metrics.get("smoothing_window")
         if smoothing_window is not None:

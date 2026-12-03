@@ -45,8 +45,11 @@ class Trainer:
     def train_dataset(self):
         return self.train_loader.dataset
 
-    def train_epoch(self, optimizer: torch.optim.Optimizer) -> float:
-        """One pass over the training split; returns the per-sample mean loss."""
+    def train_epoch(self, optimizer: torch.optim.Optimizer, on_batch_end=None) -> float:
+        """One pass over the training split; returns the per-sample mean loss.
+
+        `on_batch_end(loss)`, if given, is called after every optimizer step with that batch's loss.
+        """
         self.model.train()
         total_loss, total = 0.0, 0
         for data, target in self.train_loader:
@@ -55,7 +58,10 @@ class Trainer:
             loss = F.cross_entropy(self.model(data), target)
             loss.backward()
             optimizer.step()
-            total_loss += loss.item() * target.size(0)
+            batch_loss = loss.item()
+            if on_batch_end is not None:
+                on_batch_end(batch_loss)
+            total_loss += batch_loss * target.size(0)
             total += target.size(0)
         return total_loss / total
 

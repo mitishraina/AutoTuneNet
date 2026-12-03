@@ -67,7 +67,7 @@ def test_adapter_restores_initial_values_when_first_epoch_diverges():
     model = torch.nn.Linear(2, 1)
     optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
     bo = BayesianOptimizer(ParameterSpace(SPACE), seed=0, smoothing_window=1)
-    adapter = PyTorchHyperParameterAdapter(optimizer, bo)
+    adapter = PyTorchHyperParameterAdapter(optimizer, bo, warmup_epochs=0, max_delta=None)
 
     adapter.on_epoch_end(metric=-1.0)          # proposes and applies a new lr
     assert optimizer.param_groups[0]["lr"] != 0.01

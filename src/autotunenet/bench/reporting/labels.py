@@ -2,6 +2,12 @@
 
 METHOD_LABELS = {
     "autotunenet": "AutoTuneNet",
+    # v1.2 ablation variants (ablation.yaml)
+    "autotunenet_progress": "AutoTuneNet · progress score",
+    "autotunenet_window": "AutoTuneNet · last 4 trials",
+    "autotunenet_spike": "AutoTuneNet · divergence guard",
+    "autotunenet_best": "AutoTuneNet · best weights",
+    "autotunenet_inferred": "AutoTuneNet · inferred range",
     "cosine": "Cosine schedule",
     "plateau": "ReduceLROnPlateau",
     "optuna_tpe": "Optuna TPE",

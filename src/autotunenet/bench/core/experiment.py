@@ -87,14 +87,16 @@ class Experiment:
             for method in params.get("methods", []):
                 if method not in self.methods:
                     raise KeyError(f"Scenario '{name}' lists method '{method}', which this experiment does not run")
-        for name in self.methods:
-            METHODS.get(name)
+        for name, params in self.methods.items():
+            METHODS.get(params.get("uses", name))
 
     def scenario_params(self, name: str) -> dict:
         return {k: v for k, v in self.scenarios[name].items() if k not in ("tasks", "methods")}
 
     def build_method(self, name: str):
-        return METHODS.get(name)(**self.methods[name])
+        """The method `name`; a variant (`uses: <method>` plus its own arguments) builds the method it uses."""
+        params = dict(self.methods[name])
+        return METHODS.get(params.pop("uses", name))(**params)
 
     def cells(self, methods: Sequence[str] | None = None, tasks: Sequence[str] | None = None,
               scenarios: Sequence[str] | None = None) -> list[Cell]:

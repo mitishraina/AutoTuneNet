@@ -16,7 +16,7 @@ def _setup(space, lr=0.01, max_delta=None, **opt_kwargs):
     model = torch.nn.Linear(2, 1)
     optimizer = torch.optim.SGD(model.parameters(), lr=lr, **opt_kwargs)
     autotune = BayesianOptimizer(ParameterSpace(dict(space)), seed=0, smoothing_window=1)
-    adapter = PyTorchHyperParameterAdapter(optimizer, autotune, max_delta=max_delta)
+    adapter = PyTorchHyperParameterAdapter(optimizer, autotune, max_delta=max_delta, warmup_epochs=0)
     return optimizer, autotune, adapter
 
 
