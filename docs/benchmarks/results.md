@@ -34,7 +34,7 @@ Each variant switches on one option on top of the published AutoTuneNet settings
 |---|---|---|
 | Progress score (`score="progress"`) | CIFAR-10 stationary +1.1 over AutoTuneNet with half its spread; elsewhere within noise | Kept as an option; not the default |
 | Last 4 trials (`history_window=4`) | No difference anywhere: a 10-epoch run has about 8 trials, so there is little to forget | Kept as an option for long runs only |
-| Divergence guard (`spike_factor=3`) | The first rule read normal late-training jitter (0.02 → 0.08) as spikes and cut the learning rate to near zero on MNIST. Fixed: a spike must also exceed the starting loss, and cuts stop at the bottom of the range. Rerun pending | — |
+| Divergence guard (`spike_factor=3`) | With the fixed rule it cut 0 times in 15 of 18 runs (once per MNIST label-noise run, at the noise onset), so it matches AutoTuneNet within noise. Nothing here diverges in a way it can catch: at lr 0.1 the loss collapses rather than spikes. The first rule read late-training jitter (0.02 → 0.08) as spikes and cut the learning rate to near zero; those runs were withdrawn and rerun | Harmless; its test is `recovery` |
 | Best weights (`keep_best`) | MNIST label noise +0.9; CIFAR-10 label noise −2.4: it restores the weights from before the noise starts, which on CIFAR-10 are less trained | Kept as an option; not the default |
 | Inferred range (`[lr/100, lr·10]`) | Equal to or better than the hand-set task ranges, except when the starting learning rate is itself the bad one | The zero-config default stands |
 
