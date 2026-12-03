@@ -73,6 +73,8 @@ A complete script that runs in a second: [`examples/quickstart.py`](https://gith
 
 Test accuracy on the held-out split, as mean ± std over 3 seeds (42–44), from runs on Kaggle T4 GPUs; the notebooks that ran them are in [`benchmarks/results/comparison/notebooks/`](https://github.com/mitishraina/AutoTuneNet/tree/main/benchmarks/results/comparison/notebooks/). Each cell is coloured by its difference from Fixed LR (the top row), and the last column shows each method's training cost. All tables and figures: [Results](https://mitishraina.github.io/AutoTuneNet/benchmarks/results/).
 
+**What the results show.** AutoTuneNet does not beat a cosine schedule or ReduceLROnPlateau on accuracy in these benchmarks, and when training starts with a learning rate that is too high it decays it too far ([recovery results](https://mitishraina.github.io/AutoTuneNet/benchmarks/results/#recovery-a-learning-rate-3-and-10-too-high)). Use it when you want online tuning within one run with bounded, logged, reversible decisions, not as a way to gain accuracy over a good schedule.
+
 Reproduce or extend:
 
 ```bash
